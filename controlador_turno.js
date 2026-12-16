@@ -3,6 +3,7 @@ import {
   rolar_pericia,
   formatar_sinal
 } from "./calculo_ficha.js";
+import { consultar_mestre_ia } from "./mestre_ia.js";
 
 export const ESTADOS_TURNO = {
   AGUARDANDO_ACAO: "aguardando_acao",
@@ -53,97 +54,16 @@ function obter_bonus_e_rotulo(ficha_calculada, pedido_teste) {
   };
 }
 
-function simular_resposta_mestre(acao_texto, resultado_rolagem, pedido_anterior) {
-  if (resultado_rolagem && pedido_anterior) {
-    const passou = resultado_rolagem.total >= pedido_anterior.cd;
-    if (passou) {
-      return {
-        narrativa: `Com ${resultado_rolagem.total} no teste de ${resultado_rolagem.nome_teste} (CD ${pedido_anterior.cd}), você executa "${acao_texto}" com precisão e encontra uma brecha útil na cena sem chamar atenção. O que você faz em seguida?`,
-        requer_rolagem: false,
-        tipo_teste: null,
-        chave_teste: null,
-        cd: null
-      };
-    }
-
-    return {
-      narrativa: `Você soma ${resultado_rolagem.total} no teste de ${resultado_rolagem.nome_teste} contra CD ${pedido_anterior.cd}. A tentativa falha e gera um imprevisto imediato na cena, exigindo cautela. Como você reage?`,
-      requer_rolagem: false,
-      tipo_teste: null,
-      chave_teste: null,
-      cd: null
-    };
-  }
-
-  const texto_minusculo = acao_texto.toLowerCase();
-
-  if (texto_minusculo.includes("esconder") || texto_minusculo.includes("furtiv") || texto_minusculo.includes("escalar")) {
-    return {
-      narrativa: "A chuva abafa parte do som, mas o piso molhado e as sombras exigem cuidado para não alertar quem está por perto.",
-      requer_rolagem: true,
-      tipo_teste: "pericia",
-      chave_teste: "furtividade",
-      cd: 13
-    };
-  }
-
-  if (texto_minusculo.includes("observar") || texto_minusculo.includes("olhar") || texto_minusculo.includes("escutar") || texto_minusculo.includes("perceb")) {
-    return {
-      narrativa: "Você concentra os sentidos na penumbra e nos ruídos abafados ao redor antes de avançar.",
-      requer_rolagem: true,
-      tipo_teste: "pericia",
-      chave_teste: "percepcao",
-      cd: 12
-    };
-  }
-
-  if (texto_minusculo.includes("investigar") || texto_minusculo.includes("examinar") || texto_minusculo.includes("pista")) {
-    return {
-      narrativa: "Há detalhes sutis nos rastros e na fechadura que exigem análise atenta para não passar despercebidos.",
-      requer_rolagem: true,
-      tipo_teste: "pericia",
-      chave_teste: "investigacao",
-      cd: 14
-    };
-  }
-
-  if (texto_minusculo.includes("convencer") || texto_minusculo.includes("falar") || texto_minusculo.includes("mentir") || texto_minusculo.includes("persuad")) {
-    return {
-      narrativa: "A postura de quem está à sua frente deixa claro que apenas boas palavras ou firmeza vão abrir caminho.",
-      requer_rolagem: true,
-      tipo_teste: "pericia",
-      chave_teste: "persuasao",
-      cd: 13
-    };
-  }
-
-  if (texto_minusculo.includes("forçar") || texto_minusculo.includes("empurrar") || texto_minusculo.includes("quebrar")) {
-    return {
-      narrativa: "A resistência exige esforço físico direto para mover ou romper o obstáculo.",
-      requer_rolagem: true,
-      tipo_teste: "atributo",
-      chave_teste: "forca",
-      cd: 13
-    };
-  }
-
-  return {
-    narrativa: `Você decide: "${acao_texto}". A cena responde ao seu movimento, revelando novos detalhes à frente. Qual é o seu próximo passo?`,
-    requer_rolagem: false,
-    tipo_teste: null,
-    chave_teste: null,
-    cd: null
-  };
-}
-
 export function criar_controlador_turno({
   obter_ficha,
   adicionar_mensagem,
-  ao_atualizar_estado
+  ao_atualizar_estado,
+  obter_historico
 }) {
   let estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
   let pedido_pendente = null;
   let ultima_acao = "";
+  const historico_interno = [];
 
   const elementos = {
     status_turno: document.getElementById("status_turno"),
@@ -155,6 +75,25 @@ export function criar_controlador_turno({
     botao_rolar_teste: document.getElementById("botao_rolar_teste"),
     botao_nova_cena: document.getElementById("botao_nova_cena")
   };
+
+  function registrar_e_exibir_mensagem(mensagem) {
+    historico_interno.push({
+      tipo: mensagem.tipo,
+      autor: mensagem.autor,
+      texto: mensagem.texto
+    });
+    if (historico_interno.length > 12) {
+      historico_interno.shift();
+    }
+    adicionar_mensagem(mensagem);
+  }
+
+  function montar_historico_envio() {
+    if (typeof obter_historico === "function") {
+      return obter_historico();
+    }
+    return [...historico_interno];
+  }
 
   function atualizar_interface_estado() {
     const ficha = obter_ficha();
@@ -194,9 +133,9 @@ export function criar_controlador_turno({
   }
 
   function aplicar_resposta_mestre(resposta) {
-    adicionar_mensagem({
+    registrar_e_exibir_mensagem({
       tipo: "mestre",
-      autor: "Mestre (Simulado)",
+      autor: "Mestre (IA)",
       texto: resposta.narrativa
     });
 
@@ -216,14 +155,14 @@ export function criar_controlador_turno({
     atualizar_interface_estado();
   }
 
-  function enviar_acao(texto_acao) {
+  async function enviar_acao(texto_acao) {
     if (estado_atual !== ESTADOS_TURNO.AGUARDANDO_ACAO) return;
 
     const acao_limpa = texto_acao.trim();
     if (!acao_limpa) return;
 
     ultima_acao = acao_limpa;
-    adicionar_mensagem({
+    registrar_e_exibir_mensagem({
       tipo: "jogador",
       autor: obter_ficha().nome || "Jogador",
       texto: acao_limpa
@@ -233,13 +172,16 @@ export function criar_controlador_turno({
     estado_atual = ESTADOS_TURNO.PROCESSANDO_MESTRE;
     atualizar_interface_estado();
 
-    setTimeout(() => {
-      const resposta = simular_resposta_mestre(ultima_acao, null, null);
-      aplicar_resposta_mestre(resposta);
-    }, 350);
+    const resposta = await consultar_mestre_ia({
+      ficha_calculada: obter_ficha(),
+      acao_jogador: ultima_acao,
+      historico_recente: montar_historico_envio()
+    });
+
+    aplicar_resposta_mestre(resposta);
   }
 
-  function executar_rolagem_pendente() {
+  async function executar_rolagem_pendente() {
     if (estado_atual !== ESTADOS_TURNO.AGUARDANDO_ROLAGEM || !pedido_pendente) {
       return;
     }
@@ -255,7 +197,7 @@ export function criar_controlador_turno({
     const passou = resultado.total >= pedido_atual.cd;
     const status_texto = passou ? "Sucesso" : "Falha";
 
-    adicionar_mensagem({
+    registrar_e_exibir_mensagem({
       tipo: "sistema",
       autor: "Teste Solicitado",
       texto: `${resultado.nome_teste} (CD ${pedido_atual.cd}): ${resultado.formula} — ${status_texto}`
@@ -265,24 +207,26 @@ export function criar_controlador_turno({
     estado_atual = ESTADOS_TURNO.PROCESSANDO_MESTRE;
     atualizar_interface_estado();
 
-    setTimeout(() => {
-      const resposta = simular_resposta_mestre(
-        ultima_acao,
-        resultado,
-        pedido_atual
-      );
-      aplicar_resposta_mestre(resposta);
-    }, 350);
+    const resposta = await consultar_mestre_ia({
+      ficha_calculada: obter_ficha(),
+      acao_jogador: ultima_acao,
+      pedido_anterior: pedido_atual,
+      resultado_rolagem: resultado,
+      historico_recente: montar_historico_envio()
+    });
+
+    aplicar_resposta_mestre(resposta);
   }
 
   function reiniciar_cena() {
     pedido_pendente = null;
     ultima_acao = "";
+    historico_interno.length = 0;
     estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
     atualizar_interface_estado();
-    adicionar_mensagem({
+    registrar_e_exibir_mensagem({
       tipo: "mestre",
-      autor: "Mestre (Simulado)",
+      autor: "Mestre (IA)",
       texto:
         "A cena recomeça na entrada da taverna O Javali Adormecido sob a chuva fina. Qual é a sua ação?"
     });
