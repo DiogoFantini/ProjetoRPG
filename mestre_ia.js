@@ -19,6 +19,29 @@ export function montar_resumo_ficha(ficha_calculada) {
   };
 }
 
+function extrair_mensagem_erro(dados, texto_bruto, status_http) {
+  if (dados && typeof dados === "object") {
+    const erro_principal = dados.erro || dados.error || dados.message;
+    const detalhes =
+      typeof dados.detalhes === "string"
+        ? dados.detalhes.slice(0, 240)
+        : "";
+
+    if (erro_principal && detalhes) {
+      return `Erro HTTP ${status_http} — ${erro_principal}: ${detalhes}`;
+    }
+    if (erro_principal) {
+      return `Erro HTTP ${status_http} — ${erro_principal}`;
+    }
+  }
+
+  if (texto_bruto && texto_bruto.trim()) {
+    return `Erro HTTP ${status_http} — Resposta sem JSON válido: ${texto_bruto.trim().slice(0, 220)}`;
+  }
+
+  return `Erro HTTP ${status_http} — Servidor retornou corpo vazio.`;
+}
+
 export async function consultar_mestre_ia({
   ficha_calculada,
   acao_jogador = "",
@@ -47,10 +70,28 @@ export async function consultar_mestre_ia({
       })
     });
 
-    const dados = await resposta.json();
+    const texto_resposta = await resposta.text();
+    let dados = {};
+
+    if (texto_resposta.trim()) {
+      try {
+        dados = JSON.parse(texto_resposta);
+      } catch {
+        if (!resposta.ok) {
+          throw new Error(
+            extrair_mensagem_erro(null, texto_resposta, resposta.status)
+          );
+        }
+        throw new Error(
+          `Resposta 200 não-JSON recebida de ${endpoint}: ${texto_resposta.slice(0, 180)}`
+        );
+      }
+    }
 
     if (!resposta.ok) {
-      throw new Error(dados?.erro || `Erro HTTP ${resposta.status}`);
+      throw new Error(
+        extrair_mensagem_erro(dados, texto_resposta, resposta.status)
+      );
     }
 
     return {
@@ -66,7 +107,7 @@ export async function consultar_mestre_ia({
   } catch (erro) {
     const mensagem_erro =
       erro?.name === "AbortError"
-        ? "A resposta do Mestre demorou além do tempo limite. Tente novamente."
+        ? `Tempo limite esgotado (${TEMPO_LIMITE_MS / 1000}s) ao aguardar resposta de ${endpoint}.`
         : `Não foi possível falar com o Mestre IA: ${erro?.message || "erro desconhecido"}`;
 
     return {
