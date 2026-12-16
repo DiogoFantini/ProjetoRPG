@@ -6,6 +6,160 @@
   <title>Chatbot RPG — Mestre IA & Ficha</title>
   <link rel="stylesheet" href="estilos_rpg.css" />
 </head>
+
+<script type="module">
+  import {
+    carregar_ficha_local,
+    recalcular_ficha,
+    rolar_pericia,
+    salvar_ficha_local,
+    formatar_sinal
+  } from "./calculo_ficha.js";
+
+  let ficha_atual = carregar_ficha_local();
+
+  const campo_nome = document.getElementById("nome_personagem");
+  const campo_classe = document.getElementById("classe_personagem");
+  const campo_nivel = document.getElementById("nivel_personagem");
+  const campo_pv_atual = document.getElementById("pv_atual");
+  const campo_pv_maximo = document.getElementById("pv_maximo");
+  const historico_mensagens = document.getElementById("historico_mensagens");
+
+  function registrar_log_rolagem(resultado) {
+    const artigo = document.createElement("article");
+    artigo.className = "mensagem mensagem_sistema";
+    artigo.innerHTML = `
+      <div class="cabecalho_mensagem">
+        <span class="autor_mensagem">Rolagem da Ficha</span>
+        <span class="hora_mensagem">Agora</span>
+      </div>
+      <p class="texto_mensagem">
+        <strong>${resultado.nome_teste}:</strong> ${resultado.formula}
+      </p>
+    `;
+    historico_mensagens.appendChild(artigo);
+    historico_mensagens.scrollTop = historico_mensagens.scrollHeight;
+  }
+
+  function renderizar_ficha() {
+    ficha_atual = recalcular_ficha(ficha_atual);
+
+    campo_nome.value = ficha_atual.nome;
+    campo_classe.value = ficha_atual.classe;
+    campo_nivel.value = ficha_atual.nivel;
+    campo_pv_atual.value = ficha_atual.pv_atual;
+    campo_pv_maximo.value = ficha_atual.pv_maximo;
+
+    document.querySelectorAll(".valor_atributo").forEach((input) => {
+      const chave = input.dataset.chave;
+      input.value = ficha_atual.atributos[chave];
+
+      const span_mod = document.querySelector(`[data-mod="${chave}"]`);
+      if (span_mod) {
+        span_mod.textContent = formatar_sinal(ficha_atual.modificadores[chave]);
+      }
+    });
+
+    document.querySelectorAll(".checkbox_treino").forEach((checkbox) => {
+      const chave = checkbox.dataset.chave;
+      const pericia = ficha_atual.pericias.find((p) => p.id === chave);
+      if (pericia) {
+        checkbox.checked = Boolean(pericia.treinado);
+      }
+
+      const span_total = document.querySelector(`[data-total-pericia="${chave}"]`);
+      if (span_total && pericia) {
+        span_total.textContent = formatar_sinal(pericia.total);
+      }
+    });
+
+    salvar_ficha_local(ficha_atual);
+    controlador?.sincronizar_ficha_visual()
+  }
+
+  campo_nome.addEventListener("input", (e) => {
+    ficha_atual.nome = e.target.value;
+    salvar_ficha_local(ficha_atual);
+  });
+
+  campo_classe.addEventListener("input", (e) => {
+    ficha_atual.classe = e.target.value;
+    salvar_ficha_local(ficha_atual);
+  });
+
+  campo_nivel.addEventListener("input", (e) => {
+    ficha_atual.nivel = Number(e.target.value) || 1;
+    renderizar_ficha();
+  });
+
+  campo_pv_atual.addEventListener("input", (e) => {
+    ficha_atual.pv_atual = Number(e.target.value) || 0;
+    salvar_ficha_local(ficha_atual);
+  });
+
+  campo_pv_maximo.addEventListener("input", (e) => {
+    ficha_atual.pv_maximo = Number(e.target.value) || 1;
+    salvar_ficha_local(ficha_atual);
+  });
+
+  document.querySelectorAll(".valor_atributo").forEach((input) => {
+    input.addEventListener("input", (e) => {
+      const chave = e.target.dataset.chave;
+      ficha_atual.atributos[chave] = Number(e.target.value) || 10;
+      renderizar_ficha();
+    });
+  });
+
+  document.querySelectorAll(".checkbox_treino").forEach((checkbox) => {
+    checkbox.addEventListener("change", (e) => {
+      const chave = e.target.dataset.chave;
+      const pericia = ficha_atual.pericias.find((p) => p.id === chave);
+      if (pericia) {
+        pericia.treinado = e.target.checked;
+        renderizar_ficha();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-rolar-pericia]").forEach((botao) => {
+    botao.addEventListener("click", (e) => {
+      const id_pericia = e.currentTarget.dataset.rolarPericia;
+      const resultado = rolar_pericia(ficha_atual, id_pericia);
+      registrar_log_rolagem(resultado);
+    });
+  });
+
+  import { criar_controlador_turno } from "./controlador_turno.js";
+
+function adicionar_mensagem({ tipo, autor, texto }) {
+  const mapa_classes = {
+    mestre: "mensagem_mestre",
+    jogador: "mensagem_jogador",
+    sistema: "mensagem_sistema"
+  };
+
+  const artigo = document.createElement("article");
+  artigo.className = `mensagem ${mapa_classes[tipo] || "mensagem_sistema"}`;
+  artigo.innerHTML = `
+    <div class="cabecalho_mensagem">
+      <span class="autor_mensagem">${autor}</span>
+      <span class="hora_mensagem">Agora</span>
+    </div>
+    <p class="texto_mensagem">${texto}</p>
+  `;
+  historico_mensagens.appendChild(artigo);
+  historico_mensagens.scrollTop = historico_mensagens.scrollHeight;
+}
+
+const controlador = criar_controlador_turno({
+  obter_ficha: () => ficha_atual,
+  adicionar_mensagem
+});
+
+  renderizar_ficha();
+</script>
+
+
 <body>
   <div class="container_mesa">
     <!-- Coluna Principal: Chat Narrativo do Mestre -->
