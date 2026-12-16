@@ -7,7 +7,6 @@
   --texto_secundario: #9aa6bd;
   --destaque_primario: #5b8cff;
   --destaque_rolagem: #f59e0b;
-  --sucesso_borda: #10b981;
 }
 
 * {
@@ -58,7 +57,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--borda_suave);
 }
@@ -69,8 +69,27 @@ body {
   font-weight: 600;
 }
 
+.controles_cabecalho {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seletor_cenario {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_cartao);
+  color: var(--texto_principal);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
 .badge_estado,
 .badge_auto {
+  display: inline-block;
+  margin-top: 4px;
   font-size: 0.75rem;
   padding: 3px 9px;
   border-radius: 999px;
@@ -343,7 +362,6 @@ button:disabled {
   border: 1px solid var(--borda_suave);
 }
 
-/* Classe utilitária para destacar atributo ou perícia pedida pelo Mestre */
 .destaque_teste {
   border-color: var(--destaque_rolagem) !important;
   box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
