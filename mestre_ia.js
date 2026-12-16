@@ -48,6 +48,7 @@ export async function consultar_mestre_ia({
   resultado_rolagem = null,
   pedido_anterior = null,
   historico_recente = [],
+  contexto_sessao = null,
   endpoint = ENDPOINT_MESTRE
 }) {
   const controlador_abort = new AbortController();
@@ -64,6 +65,7 @@ export async function consultar_mestre_ia({
       body: JSON.stringify({
         resumo_ficha: montar_resumo_ficha(ficha_calculada),
         historico_recente,
+        contexto_sessao,
         acao_jogador,
         pedido_anterior,
         resultado_rolagem

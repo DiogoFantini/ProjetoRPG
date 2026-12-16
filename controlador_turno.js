@@ -4,6 +4,7 @@ import {
   formatar_sinal
 } from "./calculo_ficha.js";
 import { consultar_mestre_ia } from "./mestre_ia.js";
+import { criar_gerenciador_memoria } from "./memoria_sessao.js";
 
 export const ESTADOS_TURNO = {
   AGUARDANDO_ACAO: "aguardando_acao",
@@ -63,6 +64,7 @@ export function criar_controlador_turno({
   let estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
   let pedido_pendente = null;
   let ultima_acao = "";
+  const memoria = criar_gerenciador_memoria();
   const historico_interno = [];
 
   const elementos = {
@@ -77,6 +79,7 @@ export function criar_controlador_turno({
   };
 
   function registrar_e_exibir_mensagem(mensagem) {
+    memoria.registrar_mensagem(mensagem);
     historico_interno.push({
       tipo: mensagem.tipo,
       autor: mensagem.autor,
@@ -175,7 +178,8 @@ export function criar_controlador_turno({
     const resposta = await consultar_mestre_ia({
       ficha_calculada: obter_ficha(),
       acao_jogador: ultima_acao,
-      historico_recente: montar_historico_envio()
+      historico_recente: montar_historico_envio(),
+      contexto_sessao: memoria.montar_contexto_ia()
     });
 
     aplicar_resposta_mestre(resposta);
@@ -212,7 +216,8 @@ export function criar_controlador_turno({
       acao_jogador: ultima_acao,
       pedido_anterior: pedido_atual,
       resultado_rolagem: resultado,
-      historico_recente: montar_historico_envio()
+      historico_recente: montar_historico_envio(),
+      contexto_sessao: memoria.montar_contexto_ia()
     });
 
     aplicar_resposta_mestre(resposta);
@@ -222,6 +227,7 @@ export function criar_controlador_turno({
     pedido_pendente = null;
     ultima_acao = "";
     historico_interno.length = 0;
+    memoria.limpar_sessao();
     estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
     atualizar_interface_estado();
     registrar_e_exibir_mensagem({
@@ -250,6 +256,7 @@ export function criar_controlador_turno({
   return {
     obter_estado: () => estado_atual,
     obter_pedido_pendente: () => pedido_pendente,
+    obter_memoria: () => memoria,
     enviar_acao,
     executar_rolagem_pendente,
     reiniciar_cena,
