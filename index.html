@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot RPG — Mestre IA & Ficha</title>
+  <link rel="stylesheet" href="estilos_rpg.css" />
+</head>
+<body>
+  <div class="container_mesa">
+    <!-- Coluna Principal: Chat Narrativo do Mestre -->
+    <main class="painel_chat" aria-label="Chat com o Mestre de RPG">
+      <header class="cabecalho_painel">
+        <div>
+          <h1>Crônicas da Mesa</h1>
+          <span id="status_turno" class="badge_estado">Aguardando ação do jogador</span>
+        </div>
+        <button id="botao_nova_cena" type="button" class="botao_secundario">
+          Reiniciar cena
+        </button>
+      </header>
+
+      <section id="historico_mensagens" class="historico_mensagens" aria-live="polite">
+        <article class="mensagem mensagem_mestre">
+          <div class="cabecalho_mensagem">
+            <span class="autor_mensagem">Mestre (IA)</span>
+            <span class="hora_mensagem">Agora</span>
+          </div>
+          <p class="texto_mensagem">
+            A chuva fina cai sobre os telhados de pedra da vila fronteiriça. Diante de você, a taverna
+            <em>O Javali Adormecido</em> mantém apenas uma lanterna acesa na janela superior. O que você faz?
+          </p>
+        </article>
+      </section>
+
+      <!-- Área dinâmica quando a IA solicitar um teste de atributo ou perícia -->
+      <div id="area_rolagem_solicitada" class="area_rolagem oculto">
+        <span id="texto_pedido_teste" class="texto_pedido_teste">
+          O Mestre solicitou um teste de Destreza (CD 13).
+        </span>
+        <button id="botao_rolar_teste" type="button" class="botao_rolagem">
+          Rolar Teste
+        </button>
+      </div>
+
+      <form id="formulario_acao" class="formulario_acao">
+        <label for="entrada_acao" class="sr_only">Digite sua ação</label>
+        <input
+          id="entrada_acao"
+          name="entrada_acao"
+          type="text"
+          placeholder="Descreva o que seu personagem faz..."
+          autocomplete="off"
+          required
+        />
+        <button id="botao_enviar_acao" type="submit" class="botao_primario">
+          Enviar
+        </button>
+      </form>
+    </main>
+
+    <!-- Coluna Lateral: Ficha do Personagem -->
+    <aside class="painel_ficha" aria-label="Ficha do Personagem">
+      <header class="cabecalho_painel">
+        <h2>Ficha do Personagem</h2>
+        <span class="badge_auto">Cálculo automático</span>
+      </header>
+
+      <div class="corpo_ficha">
+        <section class="bloco_identidade">
+          <div class="campo_grupo">
+            <label for="nome_personagem">Nome</label>
+            <input id="nome_personagem" type="text" placeholder="Ex.: Lyra" />
+          </div>
+          <div class="linha_dupla">
+            <div class="campo_grupo">
+              <label for="classe_personagem">Classe / Arquétipo</label>
+              <input id="classe_personagem" type="text" placeholder="Ex.: Patrulheira" />
+            </div>
+            <div class="campo_grupo">
+              <label for="nivel_personagem">Nível</label>
+              <input id="nivel_personagem" type="number" min="1" max="20" value="1" />
+            </div>
+          </div>
+          <div class="linha_dupla">
+            <div class="campo_grupo">
+              <label for="pv_atual">PV Atual</label>
+              <input id="pv_atual" type="number" value="12" />
+            </div>
+            <div class="campo_grupo">
+              <label for="pv_maximo">PV Máximo</label>
+              <input id="pv_maximo" type="number" value="12" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco_ficha">
+          <h3>Atributos</h3>
+          <div id="grade_atributos" class="grade_atributos">
+            <div class="cartao_atributo" data-atributo="forca">
+              <span class="rotulo_atributo">Força</span>
+              <input type="number" class="valor_atributo" data-chave="forca" min="1" max="30" value="10" />
+              <span class="modificador_atributo" data-mod="forca">+0</span>
+            </div>
+            <div class="cartao_atributo" data-atributo="destreza">
+              <span class="rotulo_atributo">Destreza</span>
+              <input type="number" class="valor_atributo" data-chave="destreza" min="1" max="30" value="14" />
+              <span class="modificador_atributo" data-mod="destreza">+2</span>
+            </div>
+            <div class="cartao_atributo" data-atributo="constituicao">
+              <span class="rotulo_atributo">Constituição</span>
+              <input type="number" class="valor_atributo" data-chave="constituicao" min="1" max="30" value="12" />
+              <span class="modificador_atributo" data-mod="constituicao">+1</span>
+            </div>
+            <div class="cartao_atributo" data-atributo="inteligencia">
+              <span class="rotulo_atributo">Inteligência</span>
+              <input type="number" class="valor_atributo" data-chave="inteligencia" min="1" max="30" value="12" />
+              <span class="modificador_atributo" data-mod="inteligencia">+1</span>
+            </div>
+            <div class="cartao_atributo" data-atributo="sabedoria">
+              <span class="rotulo_atributo">Sabedoria</span>
+              <input type="number" class="valor_atributo" data-chave="sabedoria" min="1" max="30" value="13" />
+              <span class="modificador_atributo" data-mod="sabedoria">+1</span>
+            </div>
+            <div class="cartao_atributo" data-atributo="carisma">
+              <span class="rotulo_atributo">Carisma</span>
+              <input type="number" class="valor_atributo" data-chave="carisma" min="1" max="30" value="10" />
+              <span class="modificador_atributo" data-mod="carisma">+0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco_ficha">
+          <h3>Perícias</h3>
+          <ul id="lista_pericias" class="lista_pericias">
+            <li class="item_pericia" data-pericia="furtividade">
+              <label class="treino_pericia">
+                <input type="checkbox" class="checkbox_treino" data-chave="furtividade" checked />
+                <span class="nome_pericia">Furtividade</span>
+                <span class="atributo_vinculado">(DES)</span>
+              </label>
+              <span class="valor_pericia" data-total-pericia="furtividade">+4</span>
+              <button type="button" class="botao_dado_rapido" data-rolar-pericia="furtividade" title="Rolar Furtividade">
+                1d20
+              </button>
+            </li>
+            <li class="item_pericia" data-pericia="percepcao">
+              <label class="treino_pericia">
+                <input type="checkbox" class="checkbox_treino" data-chave="percepcao" checked />
+                <span class="nome_pericia">Percepção</span>
+                <span class="atributo_vinculado">(SAB)</span>
+              </label>
+              <span class="valor_pericia" data-total-pericia="percepcao">+3</span>
+              <button type="button" class="botao_dado_rapido" data-rolar-pericia="percepcao" title="Rolar Percepção">
+                1d20
+              </button>
+            </li>
+            <li class="item_pericia" data-pericia="investigacao">
+              <label class="treino_pericia">
+                <input type="checkbox" class="checkbox_treino" data-chave="investigacao" />
+                <span class="nome_pericia">Investigação</span>
+                <span class="atributo_vinculado">(INT)</span>
+              </label>
+              <span class="valor_pericia" data-total-pericia="investigacao">+1</span>
+              <button type="button" class="botao_dado_rapido" data-rolar-pericia="investigacao" title="Rolar Investigação">
+                1d20
+              </button>
+            </li>
+            <li class="item_pericia" data-pericia="persuasao">
+              <label class="treino_pericia">
+                <input type="checkbox" class="checkbox_treino" data-chave="persuasao" />
+                <span class="nome_pericia">Persuasão</span>
+                <span class="atributo_vinculado">(CAR)</span>
+              </label>
+              <span class="valor_pericia" data-total-pericia="persuasao">+0</span>
+              <button type="button" class="botao_dado_rapido" data-rolar-pericia="persuasao" title="Rolar Persuasão">
+                1d20
+              </button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

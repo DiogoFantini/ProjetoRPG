@@ -1,0 +1,362 @@
+:root {
+  --fundo_principal: #12151c;
+  --fundo_painel: #191e29;
+  --fundo_cartao: #222938;
+  --borda_suave: #2f384d;
+  --texto_principal: #eef2f7;
+  --texto_secundario: #9aa6bd;
+  --destaque_primario: #5b8cff;
+  --destaque_rolagem: #f59e0b;
+  --sucesso_borda: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--fundo_principal);
+  color: var(--texto_principal);
+  min-height: 100vh;
+}
+
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.container_mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+  height: 100vh;
+  gap: 16px;
+  padding: 16px;
+}
+
+.painel_chat,
+.painel_ficha {
+  background-color: var(--fundo_painel);
+  border: 1px solid var(--borda_suave);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cabecalho_painel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--borda_suave);
+}
+
+.cabecalho_painel h1,
+.cabecalho_painel h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.badge_estado,
+.badge_auto {
+  font-size: 0.75rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: var(--fundo_cartao);
+  color: var(--texto_secundario);
+  border: 1px solid var(--borda_suave);
+}
+
+.historico_mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mensagem {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_cartao);
+}
+
+.mensagem_mestre {
+  align-self: flex-start;
+  border-left: 3px solid var(--destaque_primario);
+}
+
+.mensagem_jogador {
+  align-self: flex-end;
+  background-color: #1f2b44;
+  border-color: #365185;
+}
+
+.mensagem_sistema {
+  align-self: center;
+  max-width: 95%;
+  font-size: 0.88rem;
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+.cabecalho_mensagem {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--texto_secundario);
+  margin-bottom: 6px;
+}
+
+.texto_mensagem {
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.area_rolagem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 18px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid var(--destaque_rolagem);
+}
+
+.texto_pedido_teste {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.formulario_acao {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--borda_suave);
+}
+
+.formulario_acao input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_cartao);
+  color: var(--texto_principal);
+  font-size: 0.95rem;
+}
+
+.formulario_acao input:focus {
+  outline: 2px solid var(--destaque_primario);
+  outline-offset: 1px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.botao_primario {
+  padding: 10px 18px;
+  background-color: var(--destaque_primario);
+  color: #ffffff;
+}
+
+.botao_secundario {
+  padding: 7px 12px;
+  background-color: var(--fundo_cartao);
+  color: var(--texto_principal);
+  border: 1px solid var(--borda_suave);
+  font-size: 0.8rem;
+}
+
+.botao_rolagem {
+  padding: 9px 16px;
+  background-color: var(--destaque_rolagem);
+  color: #111318;
+  white-space: nowrap;
+}
+
+.corpo_ficha {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bloco_identidade,
+.bloco_ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bloco_ficha h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto_secundario);
+}
+
+.linha_dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.campo_grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo_grupo label {
+  font-size: 0.78rem;
+  color: var(--texto_secundario);
+}
+
+.campo_grupo input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_cartao);
+  color: var(--texto_principal);
+  font-size: 0.9rem;
+}
+
+.grade_atributos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cartao_atributo {
+  background-color: var(--fundo_cartao);
+  border: 1px solid var(--borda_suave);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rotulo_atributo {
+  font-size: 0.75rem;
+  color: var(--texto_secundario);
+}
+
+.valor_atributo {
+  width: 56px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_painel);
+  color: var(--texto_principal);
+  font-weight: 600;
+}
+
+.modificador_atributo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--destaque_primario);
+}
+
+.lista_pericias {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item_pericia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: var(--fundo_cartao);
+  border: 1px solid var(--borda_suave);
+}
+
+.treino_pericia {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.atributo_vinculado {
+  font-size: 0.75rem;
+  color: var(--texto_secundario);
+}
+
+.valor_pericia {
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 28px;
+  text-align: center;
+}
+
+.botao_dado_rapido {
+  padding: 5px 9px;
+  font-size: 0.75rem;
+  background-color: var(--fundo_painel);
+  color: var(--texto_principal);
+  border: 1px solid var(--borda_suave);
+}
+
+/* Classe utilitária para destacar atributo ou perícia pedida pelo Mestre */
+.destaque_teste {
+  border-color: var(--destaque_rolagem) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+@media (max-width: 860px) {
+  .container_mesa {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .painel_chat {
+    min-height: 62vh;
+  }
+}
