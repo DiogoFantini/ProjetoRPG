@@ -72,20 +72,81 @@
             <label for="nome_personagem">Nome</label>
             <input id="nome_personagem" type="text" placeholder="Ex.: Lyra" />
           </div>
+
           <div class="linha_dupla">
-            <div class="campo_grupo">
-              <label for="classe_personagem">Classe / Arquétipo</label>
-              <input id="classe_personagem" type="text" placeholder="Ex.: Patrulheira" />
-            </div>
             <div class="campo_grupo">
               <label for="nivel_personagem">Nível</label>
               <input id="nivel_personagem" type="number" min="1" max="20" value="1" />
             </div>
+            <div class="campo_grupo">
+              <label for="pv_base_exibicao">Vida Base (Nv. 1)</label>
+              <input id="pv_base_exibicao" type="number" readonly />
+            </div>
           </div>
+
+          <div class="campo_grupo">
+            <label for="classe_personagem">Classe (D&amp;D 2024)</label>
+            <div class="linha_classe_multiclasse">
+              <select id="classe_personagem" class="seletor_ficha">
+                <option value="barbaro">Bárbaro (d12)</option>
+                <option value="bardo">Bardo (d8)</option>
+                <option value="bruxo">Bruxo (d8)</option>
+                <option value="clerigo">Clérigo (d8)</option>
+                <option value="druida">Druida (d8)</option>
+                <option value="feiticeiro">Feiticeiro (d6)</option>
+                <option value="guerreiro">Guerreiro (d10)</option>
+                <option value="ladino">Ladino (d8)</option>
+                <option value="mago">Mago (d6)</option>
+                <option value="monge">Monge (d8)</option>
+                <option value="paladino">Paladino (d10)</option>
+                <option value="patrulheiro">Patrulheiro (d10)</option>
+              </select>
+              <label class="caixa_multiclasse" title="Habilita multiclasse quando o nível é maior que 1">
+                <input id="checkbox_multiclasse" type="checkbox" disabled />
+                <span>Multiclasse</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="bloco_classe_secundaria" class="campo_grupo oculto">
+            <label for="classe_secundaria">Classe Secundária (Multiclasse)</label>
+            <select id="classe_secundaria" class="seletor_ficha">
+              <option value="barbaro">Bárbaro (d12)</option>
+              <option value="bardo">Bardo (d8)</option>
+              <option value="bruxo">Bruxo (d8)</option>
+              <option value="clerigo">Clérigo (d8)</option>
+              <option value="druida">Druida (d8)</option>
+              <option value="feiticeiro">Feiticeiro (d6)</option>
+              <option value="guerreiro">Guerreiro (d10)</option>
+              <option value="ladino">Ladino (d8)</option>
+              <option value="mago">Mago (d6)</option>
+              <option value="monge">Monge (d8)</option>
+              <option value="paladino">Paladino (d10)</option>
+              <option value="patrulheiro">Patrulheiro (d10)</option>
+            </select>
+          </div>
+
+          <!-- Painel exibido sempre que o nível aumenta -->
+          <div id="painel_subir_nivel" class="painel_subir_nivel oculto">
+            <p id="texto_subir_nivel" class="texto_subir_nivel"></p>
+            <p id="aviso_risco_dado" class="aviso_risco_dado">
+              Ao rolar o dado de vida, você corre o risco de tirar o menor valor possível (1) ou a sorte de tirar o maior valor possível do dado.
+            </p>
+            <div class="linha_dupla">
+              <button id="botao_pv_media" type="button" class="botao_secundario">
+                Usar média
+              </button>
+              <button id="botao_pv_rolar" type="button" class="botao_rolagem">
+                Rolar dado
+              </button>
+            </div>
+          </div>
+
           <div class="campo_grupo">
             <label for="antecedente_personagem">Antecedente (2024)</label>
             <input id="antecedente_personagem" type="text" placeholder="Ex.: Guia, Escriba, Soldado..." />
           </div>
+
           <div class="linha_dupla">
             <div class="campo_grupo">
               <label for="pv_atual">PV Atual</label>
@@ -171,7 +232,9 @@
       rolar_pericia,
       salvar_ficha_local,
       formatar_sinal,
-      SIGLAS_ATRIBUTOS
+      SIGLAS_ATRIBUTOS,
+      obter_classe_dnd,
+      aplicar_ganho_nivel_pv
     } from "./calculo_ficha.js";
     import { criar_controlador_turno } from "./controlador_turno.js";
     import {
@@ -180,10 +243,20 @@
     } from "./cenarios_e_exportacao.js";
 
     let ficha_atual = carregar_ficha_local();
+    let nivel_pendente_escolha = null;
 
     const campo_nome = document.getElementById("nome_personagem");
-    const campo_classe = document.getElementById("classe_personagem");
     const campo_nivel = document.getElementById("nivel_personagem");
+    const campo_pv_base = document.getElementById("pv_base_exibicao");
+    const seletor_classe = document.getElementById("classe_personagem");
+    const checkbox_multiclasse = document.getElementById("checkbox_multiclasse");
+    const bloco_classe_secundaria = document.getElementById("bloco_classe_secundaria");
+    const seletor_classe_secundaria = document.getElementById("classe_secundaria");
+    const painel_subir_nivel = document.getElementById("painel_subir_nivel");
+    const texto_subir_nivel = document.getElementById("texto_subir_nivel");
+    const aviso_risco_dado = document.getElementById("aviso_risco_dado");
+    const botao_pv_media = document.getElementById("botao_pv_media");
+    const botao_pv_rolar = document.getElementById("botao_pv_rolar");
     const campo_antecedente = document.getElementById("antecedente_personagem");
     const campo_pv_atual = document.getElementById("pv_atual");
     const campo_pv_maximo = document.getElementById("pv_maximo");
@@ -218,6 +291,47 @@
     }
 
     let controlador = null;
+
+    function obter_classe_para_ganho() {
+      if (ficha_atual.multiclasse_ativa && ficha_atual.classe_secundaria_id) {
+        return obter_classe_dnd(ficha_atual.classe_secundaria_id);
+      }
+      return obter_classe_dnd(ficha_atual.classe_id);
+    }
+
+    function atualizar_controles_multiclasse() {
+      const pode_multiclasse = ficha_atual.nivel > 1;
+      checkbox_multiclasse.disabled = !pode_multiclasse;
+
+      if (!pode_multiclasse) {
+        ficha_atual.multiclasse_ativa = false;
+        checkbox_multiclasse.checked = false;
+        bloco_classe_secundaria.classList.add("oculto");
+      } else {
+        checkbox_multiclasse.checked = Boolean(ficha_atual.multiclasse_ativa);
+        bloco_classe_secundaria.classList.toggle(
+          "oculto",
+          !ficha_atual.multiclasse_ativa
+        );
+      }
+    }
+
+    function atualizar_painel_subir_nivel() {
+      if (!nivel_pendente_escolha) {
+        painel_subir_nivel.classList.add("oculto");
+        return;
+      }
+
+      const classe_ganho = obter_classe_para_ganho();
+      const mod_con = ficha_atual.modificadores?.constituicao ?? 0;
+      const ganho_media = Math.max(1, classe_ganho.media_fixa + mod_con);
+
+      painel_subir_nivel.classList.remove("oculto");
+      texto_subir_nivel.textContent = `Subindo para o nível ${nivel_pendente_escolha} (${classe_ganho.nome} • d${classe_ganho.dado_vida}): você quer a média (+${ganho_media} PV) ou arriscar rolar 1d${classe_ganho.dado_vida}?`;
+      aviso_risco_dado.textContent = `Ao rolar 1d${classe_ganho.dado_vida}, existe a chance de tirar o menor valor possível (1) ou o maior valor possível (${classe_ganho.dado_vida}), somando ${formatar_sinal(mod_con)} de Constituição (mínimo +1 PV).`;
+      botao_pv_media.textContent = `Média (+${ganho_media} PV)`;
+      botao_pv_rolar.textContent = `Rolar 1d${classe_ganho.dado_vida}`;
+    }
 
     function renderizar_lista_pericias() {
       lista_pericias_el.innerHTML = "";
@@ -276,12 +390,19 @@
       ficha_atual = recalcular_ficha(ficha_atual);
 
       campo_nome.value = ficha_atual.nome;
-      campo_classe.value = ficha_atual.classe;
-      campo_nivel.value = ficha_atual.nivel;
+      if (!nivel_pendente_escolha) {
+        campo_nivel.value = ficha_atual.nivel;
+      }
+      campo_pv_base.value = ficha_atual.pv_base_nivel_1;
+      seletor_classe.value = ficha_atual.classe_id;
+      seletor_classe_secundaria.value = ficha_atual.classe_secundaria_id;
       campo_antecedente.value = ficha_atual.antecedente || "";
       campo_pv_atual.value = ficha_atual.pv_atual;
       campo_pv_maximo.value = ficha_atual.pv_maximo;
       indicador_proficiencia.textContent = `Prof.: ${formatar_sinal(ficha_atual.bonus_proficiencia)}`;
+
+      atualizar_controles_multiclasse();
+      atualizar_painel_subir_nivel();
 
       document.querySelectorAll(".valor_atributo").forEach((input) => {
         const chave = input.dataset.chave;
@@ -298,18 +419,77 @@
       controlador?.sincronizar_ficha_visual?.();
     }
 
+    function resolver_subida_nivel(modo) {
+      if (!nivel_pendente_escolha) return;
+
+      const classe_ganho = obter_classe_para_ganho();
+      const { ficha, detalhes_ganho } = aplicar_ganho_nivel_pv(
+        ficha_atual,
+        nivel_pendente_escolha,
+        modo,
+        classe_ganho.id
+      );
+
+      ficha_atual = ficha;
+      nivel_pendente_escolha = null;
+      renderizar_ficha();
+
+      if (detalhes_ganho.modo === "dado") {
+        adicionar_mensagem({
+          tipo: "sistema",
+          autor: "Subida de Nível",
+          texto: `Nível ${detalhes_ganho.nivel} (${detalhes_ganho.classe_nome}): rolou ${detalhes_ganho.valor_dado} em 1d${detalhes_ganho.dado_vida} ${formatar_sinal(detalhes_ganho.mod_con)} CON = +${detalhes_ganho.ganho_liquido} PV máximos.`
+        });
+      } else {
+        adicionar_mensagem({
+          tipo: "sistema",
+          autor: "Subida de Nível",
+          texto: `Nível ${detalhes_ganho.nivel} (${detalhes_ganho.classe_nome}): média ${detalhes_ganho.media_fixa} ${formatar_sinal(detalhes_ganho.mod_con)} CON = +${detalhes_ganho.ganho_liquido} PV máximos.`
+        });
+      }
+    }
+
+    botao_pv_media.addEventListener("click", () => resolver_subida_nivel("media"));
+    botao_pv_rolar.addEventListener("click", () => resolver_subida_nivel("dado"));
+
     campo_nome.addEventListener("input", (e) => {
       ficha_atual.nome = e.target.value;
       salvar_ficha_local(ficha_atual);
     });
 
-    campo_classe.addEventListener("input", (e) => {
-      ficha_atual.classe = e.target.value;
-      salvar_ficha_local(ficha_atual);
+    campo_nivel.addEventListener("change", (e) => {
+      const nivel_desejado = Math.max(1, Math.min(20, Number(e.target.value) || 1));
+      if (nivel_desejado > ficha_atual.nivel) {
+        nivel_pendente_escolha = nivel_desejado;
+        atualizar_painel_subir_nivel();
+      } else {
+        nivel_pendente_escolha = null;
+        ficha_atual.nivel = nivel_desejado;
+        ficha_atual.ganhos_pv_niveis = (ficha_atual.ganhos_pv_niveis || []).filter(
+          (item) => item.nivel <= nivel_desejado
+        );
+        renderizar_ficha();
+      }
     });
 
-    campo_nivel.addEventListener("input", (e) => {
-      ficha_atual.nivel = Number(e.target.value) || 1;
+    seletor_classe.addEventListener("change", (e) => {
+      ficha_atual.classe_id = e.target.value;
+      ficha_atual.classe = obter_classe_dnd(e.target.value).nome;
+      renderizar_ficha();
+    });
+
+    checkbox_multiclasse.addEventListener("change", (e) => {
+      if (ficha_atual.nivel <= 1) {
+        e.target.checked = false;
+        ficha_atual.multiclasse_ativa = false;
+        return;
+      }
+      ficha_atual.multiclasse_ativa = e.target.checked;
+      renderizar_ficha();
+    });
+
+    seletor_classe_secundaria.addEventListener("change", (e) => {
+      ficha_atual.classe_secundaria_id = e.target.value;
       renderizar_ficha();
     });
 
@@ -361,6 +541,7 @@
     iniciar_seletor_e_json({
       obter_ficha: () => ficha_atual,
       aplicar_ficha_importada: (dados_ficha) => {
+        nivel_pendente_escolha = null;
         ficha_atual = recalcular_ficha(dados_ficha);
         renderizar_ficha();
       },

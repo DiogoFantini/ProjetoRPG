@@ -378,3 +378,49 @@ button:disabled {
     min-height: 62vh;
   }
 }
+
+.linha_classe_multiclasse {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seletor_ficha {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--borda_suave);
+  background-color: var(--fundo_cartao);
+  color: var(--texto_principal);
+  font-size: 0.88rem;
+}
+
+.caixa_multiclasse {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--texto_secundario);
+  white-space: nowrap;
+}
+
+.painel_subir_nivel {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--destaque_rolagem);
+  background-color: rgba(245, 158, 11, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.texto_subir_nivel {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.aviso_risco_dado {
+  font-size: 0.76rem;
+  color: var(--texto_secundario);
+  line-height: 1.4;
+}
