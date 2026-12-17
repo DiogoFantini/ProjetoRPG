@@ -5,14 +5,18 @@ export function montar_resumo_ficha(ficha_calculada) {
   if (!ficha_calculada) return {};
 
   return {
+    sistema: ficha_calculada.sistema || "dnd_5e_2024",
     nome: ficha_calculada.nome || "Aventureiro",
     classe: ficha_calculada.classe || "Sem classe",
+    antecedente: ficha_calculada.antecedente || "",
     nivel: ficha_calculada.nivel ?? 1,
+    bonus_proficiencia: ficha_calculada.bonus_proficiencia ?? 2,
     pv: `${ficha_calculada.pv_atual ?? 0}/${ficha_calculada.pv_maximo ?? 0}`,
     modificadores: ficha_calculada.modificadores || {},
     pericias: (ficha_calculada.pericias || []).map((p) => ({
       id: p.id,
       nome: p.nome,
+      atributo_chave: p.atributo_chave,
       total: p.total,
       treinado: Boolean(p.treinado)
     }))

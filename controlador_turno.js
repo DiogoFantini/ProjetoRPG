@@ -5,6 +5,7 @@ import {
 } from "./calculo_ficha.js";
 import { consultar_mestre_ia } from "./mestre_ia.js";
 import { criar_gerenciador_memoria } from "./memoria_sessao.js";
+import { obter_cenario_por_id } from "./cenarios_e_exportacao.js";
 
 export const ESTADOS_TURNO = {
   AGUARDANDO_ACAO: "aguardando_acao",
@@ -75,7 +76,9 @@ export function criar_controlador_turno({
     area_rolagem: document.getElementById("area_rolagem_solicitada"),
     texto_pedido_teste: document.getElementById("texto_pedido_teste"),
     botao_rolar_teste: document.getElementById("botao_rolar_teste"),
-    botao_nova_cena: document.getElementById("botao_nova_cena")
+    botao_nova_cena: document.getElementById("botao_nova_cena"),
+    seletor_cenario: document.getElementById("seletor_cenario"),
+    historico_mensagens: document.getElementById("historico_mensagens")
   };
 
   function registrar_e_exibir_mensagem(mensagem) {
@@ -227,14 +230,19 @@ export function criar_controlador_turno({
     pedido_pendente = null;
     ultima_acao = "";
     historico_interno.length = 0;
-    memoria.limpar_sessao();
+    const cenario = obter_cenario_por_id(
+      elementos.seletor_cenario?.value || "fantasia_medieval"
+    );
+    memoria.limpar_sessao(cenario.rotulo, cenario.descricao_inicial);
+    if (elementos.historico_mensagens) {
+      elementos.historico_mensagens.innerHTML = "";
+    }
     estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
     atualizar_interface_estado();
     registrar_e_exibir_mensagem({
       tipo: "mestre",
       autor: "Mestre (IA)",
-      texto:
-        "A cena recomeça na entrada da taverna O Javali Adormecido sob a chuva fina. Qual é a sua ação?"
+      texto: cenario.descricao_inicial
     });
   }
 

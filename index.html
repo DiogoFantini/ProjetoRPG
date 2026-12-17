@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot RPG — Mestre IA & Ficha</title>
+  <title>Chatbot RPG — Mestre IA & Ficha (D&D 5e 2024)</title>
   <link rel="stylesheet" href="estilos_rpg.css" />
 </head>
 <body>
@@ -59,8 +59,11 @@
     <!-- Coluna Lateral: Ficha do Personagem -->
     <aside class="painel_ficha" aria-label="Ficha do Personagem">
       <header class="cabecalho_painel">
-        <h2>Ficha do Personagem</h2>
-        <span class="badge_auto">Cálculo automático</span>
+        <div>
+          <h2>Ficha do Personagem</h2>
+          <span class="badge_auto">D&amp;D 5e 2024 • Cálculo automático</span>
+        </div>
+        <span id="indicador_proficiencia" class="badge_auto">Prof.: +2</span>
       </header>
 
       <div class="corpo_ficha">
@@ -78,6 +81,10 @@
               <label for="nivel_personagem">Nível</label>
               <input id="nivel_personagem" type="number" min="1" max="20" value="1" />
             </div>
+          </div>
+          <div class="campo_grupo">
+            <label for="antecedente_personagem">Antecedente (2024)</label>
+            <input id="antecedente_personagem" type="text" placeholder="Ex.: Guia, Escriba, Soldado..." />
           </div>
           <div class="linha_dupla">
             <div class="campo_grupo">
@@ -128,53 +135,8 @@
         </section>
 
         <section class="bloco_ficha">
-          <h3>Perícias</h3>
-          <ul id="lista_pericias" class="lista_pericias">
-            <li class="item_pericia" data-pericia="furtividade">
-              <label class="treino_pericia">
-                <input type="checkbox" class="checkbox_treino" data-chave="furtividade" checked />
-                <span class="nome_pericia">Furtividade</span>
-                <span class="atributo_vinculado">(DES)</span>
-              </label>
-              <span class="valor_pericia" data-total-pericia="furtividade">+4</span>
-              <button type="button" class="botao_dado_rapido" data-rolar-pericia="furtividade" title="Rolar Furtividade">
-                1d20
-              </button>
-            </li>
-            <li class="item_pericia" data-pericia="percepcao">
-              <label class="treino_pericia">
-                <input type="checkbox" class="checkbox_treino" data-chave="percepcao" checked />
-                <span class="nome_pericia">Percepção</span>
-                <span class="atributo_vinculado">(SAB)</span>
-              </label>
-              <span class="valor_pericia" data-total-pericia="percepcao">+3</span>
-              <button type="button" class="botao_dado_rapido" data-rolar-pericia="percepcao" title="Rolar Percepção">
-                1d20
-              </button>
-            </li>
-            <li class="item_pericia" data-pericia="investigacao">
-              <label class="treino_pericia">
-                <input type="checkbox" class="checkbox_treino" data-chave="investigacao" />
-                <span class="nome_pericia">Investigação</span>
-                <span class="atributo_vinculado">(INT)</span>
-              </label>
-              <span class="valor_pericia" data-total-pericia="investigacao">+1</span>
-              <button type="button" class="botao_dado_rapido" data-rolar-pericia="investigacao" title="Rolar Investigação">
-                1d20
-              </button>
-            </li>
-            <li class="item_pericia" data-pericia="persuasao">
-              <label class="treino_pericia">
-                <input type="checkbox" class="checkbox_treino" data-chave="persuasao" />
-                <span class="nome_pericia">Persuasão</span>
-                <span class="atributo_vinculado">(CAR)</span>
-              </label>
-              <span class="valor_pericia" data-total-pericia="persuasao">+0</span>
-              <button type="button" class="botao_dado_rapido" data-rolar-pericia="persuasao" title="Rolar Persuasão">
-                1d20
-              </button>
-            </li>
-          </ul>
+          <h3>Perícias (18)</h3>
+          <ul id="lista_pericias" class="lista_pericias"></ul>
         </section>
 
         <section class="bloco_ficha">
@@ -208,7 +170,8 @@
       recalcular_ficha,
       rolar_pericia,
       salvar_ficha_local,
-      formatar_sinal
+      formatar_sinal,
+      SIGLAS_ATRIBUTOS
     } from "./calculo_ficha.js";
     import { criar_controlador_turno } from "./controlador_turno.js";
     import {
@@ -221,8 +184,11 @@
     const campo_nome = document.getElementById("nome_personagem");
     const campo_classe = document.getElementById("classe_personagem");
     const campo_nivel = document.getElementById("nivel_personagem");
+    const campo_antecedente = document.getElementById("antecedente_personagem");
     const campo_pv_atual = document.getElementById("pv_atual");
     const campo_pv_maximo = document.getElementById("pv_maximo");
+    const indicador_proficiencia = document.getElementById("indicador_proficiencia");
+    const lista_pericias_el = document.getElementById("lista_pericias");
     const historico_mensagens = document.getElementById("historico_mensagens");
 
     function escapar_html(texto) {
@@ -253,14 +219,69 @@
 
     let controlador = null;
 
+    function renderizar_lista_pericias() {
+      lista_pericias_el.innerHTML = "";
+
+      ficha_atual.pericias.forEach((pericia) => {
+        const sigla = SIGLAS_ATRIBUTOS[pericia.atributo_chave] || "";
+        const li = document.createElement("li");
+        li.className = "item_pericia";
+        li.dataset.pericia = pericia.id;
+
+        li.innerHTML = `
+          <label class="treino_pericia">
+            <input
+              type="checkbox"
+              class="checkbox_treino"
+              data-chave="${pericia.id}"
+              ${pericia.treinado ? "checked" : ""}
+            />
+            <span class="nome_pericia">${escapar_html(pericia.nome)}</span>
+            <span class="atributo_vinculado">(${sigla})</span>
+          </label>
+          <span class="valor_pericia" data-total-pericia="${pericia.id}">
+            ${formatar_sinal(pericia.total)}
+          </span>
+          <button
+            type="button"
+            class="botao_dado_rapido"
+            data-rolar-pericia="${pericia.id}"
+            title="Rolar ${escapar_html(pericia.nome)}"
+          >
+            1d20
+          </button>
+        `;
+
+        const checkbox = li.querySelector(".checkbox_treino");
+        checkbox.addEventListener("change", (e) => {
+          pericia.treinado = e.target.checked;
+          renderizar_ficha();
+        });
+
+        const botao_rolar = li.querySelector("[data-rolar-pericia]");
+        botao_rolar.addEventListener("click", () => {
+          const resultado = rolar_pericia(ficha_atual, pericia.id);
+          adicionar_mensagem({
+            tipo: "sistema",
+            autor: "Rolagem Rápida",
+            texto: `${resultado.nome_teste}: ${resultado.formula}`
+          });
+        });
+
+        lista_pericias_el.appendChild(li);
+      });
+    }
+
     function renderizar_ficha() {
       ficha_atual = recalcular_ficha(ficha_atual);
 
       campo_nome.value = ficha_atual.nome;
       campo_classe.value = ficha_atual.classe;
       campo_nivel.value = ficha_atual.nivel;
+      campo_antecedente.value = ficha_atual.antecedente || "";
       campo_pv_atual.value = ficha_atual.pv_atual;
       campo_pv_maximo.value = ficha_atual.pv_maximo;
+      indicador_proficiencia.textContent = `Prof.: ${formatar_sinal(ficha_atual.bonus_proficiencia)}`;
 
       document.querySelectorAll(".valor_atributo").forEach((input) => {
         const chave = input.dataset.chave;
@@ -272,19 +293,7 @@
         }
       });
 
-      document.querySelectorAll(".checkbox_treino").forEach((checkbox) => {
-        const chave = checkbox.dataset.chave;
-        const pericia = ficha_atual.pericias.find((p) => p.id === chave);
-        if (pericia) {
-          checkbox.checked = Boolean(pericia.treinado);
-        }
-
-        const span_total = document.querySelector(`[data-total-pericia="${chave}"]`);
-        if (span_total && pericia) {
-          span_total.textContent = formatar_sinal(pericia.total);
-        }
-      });
-
+      renderizar_lista_pericias();
       salvar_ficha_local(ficha_atual);
       controlador?.sincronizar_ficha_visual?.();
     }
@@ -304,6 +313,11 @@
       renderizar_ficha();
     });
 
+    campo_antecedente.addEventListener("input", (e) => {
+      ficha_atual.antecedente = e.target.value;
+      salvar_ficha_local(ficha_atual);
+    });
+
     campo_pv_atual.addEventListener("input", (e) => {
       ficha_atual.pv_atual = Number(e.target.value) || 0;
       salvar_ficha_local(ficha_atual);
@@ -319,29 +333,6 @@
         const chave = e.target.dataset.chave;
         ficha_atual.atributos[chave] = Number(e.target.value) || 10;
         renderizar_ficha();
-      });
-    });
-
-    document.querySelectorAll(".checkbox_treino").forEach((checkbox) => {
-      checkbox.addEventListener("change", (e) => {
-        const chave = e.target.dataset.chave;
-        const pericia = ficha_atual.pericias.find((p) => p.id === chave);
-        if (pericia) {
-          pericia.treinado = e.target.checked;
-          renderizar_ficha();
-        }
-      });
-    });
-
-    document.querySelectorAll("[data-rolar-pericia]").forEach((botao) => {
-      botao.addEventListener("click", (e) => {
-        const id_pericia = e.currentTarget.dataset.rolarPericia;
-        const resultado = rolar_pericia(ficha_atual, id_pericia);
-        adicionar_mensagem({
-          tipo: "sistema",
-          autor: "Rolagem Rápida",
-          texto: `${resultado.nome_teste}: ${resultado.formula}`
-        });
       });
     });
 

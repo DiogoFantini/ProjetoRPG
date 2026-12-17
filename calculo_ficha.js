@@ -9,7 +9,58 @@ export const ATRIBUTOS_PADRAO = {
   carisma: 10
 };
 
+export const SIGLAS_ATRIBUTOS = {
+  forca: "FOR",
+  destreza: "DES",
+  constituicao: "CON",
+  inteligencia: "INT",
+  sabedoria: "SAB",
+  carisma: "CAR"
+};
+
 export const PERICIAS_PADRAO = [
+  {
+    id: "acrobacia",
+    nome: "Acrobacia",
+    atributo_chave: "destreza",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "adestrar_animais",
+    nome: "Adestrar Animais",
+    atributo_chave: "sabedoria",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "arcanismo",
+    nome: "Arcanismo",
+    atributo_chave: "inteligencia",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "atletismo",
+    nome: "Atletismo",
+    atributo_chave: "forca",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "atuacao",
+    nome: "Atuação",
+    atributo_chave: "carisma",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "enganacao",
+    nome: "Enganação",
+    atributo_chave: "carisma",
+    treinado: false,
+    bonus_extra: 0
+  },
   {
     id: "furtividade",
     nome: "Furtividade",
@@ -18,10 +69,24 @@ export const PERICIAS_PADRAO = [
     bonus_extra: 0
   },
   {
-    id: "percepcao",
-    nome: "Percepção",
+    id: "historia",
+    nome: "História",
+    atributo_chave: "inteligencia",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "intimidacao",
+    nome: "Intimidação",
+    atributo_chave: "carisma",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "intuicao",
+    nome: "Intuição",
     atributo_chave: "sabedoria",
-    treinado: true,
+    treinado: false,
     bonus_extra: 0
   },
   {
@@ -32,9 +97,51 @@ export const PERICIAS_PADRAO = [
     bonus_extra: 0
   },
   {
+    id: "medicina",
+    nome: "Medicina",
+    atributo_chave: "sabedoria",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "natureza",
+    nome: "Natureza",
+    atributo_chave: "inteligencia",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "percepcao",
+    nome: "Percepção",
+    atributo_chave: "sabedoria",
+    treinado: true,
+    bonus_extra: 0
+  },
+  {
     id: "persuasao",
     nome: "Persuasão",
     atributo_chave: "carisma",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "prestidigitacao",
+    nome: "Prestidigitação",
+    atributo_chave: "destreza",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "religiao",
+    nome: "Religião",
+    atributo_chave: "inteligencia",
+    treinado: false,
+    bonus_extra: 0
+  },
+  {
+    id: "sobrevivencia",
+    nome: "Sobrevivência",
+    atributo_chave: "sabedoria",
     treinado: false,
     bonus_extra: 0
   }
@@ -42,8 +149,10 @@ export const PERICIAS_PADRAO = [
 
 export function criar_ficha_padrao() {
   return {
+    sistema: "dnd_5e_2024",
     nome: "",
     classe: "",
+    antecedente: "",
     nivel: 1,
     pv_atual: 12,
     pv_maximo: 12,
@@ -68,23 +177,41 @@ export function calcular_bonus_proficiencia(nivel) {
   return Math.floor((nivel_limpo - 1) / 4) + 2;
 }
 
+function mesclar_pericias_dnd5e(pericias_entrada) {
+  const mapa_entrada = new Map();
+  if (Array.isArray(pericias_entrada)) {
+    pericias_entrada.forEach((p) => {
+      if (p && p.id) {
+        mapa_entrada.set(p.id, p);
+      }
+    });
+  }
+
+  return PERICIAS_PADRAO.map((padrao) => {
+    const salva = mapa_entrada.get(padrao.id) || {};
+    return {
+      ...padrao,
+      treinado: Boolean(salva.treinado ?? padrao.treinado),
+      bonus_extra: Number(salva.bonus_extra ?? padrao.bonus_extra) || 0
+    };
+  });
+}
+
 export function recalcular_ficha(ficha_entrada) {
   const base = criar_ficha_padrao();
   const ficha = {
     ...base,
     ...ficha_entrada,
+    sistema: "dnd_5e_2024",
     atributos: {
       ...base.atributos,
       ...(ficha_entrada?.atributos || {})
     },
-    pericias: Array.isArray(ficha_entrada?.pericias) && ficha_entrada.pericias.length > 0
-      ? ficha_entrada.pericias.map((p) => ({ ...p }))
-      : base.pericias
+    pericias: mesclar_pericias_dnd5e(ficha_entrada?.pericias)
   };
 
   const nivel = Math.max(1, Math.min(20, Number(ficha.nivel) || 1));
-  const bonus_proficiencia =
-    ficha_entrada?.bonus_proficiencia ?? calcular_bonus_proficiencia(nivel);
+  const bonus_proficiencia = calcular_bonus_proficiencia(nivel);
 
   const modificadores = {};
   for (const [chave, valor] of Object.entries(ficha.atributos)) {

@@ -1,11 +1,14 @@
 const INSTRUCOES_MESTRE = `
-Você é um Mestre de RPG narrativo, justo e descritivo.
+Você é um Mestre de RPG narrativo, justo e descritivo, conduzindo uma mesa sob as regras de D&D 5e (2024).
 Regras obrigatórias:
 1. Narre a cena em 2 a 3 parágrafos curtos e sensoriais em português.
 2. Quando o jogador tentar algo arriscado, incerto ou disputado sem ter acabado de rolar um dado para essa ação, defina "requer_rolagem": true, escolha "tipo_teste" ("atributo" ou "pericia"), informe "chave_teste" válida e defina "cd" entre 8 e 20. Não narre o sucesso ou falha final antes da rolagem.
+   - Atributos válidos: forca, destreza, constituicao, inteligencia, sabedoria, carisma.
+   - Perícias válidas (D&D 5e 2024): acrobacia, adestrar_animais, arcanismo, atletismo, atuacao, enganacao, furtividade, historia, intimidacao, intuicao, investigacao, medicina, natureza, percepcao, persuasao, prestidigitacao, religiao, sobrevivencia.
 3. Quando receber "resultado_rolagem", compare "total" com a "cd" do pedido anterior, narre as consequências imediatas e defina "requer_rolagem": false (com "tipo_teste": null, "chave_teste": null, "cd": null) para o jogador agir em seguida.
 4. Nunca altere atributos ou invente resultados de dados; apenas use os números recebidos no contexto.
-5. Responda estritamente no esquema JSON solicitado.
+5. Considere sempre "contexto_sessao" (resumo_campanha, fatos_importantes e estado_personagem_narrativo) e "historico_recente" para manter coerência com o que já aconteceu na aventura.
+6. Responda estritamente no esquema JSON solicitado.
 `.trim();
 
 const ESQUEMA_RESPOSTA_MESTRE = {
@@ -27,7 +30,7 @@ const ESQUEMA_RESPOSTA_MESTRE = {
     chave_teste: {
       type: "STRING",
       nullable: true,
-      description: "Chave do atributo (ex.: forca, destreza) ou id da perícia (ex.: furtividade, percepcao, investigacao, persuasao)."
+      description: "Chave do atributo ou id da perícia do D&D 5e 2024."
     },
     cd: {
       type: "INTEGER",
@@ -100,11 +103,13 @@ export default async function handler(req, res) {
       resultado_rolagem = null,
       pedido_anterior = null,
       resumo_ficha = {},
-      historico_recente = []
+      historico_recente = [],
+      contexto_sessao = null
     } = corpo;
 
     const conteudo_usuario = JSON.stringify({
       ficha: resumo_ficha,
+      contexto_sessao,
       historico_recente,
       acao_jogador,
       pedido_anterior,
@@ -114,26 +119,37 @@ export default async function handler(req, res) {
     const modelo = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(chave_api)}`;
 
-    const resposta_google = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: INSTRUCOES_MESTRE }]
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: conteudo_usuario }]
+    const max_tentativas = 3;
+    let resposta_google = null;
+
+    for (let tentativa = 1; tentativa <= max_tentativas; tentativa++) {
+      resposta_google = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: INSTRUCOES_MESTRE }]
+          },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: conteudo_usuario }]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: "application/json",
+            responseSchema: ESQUEMA_RESPOSTA_MESTRE
           }
-        ],
-        generationConfig: {
-          temperature: 0.7,
-          responseMimeType: "application/json",
-          responseSchema: ESQUEMA_RESPOSTA_MESTRE
-        }
-      })
-    });
+        })
+      });
+
+      if (resposta_google.status !== 503 || tentativa === max_tentativas) {
+        break;
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 600 * tentativa));
+    }
 
     if (!resposta_google.ok) {
       const texto_erro = await resposta_google.text();
