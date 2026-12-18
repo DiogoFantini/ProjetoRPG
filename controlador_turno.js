@@ -3,6 +3,7 @@ import {
   rolar_pericia,
   formatar_sinal
 } from "./calculo_ficha.js";
+import { abrir_bandeja_d20 } from "./bandeja_dados.js";
 import { consultar_mestre_ia } from "./mestre_ia.js";
 import { criar_gerenciador_memoria } from "./memoria_sessao.js";
 import { obter_cenario_por_id } from "./cenarios_e_exportacao.js";
@@ -195,11 +196,21 @@ export function criar_controlador_turno({
 
     const ficha = obter_ficha();
     const pedido_atual = { ...pedido_pendente };
+    const { bonus, nome } = obter_bonus_e_rotulo(ficha, pedido_atual);
 
-    const resultado =
-      pedido_atual.tipo_teste === "atributo"
-        ? rolar_atributo(ficha, pedido_atual.chave_teste)
-        : rolar_pericia(ficha, pedido_atual.chave_teste);
+    elementos.botao_rolar_teste.disabled = true;
+
+    const resultado = await abrir_bandeja_d20({
+      tipo_teste: pedido_atual.tipo_teste,
+      chave_teste: pedido_atual.chave_teste,
+      nome_teste: nome,
+      bonus,
+      cd: pedido_atual.cd,
+      sortear_dado: () =>
+        pedido_atual.tipo_teste === "atributo"
+          ? rolar_atributo(ficha, pedido_atual.chave_teste).dado
+          : rolar_pericia(ficha, pedido_atual.chave_teste).dado
+    });
 
     const passou = resultado.total >= pedido_atual.cd;
     const status_texto = passou ? "Sucesso" : "Falha";

@@ -1,0 +1,115 @@
+.overlay_bandeja_dados {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(7, 10, 15, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.cartao_bandeja_dados {
+  width: min(500px, 100%);
+  background-color: var(--fundo_painel);
+  border: 1px solid var(--borda_suave);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+.topo_bandeja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--borda_suave);
+}
+
+.titulo_bandeja {
+  display: block;
+  font-size: 1rem;
+  color: var(--texto_principal);
+}
+
+.dica_bandeja {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--texto_secundario);
+  margin-top: 2px;
+}
+
+.cd_bandeja {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: rgba(245, 158, 11, 0.16);
+  color: var(--destaque_rolagem);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.palco_bandeja {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at center, #202736 0%, #131720 100%);
+}
+
+.canvas_bandeja {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.rodape_resultado_bandeja {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--borda_suave);
+  background-color: var(--fundo_principal);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalhe_calculo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip_dado,
+.chip_bonus,
+.chip_cd {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--fundo_cartao);
+  border: 1px solid var(--borda_suave);
+  color: var(--texto_principal);
+}
+
+.linha_acao_resultado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.total_final_bandeja {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--destaque_rolagem);
+}
+
+.botao_confirmar_bandeja {
+  padding: 9px 16px;
+  background-color: var(--destaque_primario);
+  color: #ffffff;
+}
