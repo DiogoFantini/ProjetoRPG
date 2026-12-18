@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "Digitado manualmente no projeto original",
+    "licenca": null,
+    "atribuicao": null,
+    "revisado": false,
+    "descricao": "Espécies jogáveis e seus traços."
+  },
+  "dados": {
+    "humano": {
+      "id": "humano",
+      "nome": "Humano",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Engenhoso",
+          "descricao": "Ganha Inspiração Heroica ao concluir um descanso longo."
+        },
+        {
+          "nome": "Versátil",
+          "descricao": "Ganha um talento de origem adicional e treino em uma perícia extra."
+        }
+      ]
+    },
+    "elfo": {
+      "id": "elfo",
+      "nome": "Elfo",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Visão no Escuro",
+          "descricao": "Enxerga na penumbra e escuridão dentro do alcance definido pela espécie."
+        },
+        {
+          "nome": "Linhagem Élfica & Transe",
+          "descricao": "Recebe magias de linhagem e descansa em transe de 4 horas."
+        }
+      ]
+    },
+    "anao": {
+      "id": "anao",
+      "nome": "Anão",
+      "deslocamento_metros": 7.5,
+      "tracos": [
+        {
+          "nome": "Visão no Escuro",
+          "descricao": "Enxerga na penumbra e escuridão no alcance padrão de visão no escuro."
+        },
+        {
+          "nome": "Resiliência Anã",
+          "descricao": "Vantagem ou resistência associada a venenos e +1 PV por nível."
+        }
+      ]
+    },
+    "halfling": {
+      "id": "halfling",
+      "nome": "Halfling",
+      "deslocamento_metros": 7.5,
+      "tracos": [
+        {
+          "nome": "Sorte",
+          "descricao": "Quando rolar 1 no d20 em ataque, teste de atributo ou salvaguarda, pode rolar novamente."
+        },
+        {
+          "nome": "Bravura",
+          "descricao": "Vantagem em salvaguardas contra a condição amedrontado."
+        }
+      ]
+    }
+  }
+}

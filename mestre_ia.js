@@ -8,6 +8,7 @@ export function montar_resumo_ficha(ficha_calculada) {
     sistema: ficha_calculada.sistema || "dnd_5e_2024",
     nome: ficha_calculada.nome || "Aventureiro",
     classe: ficha_calculada.classe || "Sem classe",
+    especie: ficha_calculada.especie || "",
     antecedente: ficha_calculada.antecedente || "",
     nivel: ficha_calculada.nivel ?? 1,
     bonus_proficiencia: ficha_calculada.bonus_proficiencia ?? 2,

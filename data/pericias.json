@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "Digitado manualmente no projeto original",
+    "licenca": null,
+    "atribuicao": null,
+    "revisado": false,
+    "descricao": "Perícias e o atributo-chave de cada uma."
+  },
+  "dados": {
+    "acrobacia": {
+      "id": "acrobacia",
+      "nome": "Acrobacia",
+      "atributo_chave": "destreza"
+    },
+    "adestrar_animais": {
+      "id": "adestrar_animais",
+      "nome": "Adestrar Animais",
+      "atributo_chave": "sabedoria"
+    },
+    "arcanismo": {
+      "id": "arcanismo",
+      "nome": "Arcanismo",
+      "atributo_chave": "inteligencia"
+    },
+    "atletismo": {
+      "id": "atletismo",
+      "nome": "Atletismo",
+      "atributo_chave": "forca"
+    },
+    "atuacao": {
+      "id": "atuacao",
+      "nome": "Atuação",
+      "atributo_chave": "carisma"
+    },
+    "enganacao": {
+      "id": "enganacao",
+      "nome": "Enganação",
+      "atributo_chave": "carisma"
+    },
+    "furtividade": {
+      "id": "furtividade",
+      "nome": "Furtividade",
+      "atributo_chave": "destreza",
+      "treinado_padrao": true
+    },
+    "historia": {
+      "id": "historia",
+      "nome": "História",
+      "atributo_chave": "inteligencia"
+    },
+    "intimidacao": {
+      "id": "intimidacao",
+      "nome": "Intimidação",
+      "atributo_chave": "carisma"
+    },
+    "intuicao": {
+      "id": "intuicao",
+      "nome": "Intuição",
+      "atributo_chave": "sabedoria"
+    },
+    "investigacao": {
+      "id": "investigacao",
+      "nome": "Investigação",
+      "atributo_chave": "inteligencia"
+    },
+    "medicina": {
+      "id": "medicina",
+      "nome": "Medicina",
+      "atributo_chave": "sabedoria"
+    },
+    "natureza": {
+      "id": "natureza",
+      "nome": "Natureza",
+      "atributo_chave": "inteligencia"
+    },
+    "percepcao": {
+      "id": "percepcao",
+      "nome": "Percepção",
+      "atributo_chave": "sabedoria",
+      "treinado_padrao": true
+    },
+    "persuasao": {
+      "id": "persuasao",
+      "nome": "Persuasão",
+      "atributo_chave": "carisma"
+    },
+    "prestidigitacao": {
+      "id": "prestidigitacao",
+      "nome": "Prestidigitação",
+      "atributo_chave": "destreza"
+    },
+    "religiao": {
+      "id": "religiao",
+      "nome": "Religião",
+      "atributo_chave": "inteligencia"
+    },
+    "sobrevivencia": {
+      "id": "sobrevivencia",
+      "nome": "Sobrevivência",
+      "atributo_chave": "sabedoria"
+    }
+  }
+}

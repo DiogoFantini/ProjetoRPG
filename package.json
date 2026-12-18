@@ -2,5 +2,9 @@
   "name": "chatbot_rpg_mestre_ia",
   "version": "1.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "validar": "node scripts/validar_dados.js",
+    "importar": "node scripts/importar_dados.js"
+  }
 }

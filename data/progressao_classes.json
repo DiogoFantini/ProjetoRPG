@@ -1,0 +1,611 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "Digitado manualmente no projeto original",
+    "licenca": null,
+    "atribuicao": null,
+    "revisado": false,
+    "descricao": "Habilidades ganhas por classe e nível."
+  },
+  "dados": {
+    "barbaro": {
+      "1": [
+        {
+          "nome": "Fúria",
+          "tipo": "habilidade",
+          "descricao": "Vantagem em testes/salvaguardas de FOR e bônus de dano corpo a corpo."
+        },
+        {
+          "nome": "Defesa sem Armadura",
+          "tipo": "habilidade",
+          "descricao": "CA base de 10 + DES + CON sem armadura."
+        },
+        {
+          "nome": "Maestria com Armas",
+          "tipo": "habilidade",
+          "descricao": "Use propriedades de maestria com armas elegíveis."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Sentido do Perigo",
+          "tipo": "habilidade",
+          "descricao": "Vantagem em salvaguardas de DES contra efeitos visíveis."
+        },
+        {
+          "nome": "Ataque Descuidado",
+          "tipo": "habilidade",
+          "descricao": "Vantagem nos ataques de FOR no turno, mas ataques contra você ganham vantagem."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Bárbaro",
+          "tipo": "escolha",
+          "descricao": "Escolha seu caminho primal (ex.: Berserker, Coração Selvagem)."
+        },
+        {
+          "nome": "Conhecimento Primal",
+          "tipo": "habilidade",
+          "descricao": "Ganhe treino em uma perícia adicional da lista do Bárbaro."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente um atributo em +2, dois em +1 ou pegue um talento geral."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataque Extra",
+          "tipo": "habilidade",
+          "descricao": "Ataque duas vezes sempre que usar a ação Atacar."
+        },
+        {
+          "nome": "Movimento Rápido",
+          "tipo": "habilidade",
+          "descricao": "+3 m (10 pés) de deslocamento sem armadura pesada."
+        }
+      ]
+    },
+    "bardo": {
+      "1": [
+        {
+          "nome": "Inspiração de Bardo",
+          "tipo": "habilidade",
+          "descricao": "Conceda um dado de inspiração (d6) como ação bônus."
+        },
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias de Bardo usando CAR."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Especialista",
+          "tipo": "habilidade",
+          "descricao": "Dobre o bônus de proficiência em duas perícias treinadas."
+        },
+        {
+          "nome": "Faz-Tudo",
+          "tipo": "habilidade",
+          "descricao": "Some metade do bônus de proficiência em testes sem proficiência."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Bardo",
+          "tipo": "escolha",
+          "descricao": "Escolha seu colégio de Bardo."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Fonte de Inspiração",
+          "tipo": "habilidade",
+          "descricao": "Recupera usos de Inspiração de Bardo em descanso curto ou longo."
+        }
+      ]
+    },
+    "bruxo": {
+      "1": [
+        {
+          "nome": "Invocações Místicas",
+          "tipo": "habilidade",
+          "descricao": "Escolha invocações místicas que ampliam truques, magias ou sentidos."
+        },
+        {
+          "nome": "Magia de Pacto",
+          "tipo": "habilidade",
+          "descricao": "Espaços de magia recarregados em descanso curto."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Novas Invocações Místicas",
+          "tipo": "habilidade",
+          "descricao": "Amplie seu repertório de invocações."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Bruxo",
+          "tipo": "escolha",
+          "descricao": "Escolha seu patrono sobrenatural."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Aprimoramento de Invocações",
+          "tipo": "habilidade",
+          "descricao": "Desbloqueie invocações de nível superior."
+        }
+      ]
+    },
+    "clerigo": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias de Clérigo usando SAB."
+        },
+        {
+          "nome": "Ordem Divina",
+          "tipo": "escolha",
+          "descricao": "Escolha Protetor (armaduras pesadas/armas marciais) ou Taumaturgo."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Canalizar Divindade",
+          "tipo": "habilidade",
+          "descricao": "Use efeitos sagrados como Centelha Divina."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Clérigo",
+          "tipo": "escolha",
+          "descricao": "Escolha seu domínio divino."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Destruir Mortos-Vivos / Aprimoramento",
+          "tipo": "habilidade",
+          "descricao": "Fortaleça sua atuação divina e conjuração."
+        }
+      ]
+    },
+    "druida": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias de Druida usando SAB."
+        },
+        {
+          "nome": "Druídico",
+          "tipo": "habilidade",
+          "descricao": "Conheça o idioma secreto druídico e magia associada."
+        },
+        {
+          "nome": "Ordem Primal",
+          "tipo": "escolha",
+          "descricao": "Escolha Mago (truque extra/conhecimento) ou Guardião."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Forma Selvagem",
+          "tipo": "habilidade",
+          "descricao": "Assuma formas animais para exploração e utilidade."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Druida",
+          "tipo": "escolha",
+          "descricao": "Escolha seu círculo druídico."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Maré Selvagem",
+          "tipo": "habilidade",
+          "descricao": "Recupere uso de Forma Selvagem ao gastar espaço de magia."
+        }
+      ]
+    },
+    "feiticeiro": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Conjure magias de Feiticeiro usando CAR."
+        },
+        {
+          "nome": "Feitiçaria Inata",
+          "tipo": "habilidade",
+          "descricao": "Aumente a CD das suas magias e ganhe vantagem em ataques mágicos."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Fonte de Feitiçaria",
+          "tipo": "habilidade",
+          "descricao": "Gerencie Pontos de Feitiçaria para criar/converter espaços."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Feiticeiro",
+          "tipo": "escolha",
+          "descricao": "Escolha sua linhagem feérica/dracônica/etc."
+        },
+        {
+          "nome": "Metamagia",
+          "tipo": "escolha",
+          "descricao": "Escolha duas opções de Metamagia."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Feitiçaria Restauradora",
+          "tipo": "habilidade",
+          "descricao": "Recupere Pontos de Feitiçaria em descanso curto."
+        }
+      ]
+    },
+    "guerreiro": {
+      "1": [
+        {
+          "nome": "Estilo de Luta",
+          "tipo": "escolha",
+          "descricao": "Escolha um estilo de combate marcial."
+        },
+        {
+          "nome": "Retomar o Fôlego",
+          "tipo": "habilidade",
+          "descricao": "Recupere 1d10 + nível em PV como ação bônus."
+        },
+        {
+          "nome": "Maestria com Armas",
+          "tipo": "habilidade",
+          "descricao": "Use propriedades de maestria com armas."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Surto de Ação",
+          "tipo": "habilidade",
+          "descricao": "Ganhe uma ação adicional no seu turno."
+        },
+        {
+          "nome": "Mente Tática",
+          "tipo": "habilidade",
+          "descricao": "Gaste Retomar o Fôlego para somar 1d10 em um teste de atributo."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Guerreiro",
+          "tipo": "escolha",
+          "descricao": "Escolha seu arquétipo marcial."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataque Extra",
+          "tipo": "habilidade",
+          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+        }
+      ]
+    },
+    "ladino": {
+      "1": [
+        {
+          "nome": "Especialista",
+          "tipo": "habilidade",
+          "descricao": "Dobre o bônus de proficiência em duas perícias."
+        },
+        {
+          "nome": "Ataque Furtivo",
+          "tipo": "habilidade",
+          "descricao": "Dano extra com vantagem ou aliado próximo ao alvo."
+        },
+        {
+          "nome": "Gíria de Ladrão / Maestria com Armas",
+          "tipo": "habilidade",
+          "descricao": "Comunicação secreta e maestria com armas leves/ágeis."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Ação Ardilosa",
+          "tipo": "habilidade",
+          "descricao": "Correr, Desengajar ou Esconder-se como ação bônus."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Ladino",
+          "tipo": "escolha",
+          "descricao": "Escolha seu arquétipo de Ladino."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataques Astutos",
+          "tipo": "habilidade",
+          "descricao": "Troque dados de Ataque Furtivo por efeitos táticos."
+        },
+        {
+          "nome": "Esquiva Sobrenatural",
+          "tipo": "habilidade",
+          "descricao": "Reduza pela metade o dano de um ataque que te acertou."
+        }
+      ]
+    },
+    "mago": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias do seu grimório usando INT."
+        },
+        {
+          "nome": "Recuperação Arcana",
+          "tipo": "habilidade",
+          "descricao": "Recupere espaços de magia gastos após descanso curto."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Erudição",
+          "tipo": "habilidade",
+          "descricao": "Ganhe especialização em uma perícia arcana/acadêmica."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Mago",
+          "tipo": "escolha",
+          "descricao": "Escolha sua tradição ou especialização arcana."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Memorização de Magias",
+          "tipo": "habilidade",
+          "descricao": "Troque magias preparadas com mais flexibilidade."
+        }
+      ]
+    },
+    "monge": {
+      "1": [
+        {
+          "nome": "Artes Marciais",
+          "tipo": "habilidade",
+          "descricao": "Use DES para ataques/dano desarmados e dado crescente de artes marciais."
+        },
+        {
+          "nome": "Defesa sem Armadura",
+          "tipo": "habilidade",
+          "descricao": "CA base de 10 + DES + SAB sem armadura nem escudo."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Foco do Monge",
+          "tipo": "habilidade",
+          "descricao": "Use Pontos de Foco para Rajada de Golpes, Defesa Paciente ou Passo do Vento."
+        },
+        {
+          "nome": "Movimento sem Armadura",
+          "tipo": "habilidade",
+          "descricao": "Aumente seu deslocamento base."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Monge",
+          "tipo": "escolha",
+          "descricao": "Escolha sua tradição monástica."
+        },
+        {
+          "nome": "Desviar Projéteis",
+          "tipo": "habilidade",
+          "descricao": "Reduza o dano de ataques à distância com reação."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        },
+        {
+          "nome": "Queda Lenta",
+          "tipo": "habilidade",
+          "descricao": "Reduza dano de queda usando reação."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataque Extra",
+          "tipo": "habilidade",
+          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+        },
+        {
+          "nome": "Golpe Atordoante",
+          "tipo": "habilidade",
+          "descricao": "Tente atordoar um alvo atingido gastando Foco."
+        }
+      ]
+    },
+    "paladino": {
+      "1": [
+        {
+          "nome": "Imposição das Mãos",
+          "tipo": "habilidade",
+          "descricao": "Reserva de cura divina para restaurar PV ou remover condições."
+        },
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias de Paladino usando CAR."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Estilo de Luta",
+          "tipo": "escolha",
+          "descricao": "Escolha um estilo de combate."
+        },
+        {
+          "nome": "Golpe Divino",
+          "tipo": "habilidade",
+          "descricao": "Canalize energia radiante em seus ataques."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Paladino",
+          "tipo": "escolha",
+          "descricao": "Escolha seu juramento sagrado."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataque Extra",
+          "tipo": "habilidade",
+          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+        },
+        {
+          "nome": "Montaria Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Aprimore o acesso a magias de montaria/apoio."
+        }
+      ]
+    },
+    "patrulheiro": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "tipo": "habilidade",
+          "descricao": "Prepare e conjure magias de Patrulheiro usando SAB."
+        },
+        {
+          "nome": "Inimigo Favorito",
+          "tipo": "habilidade",
+          "descricao": "Prepare Marca do Caçador sem gastar espaço de magia adicional."
+        },
+        {
+          "nome": "Maestria com Armas",
+          "tipo": "habilidade",
+          "descricao": "Use propriedades de maestria com armas."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Estilo de Luta",
+          "tipo": "escolha",
+          "descricao": "Escolha um estilo de combate."
+        },
+        {
+          "nome": "Rastreador",
+          "tipo": "habilidade",
+          "descricao": "Aprimore percepção e rastreamento na natureza."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Patrulheiro",
+          "tipo": "escolha",
+          "descricao": "Escolha seu arquétipo de Patrulheiro."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Talento / Aumento de Atributo",
+          "tipo": "escolha",
+          "descricao": "Aumente atributos ou escolha um talento."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Ataque Extra",
+          "tipo": "habilidade",
+          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+        }
+      ]
+    }
+  }
+}

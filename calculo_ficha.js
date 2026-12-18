@@ -1,19 +1,6 @@
-const CHAVE_STORAGE_FICHA = "rpg_mestre_ia_ficha_v1";
+import { obter_catalogo } from "./catalogo_dados.js";
 
-export const CLASSES_DND_2024 = {
-  barbaro: { id: "barbaro", nome: "Bárbaro", dado_vida: 12, media_fixa: 7 },
-  bardo: { id: "bardo", nome: "Bardo", dado_vida: 8, media_fixa: 5 },
-  bruxo: { id: "bruxo", nome: "Bruxo", dado_vida: 8, media_fixa: 5 },
-  clerigo: { id: "clerigo", nome: "Clérigo", dado_vida: 8, media_fixa: 5 },
-  druida: { id: "druida", nome: "Druida", dado_vida: 8, media_fixa: 5 },
-  feiticeiro: { id: "feiticeiro", nome: "Feiticeiro", dado_vida: 6, media_fixa: 4 },
-  guerreiro: { id: "guerreiro", nome: "Guerreiro", dado_vida: 10, media_fixa: 6 },
-  ladino: { id: "ladino", nome: "Ladino", dado_vida: 8, media_fixa: 5 },
-  mago: { id: "mago", nome: "Mago", dado_vida: 6, media_fixa: 4 },
-  monge: { id: "monge", nome: "Monge", dado_vida: 8, media_fixa: 5 },
-  paladino: { id: "paladino", nome: "Paladino", dado_vida: 10, media_fixa: 6 },
-  patrulheiro: { id: "patrulheiro", nome: "Patrulheiro", dado_vida: 10, media_fixa: 6 }
-};
+const CHAVE_STORAGE_FICHA = "rpg_mestre_ia_ficha_v1";
 
 export const ATRIBUTOS_PADRAO = {
   forca: 10,
@@ -33,29 +20,24 @@ export const SIGLAS_ATRIBUTOS = {
   carisma: "CAR"
 };
 
-export const PERICIAS_PADRAO = [
-  { id: "acrobacia", nome: "Acrobacia", atributo_chave: "destreza", treinado: false, bonus_extra: 0 },
-  { id: "adestrar_animais", nome: "Adestrar Animais", atributo_chave: "sabedoria", treinado: false, bonus_extra: 0 },
-  { id: "arcanismo", nome: "Arcanismo", atributo_chave: "inteligencia", treinado: false, bonus_extra: 0 },
-  { id: "atletismo", nome: "Atletismo", atributo_chave: "forca", treinado: false, bonus_extra: 0 },
-  { id: "atuacao", nome: "Atuação", atributo_chave: "carisma", treinado: false, bonus_extra: 0 },
-  { id: "enganacao", nome: "Enganação", atributo_chave: "carisma", treinado: false, bonus_extra: 0 },
-  { id: "furtividade", nome: "Furtividade", atributo_chave: "destreza", treinado: true, bonus_extra: 0 },
-  { id: "historia", nome: "História", atributo_chave: "inteligencia", treinado: false, bonus_extra: 0 },
-  { id: "intimidacao", nome: "Intimidação", atributo_chave: "carisma", treinado: false, bonus_extra: 0 },
-  { id: "intuicao", nome: "Intuição", atributo_chave: "sabedoria", treinado: false, bonus_extra: 0 },
-  { id: "investigacao", nome: "Investigação", atributo_chave: "inteligencia", treinado: false, bonus_extra: 0 },
-  { id: "medicina", nome: "Medicina", atributo_chave: "sabedoria", treinado: false, bonus_extra: 0 },
-  { id: "natureza", nome: "Natureza", atributo_chave: "inteligencia", treinado: false, bonus_extra: 0 },
-  { id: "percepcao", nome: "Percepção", atributo_chave: "sabedoria", treinado: true, bonus_extra: 0 },
-  { id: "persuasao", nome: "Persuasão", atributo_chave: "carisma", treinado: false, bonus_extra: 0 },
-  { id: "prestidigitacao", nome: "Prestidigitação", atributo_chave: "destreza", treinado: false, bonus_extra: 0 },
-  { id: "religiao", nome: "Religião", atributo_chave: "inteligencia", treinado: false, bonus_extra: 0 },
-  { id: "sobrevivencia", nome: "Sobrevivência", atributo_chave: "sabedoria", treinado: false, bonus_extra: 0 }
-];
+// Classes e perícias vêm do catálogo (data/*.json), carregado por carregar_catalogo().
+export function listar_classes_dnd() {
+  return Object.values(obter_catalogo().classes);
+}
+
+export function obter_pericias_padrao() {
+  return Object.values(obter_catalogo().pericias).map((pericia) => ({
+    id: pericia.id,
+    nome: pericia.nome,
+    atributo_chave: pericia.atributo_chave,
+    treinado: Boolean(pericia.treinado_padrao),
+    bonus_extra: 0
+  }));
+}
 
 export function obter_classe_dnd(id_classe) {
-  return CLASSES_DND_2024[id_classe] || CLASSES_DND_2024.guerreiro;
+  const classes = obter_catalogo().classes;
+  return classes[id_classe] || classes.guerreiro || Object.values(classes)[0];
 }
 
 export function formatar_sinal(valor) {
@@ -167,6 +149,9 @@ export function criar_ficha_padrao() {
     classe: "Guerreiro",
     multiclasse_ativa: false,
     classe_secundaria_id: "bardo",
+    especie_id: "",
+    especie: "",
+    antecedente_id: "",
     antecedente: "",
     nivel: 1,
     pv_base_nivel_1: 11,
@@ -175,7 +160,7 @@ export function criar_ficha_padrao() {
     bonus_proficiencia: 2,
     ganhos_pv_niveis: [],
     atributos: { ...ATRIBUTOS_PADRAO },
-    pericias: PERICIAS_PADRAO.map((pericia) => ({ ...pericia }))
+    pericias: obter_pericias_padrao()
   };
   base.pv_base_nivel_1 = calcular_pv_maximo_dnd({ ...base, nivel: 1 });
   base.pv_maximo = base.pv_base_nivel_1;
@@ -191,7 +176,7 @@ function mesclar_pericias_dnd5e(pericias_entrada) {
     });
   }
 
-  return PERICIAS_PADRAO.map((padrao) => {
+  return obter_pericias_padrao().map((padrao) => {
     const salva = mapa_entrada.get(padrao.id) || {};
     return {
       ...padrao,

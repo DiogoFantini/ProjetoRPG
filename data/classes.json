@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "Digitado manualmente no projeto original",
+    "licenca": null,
+    "atribuicao": null,
+    "revisado": false,
+    "descricao": "Classes jogáveis (dado de vida e média fixa)."
+  },
+  "dados": {
+    "barbaro": {
+      "id": "barbaro",
+      "nome": "Bárbaro",
+      "dado_vida": 12,
+      "media_fixa": 7
+    },
+    "bardo": {
+      "id": "bardo",
+      "nome": "Bardo",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "bruxo": {
+      "id": "bruxo",
+      "nome": "Bruxo",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "clerigo": {
+      "id": "clerigo",
+      "nome": "Clérigo",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "druida": {
+      "id": "druida",
+      "nome": "Druida",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "feiticeiro": {
+      "id": "feiticeiro",
+      "nome": "Feiticeiro",
+      "dado_vida": 6,
+      "media_fixa": 4
+    },
+    "guerreiro": {
+      "id": "guerreiro",
+      "nome": "Guerreiro",
+      "dado_vida": 10,
+      "media_fixa": 6
+    },
+    "ladino": {
+      "id": "ladino",
+      "nome": "Ladino",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "mago": {
+      "id": "mago",
+      "nome": "Mago",
+      "dado_vida": 6,
+      "media_fixa": 4
+    },
+    "monge": {
+      "id": "monge",
+      "nome": "Monge",
+      "dado_vida": 8,
+      "media_fixa": 5
+    },
+    "paladino": {
+      "id": "paladino",
+      "nome": "Paladino",
+      "dado_vida": 10,
+      "media_fixa": 6
+    },
+    "patrulheiro": {
+      "id": "patrulheiro",
+      "nome": "Patrulheiro",
+      "dado_vida": 10,
+      "media_fixa": 6
+    }
+  }
+}

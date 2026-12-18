@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "Digitado manualmente no projeto original",
+    "licenca": null,
+    "atribuicao": null,
+    "revisado": false,
+    "descricao": "Antecedentes, talento de origem e perícias sugeridas."
+  },
+  "dados": {
+    "guia": {
+      "id": "guia",
+      "nome": "Guia",
+      "talento_origem": "Alerta",
+      "descricao_talento": "Soma bônus de proficiência na Iniciativa e pode trocar a iniciativa com aliado disposto.",
+      "pericias_sugeridas": [
+        "furtividade",
+        "sobrevivencia"
+      ]
+    },
+    "soldado": {
+      "id": "soldado",
+      "nome": "Soldado",
+      "talento_origem": "Atacante Selvagem",
+      "descricao_talento": "Uma vez por turno, ao acertar um ataque com arma, pode rolar os dados de dano duas vezes e usar o melhor.",
+      "pericias_sugeridas": [
+        "atletismo",
+        "intimidacao"
+      ]
+    },
+    "escriba": {
+      "id": "escriba",
+      "nome": "Escriba",
+      "talento_origem": "Habilidoso",
+      "descricao_talento": "Ganha proficiência em três perícias ou ferramentas adicionais à sua escolha.",
+      "pericias_sugeridas": [
+        "investigacao",
+        "persuasao"
+      ]
+    },
+    "acolito": {
+      "id": "acolito",
+      "nome": "Acólito",
+      "talento_origem": "Iniciado em Magia (Clérigo)",
+      "descricao_talento": "Aprende dois truques e uma magia de 1º círculo da lista de Clérigo.",
+      "pericias_sugeridas": [
+        "intuicao",
+        "religiao"
+      ]
+    }
+  }
+}

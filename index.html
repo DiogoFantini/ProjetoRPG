@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chatbot RPG — Mestre IA & Ficha (D&D 5e 2024)</title>
   <link rel="stylesheet" href="estilos_rpg.css" />
 </head>
+
 <body>
   <div class="container_mesa">
     <!-- Coluna Principal: Chat Narrativo do Mestre -->
@@ -42,14 +44,8 @@
 
       <form id="formulario_acao" class="formulario_acao">
         <label for="entrada_acao" class="sr_only">Digite sua ação</label>
-        <input
-          id="entrada_acao"
-          name="entrada_acao"
-          type="text"
-          placeholder="Descreva o que seu personagem faz..."
-          autocomplete="off"
-          required
-        />
+        <input id="entrada_acao" name="entrada_acao" type="text" placeholder="Descreva o que seu personagem faz..."
+          autocomplete="off" required />
         <button id="botao_enviar_acao" type="submit" class="botao_primario">
           Enviar
         </button>
@@ -88,18 +84,6 @@
             <label for="classe_personagem">Classe (D&amp;D 2024)</label>
             <div class="linha_classe_multiclasse">
               <select id="classe_personagem" class="seletor_ficha">
-                <option value="barbaro">Bárbaro (d12)</option>
-                <option value="bardo">Bardo (d8)</option>
-                <option value="bruxo">Bruxo (d8)</option>
-                <option value="clerigo">Clérigo (d8)</option>
-                <option value="druida">Druida (d8)</option>
-                <option value="feiticeiro">Feiticeiro (d6)</option>
-                <option value="guerreiro">Guerreiro (d10)</option>
-                <option value="ladino">Ladino (d8)</option>
-                <option value="mago">Mago (d6)</option>
-                <option value="monge">Monge (d8)</option>
-                <option value="paladino">Paladino (d10)</option>
-                <option value="patrulheiro">Patrulheiro (d10)</option>
               </select>
               <label class="caixa_multiclasse" title="Habilita multiclasse quando o nível é maior que 1">
                 <input id="checkbox_multiclasse" type="checkbox" disabled />
@@ -111,18 +95,6 @@
           <div id="bloco_classe_secundaria" class="campo_grupo oculto">
             <label for="classe_secundaria">Classe Secundária (Multiclasse)</label>
             <select id="classe_secundaria" class="seletor_ficha">
-              <option value="barbaro">Bárbaro (d12)</option>
-              <option value="bardo">Bardo (d8)</option>
-              <option value="bruxo">Bruxo (d8)</option>
-              <option value="clerigo">Clérigo (d8)</option>
-              <option value="druida">Druida (d8)</option>
-              <option value="feiticeiro">Feiticeiro (d6)</option>
-              <option value="guerreiro">Guerreiro (d10)</option>
-              <option value="ladino">Ladino (d8)</option>
-              <option value="mago">Mago (d6)</option>
-              <option value="monge">Monge (d8)</option>
-              <option value="paladino">Paladino (d10)</option>
-              <option value="patrulheiro">Patrulheiro (d10)</option>
             </select>
           </div>
 
@@ -130,7 +102,8 @@
           <div id="painel_subir_nivel" class="painel_subir_nivel oculto">
             <p id="texto_subir_nivel" class="texto_subir_nivel"></p>
             <p id="aviso_risco_dado" class="aviso_risco_dado">
-              Ao rolar o dado de vida, você corre o risco de tirar o menor valor possível (1) ou a sorte de tirar o maior valor possível do dado.
+              Ao rolar o dado de vida, você corre o risco de tirar o menor valor possível (1) ou a sorte de tirar o
+              maior valor possível do dado.
             </p>
             <div class="linha_dupla">
               <button id="botao_pv_media" type="button" class="botao_secundario">
@@ -143,9 +116,19 @@
           </div>
 
           <div class="campo_grupo">
-            <label for="antecedente_personagem">Antecedente (2024)</label>
-            <input id="antecedente_personagem" type="text" placeholder="Ex.: Guia, Escriba, Soldado..." />
+            <label for="especie_personagem">Espécie (2024)</label>
+            <select id="especie_personagem" class="seletor_ficha">
+              <option value="">— Selecionar —</option>
+            </select>
           </div>
+
+          <div class="campo_grupo">
+            <label for="antecedente_personagem">Antecedente (2024)</label>
+            <input id="antecedente_personagem" type="text" list="lista_antecedentes" placeholder="Ex.: Guia, Escriba, Soldado..." />
+            <datalist id="lista_antecedentes"></datalist>
+          </div>
+
+          <div id="detalhes_origem" class="detalhes_origem oculto"></div>
 
           <div class="linha_dupla">
             <div class="campo_grupo">
@@ -196,7 +179,7 @@
         </section>
 
         <section class="bloco_ficha">
-          <h3>Perícias (18)</h3>
+          <h3 id="titulo_pericias">Perícias</h3>
           <ul id="lista_pericias" class="lista_pericias"></ul>
         </section>
 
@@ -234,13 +217,55 @@
       formatar_sinal,
       SIGLAS_ATRIBUTOS,
       obter_classe_dnd,
+      listar_classes_dnd,
       aplicar_ganho_nivel_pv
     } from "./calculo_ficha.js";
+    import { carregar_catalogo, ErroCatalogo } from "./catalogo_dados.js";
+    import {
+      listar_especies_dnd,
+      listar_antecedentes_dnd,
+      buscar_especie_dnd,
+      buscar_antecedente_dnd,
+      buscar_antecedente_por_nome
+    } from "./dados_especies_antecedentes.js";
     import { criar_controlador_turno } from "./controlador_turno.js";
     import {
       iniciar_seletor_e_json,
       obter_cenario_por_id
     } from "./cenarios_e_exportacao.js";
+    import { obter_ganhos_nivel_classe } from "./dados_progressao_classes.js";
+
+    function exibir_falha_catalogo(erro) {
+      const aviso = document.createElement("div");
+      aviso.className = "aviso_catalogo";
+      const titulo = document.createElement("strong");
+      titulo.textContent = "Não foi possível carregar os dados do jogo (pasta data/).";
+      aviso.appendChild(titulo);
+      const detalhes = document.createElement("ul");
+      const linhas = erro instanceof ErroCatalogo && erro.erros.length > 0
+        ? erro.erros.slice(0, 8)
+        : [erro?.message || String(erro)];
+      linhas.forEach((linha) => {
+        const li = document.createElement("li");
+        li.textContent = linha;
+        detalhes.appendChild(li);
+      });
+      if (erro?.erros?.length > 8) {
+        const li = document.createElement("li");
+        li.textContent = `... e mais ${erro.erros.length - 8} erro(s). Rode "npm run validar" para a lista completa.`;
+        detalhes.appendChild(li);
+      }
+      aviso.appendChild(detalhes);
+      document.body.prepend(aviso);
+    }
+
+    try {
+      await carregar_catalogo();
+    } catch (erro) {
+      console.error(erro);
+      exibir_falha_catalogo(erro);
+      throw erro;
+    }
 
     let ficha_atual = carregar_ficha_local();
     let nivel_pendente_escolha = null;
@@ -258,11 +283,43 @@
     const botao_pv_media = document.getElementById("botao_pv_media");
     const botao_pv_rolar = document.getElementById("botao_pv_rolar");
     const campo_antecedente = document.getElementById("antecedente_personagem");
+    const seletor_especie = document.getElementById("especie_personagem");
+    const lista_antecedentes = document.getElementById("lista_antecedentes");
+    const detalhes_origem = document.getElementById("detalhes_origem");
+    const titulo_pericias = document.getElementById("titulo_pericias");
     const campo_pv_atual = document.getElementById("pv_atual");
     const campo_pv_maximo = document.getElementById("pv_maximo");
     const indicador_proficiencia = document.getElementById("indicador_proficiencia");
     const lista_pericias_el = document.getElementById("lista_pericias");
     const historico_mensagens = document.getElementById("historico_mensagens");
+    const lista_ganhos_nivel = document.getElementById("lista_ganhos_nivel");
+
+    function popular_selects_do_catalogo() {
+      [seletor_classe, seletor_classe_secundaria].forEach((select) => {
+        select.innerHTML = "";
+        listar_classes_dnd().forEach((classe) => {
+          const opcao = document.createElement("option");
+          opcao.value = classe.id;
+          opcao.textContent = `${classe.nome} (d${classe.dado_vida})`;
+          select.appendChild(opcao);
+        });
+      });
+
+      listar_especies_dnd().forEach((especie) => {
+        const opcao = document.createElement("option");
+        opcao.value = especie.id;
+        opcao.textContent = especie.nome;
+        seletor_especie.appendChild(opcao);
+      });
+
+      listar_antecedentes_dnd().forEach((antecedente) => {
+        const opcao = document.createElement("option");
+        opcao.value = antecedente.nome;
+        lista_antecedentes.appendChild(opcao);
+      });
+    }
+
+    popular_selects_do_catalogo();
 
     function escapar_html(texto) {
       const div = document.createElement("div");
@@ -316,22 +373,43 @@
       }
     }
 
-    function atualizar_painel_subir_nivel() {
-      if (!nivel_pendente_escolha) {
-        painel_subir_nivel.classList.add("oculto");
-        return;
-      }
+function atualizar_painel_subir_nivel() {
+  if (!nivel_pendente_escolha) {
+    painel_subir_nivel.classList.add("oculto");
+    return;
+  }
 
-      const classe_ganho = obter_classe_para_ganho();
-      const mod_con = ficha_atual.modificadores?.constituicao ?? 0;
-      const ganho_media = Math.max(1, classe_ganho.media_fixa + mod_con);
+  const classe_ganho = obter_classe_para_ganho();
+  const mod_con = ficha_atual.modificadores?.constituicao ?? 0;
+  const ganho_media = Math.max(1, classe_ganho.media_fixa + mod_con);
 
-      painel_subir_nivel.classList.remove("oculto");
-      texto_subir_nivel.textContent = `Subindo para o nível ${nivel_pendente_escolha} (${classe_ganho.nome} • d${classe_ganho.dado_vida}): você quer a média (+${ganho_media} PV) ou arriscar rolar 1d${classe_ganho.dado_vida}?`;
-      aviso_risco_dado.textContent = `Ao rolar 1d${classe_ganho.dado_vida}, existe a chance de tirar o menor valor possível (1) ou o maior valor possível (${classe_ganho.dado_vida}), somando ${formatar_sinal(mod_con)} de Constituição (mínimo +1 PV).`;
-      botao_pv_media.textContent = `Média (+${ganho_media} PV)`;
-      botao_pv_rolar.textContent = `Rolar 1d${classe_ganho.dado_vida}`;
-    }
+  painel_subir_nivel.classList.remove("oculto");
+  texto_subir_nivel.textContent = `Subindo para o nível ${nivel_pendente_escolha} (${classe_ganho.nome} • d${classe_ganho.dado_vida}): você quer a média (+${ganho_media} PV) ou arriscar rolar 1d${classe_ganho.dado_vida}?`;
+  aviso_risco_dado.textContent = `Ao rolar 1d${classe_ganho.dado_vida}, existe a chance de tirar o menor valor possível (1) ou o maior valor possível (${classe_ganho.dado_vida}), somando ${formatar_sinal(mod_con)} de Constituição (mínimo +1 PV).`;
+  botao_pv_media.textContent = `Média (+${ganho_media} PV)`;
+  botao_pv_rolar.textContent = `Rolar 1d${classe_ganho.dado_vida}`;
+
+  const ganhos = obter_ganhos_nivel_classe(
+    classe_ganho.id,
+    nivel_pendente_escolha
+  );
+  lista_ganhos_nivel.innerHTML = "";
+
+  if (ganhos.length === 0) {
+    const li = document.createElement("li");
+    li.textContent =
+      "Sem marcos cadastrados neste nível na tabela atual; aplique os PV da classe.";
+    lista_ganhos_nivel.appendChild(li);
+    return;
+  }
+
+  ganhos.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.nome}: ${item.descricao}`;
+    lista_ganhos_nivel.appendChild(li);
+  });
+}
+
 
     function renderizar_lista_pericias() {
       lista_pericias_el.innerHTML = "";
@@ -386,8 +464,55 @@
       });
     }
 
+    function renderizar_detalhes_origem() {
+      detalhes_origem.innerHTML = "";
+      const especie = buscar_especie_dnd(ficha_atual.especie_id);
+      const antecedente =
+        buscar_antecedente_dnd(ficha_atual.antecedente_id) ||
+        buscar_antecedente_por_nome(ficha_atual.antecedente);
+
+      if (!especie && !antecedente) {
+        detalhes_origem.classList.add("oculto");
+        return;
+      }
+
+      const adicionar_bloco = (titulo, linhas) => {
+        const bloco = document.createElement("div");
+        const cabecalho = document.createElement("strong");
+        cabecalho.textContent = titulo;
+        bloco.appendChild(cabecalho);
+        linhas.forEach((texto) => {
+          const p = document.createElement("p");
+          p.textContent = texto;
+          bloco.appendChild(p);
+        });
+        detalhes_origem.appendChild(bloco);
+      };
+
+      if (especie) {
+        adicionar_bloco(
+          `${especie.nome} • deslocamento ${especie.deslocamento_metros} m`,
+          especie.tracos.map((traco) => `${traco.nome}: ${traco.descricao}`)
+        );
+      }
+
+      if (antecedente) {
+        const nomes_pericias = antecedente.pericias_sugeridas.map(
+          (id) => ficha_atual.pericias.find((p) => p.id === id)?.nome || id
+        );
+        adicionar_bloco(`Antecedente: ${antecedente.nome}`, [
+          `Talento de origem — ${antecedente.talento_origem}: ${antecedente.descricao_talento}`,
+          `Perícias sugeridas: ${nomes_pericias.join(", ")}`
+        ]);
+      }
+
+      detalhes_origem.classList.remove("oculto");
+    }
+
     function renderizar_ficha() {
       ficha_atual = recalcular_ficha(ficha_atual);
+      titulo_pericias.textContent = `Perícias (${ficha_atual.pericias.length})`;
+      seletor_especie.value = ficha_atual.especie_id || "";
 
       campo_nome.value = ficha_atual.nome;
       if (!nivel_pendente_escolha) {
@@ -415,6 +540,7 @@
       });
 
       renderizar_lista_pericias();
+      renderizar_detalhes_origem();
       salvar_ficha_local(ficha_atual);
       controlador?.sincronizar_ficha_visual?.();
     }
@@ -495,6 +621,16 @@
 
     campo_antecedente.addEventListener("input", (e) => {
       ficha_atual.antecedente = e.target.value;
+      ficha_atual.antecedente_id = buscar_antecedente_por_nome(e.target.value)?.id || "";
+      renderizar_detalhes_origem();
+      salvar_ficha_local(ficha_atual);
+    });
+
+    seletor_especie.addEventListener("change", (e) => {
+      const especie = buscar_especie_dnd(e.target.value);
+      ficha_atual.especie_id = especie?.id || "";
+      ficha_atual.especie = especie?.nome || "";
+      renderizar_detalhes_origem();
       salvar_ficha_local(ficha_atual);
     });
 
@@ -582,4 +718,5 @@
     renderizar_ficha();
   </script>
 </body>
+
 </html>
