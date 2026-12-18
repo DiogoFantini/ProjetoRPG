@@ -19,10 +19,10 @@ Todas as regras usadas pela ficha ficam em JSON, em português, **sem nada digit
 
 | Arquivo                   | Conteúdo                                         |
 | ------------------------- | ------------------------------------------------ |
-| `classes.json`            | classes, dado de vida e média fixa               |
+| `classes.json`            | classes: dado de vida, salvaguardas, perícias, proficiências e equipamento inicial |
 | `pericias.json`           | perícias e atributo-chave                        |
-| `especies.json`           | espécies, deslocamento (m) e traços              |
-| `antecedentes.json`       | antecedentes, talento de origem, perícias        |
+| `especies.json`           | espécies, tamanho, deslocamento (m) e traços     |
+| `antecedentes.json`       | antecedentes, atributos, talento, perícias, equipamento |
 | `progressao_classes.json` | habilidades por classe e nível                   |
 
 Cada arquivo tem a forma `{ "_meta": {...}, "dados": { "<id>": {...} } }`.
@@ -63,3 +63,26 @@ A API é usada **só no momento de importar**, nunca enquanto o app roda.
 
 Antes de importar de qualquer fonte, confira a licença. Atribuição é obrigatória em licenças como CC-BY.
 Evite copiar texto de livros oficiais traduzidos: esse conteúdo é protegido por direitos autorais.
+
+## Conteúdo atual (somente o que a SRD 5.2.1 permite usar)
+
+Todo o conteúdo de regras do projeto vem da SRD 5.2.1 (CC-BY-4.0) e foi traduzido para o português:
+
+- 9 espécies: Draconato, Anão, Elfo, Gnomo, Golias, Halfling, Humano, Orc e Tiefling.
+- 4 antecedentes: Acólito, Criminoso, Sábio e Soldado (com seus talentos de origem).
+- 12 classes, cada uma com sua subclasse da SRD citada, e as características de classe dos níveis 1 a 5.
+- 18 perícias.
+
+Guia e Escriba foram removidos: não fazem parte da SRD (são do Livro do Jogador, protegido por direitos autorais).
+Distâncias foram convertidas para metros (5 pés = 1,5 m). Nomes originais ficam em `nome_en`.
+
+Ainda não incluído: níveis 6 a 20, características de subclasse, tabelas numéricas por nível (espaços de magia,
+usos por nível), magias, equipamentos e talentos além dos de origem.
+
+Todo o conteúdo está marcado com `"revisado": false`: a tradução foi feita por IA e deve ser revisada.
+Termos como "Pau para Toda Obra" ou "Atacante Selvagem" podem diferir da tradução oficial publicada no Brasil.
+
+## Atribuição (obrigatória)
+
+A licença CC-BY-4.0 exige que o texto de atribuição acompanhe qualquer trabalho que use a SRD. Ele aparece no
+painel "Créditos e licença" do app e em `_meta.atribuicao` de cada arquivo de `data/`. Mantenha-o ao publicar.

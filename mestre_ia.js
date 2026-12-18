@@ -1,5 +1,5 @@
 const ENDPOINT_MESTRE = "/api/mestre";
-const TEMPO_LIMITE_MS = 20000;
+const TEMPO_LIMITE_MS = 60000;
 
 export function montar_resumo_ficha(ficha_calculada) {
   if (!ficha_calculada) return {};

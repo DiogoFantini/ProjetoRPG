@@ -1,70 +1,256 @@
 {
   "_meta": {
     "schema_versao": 1,
-    "fonte": "Digitado manualmente no projeto original",
-    "licenca": null,
-    "atribuicao": null,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), traduzido para o português neste projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
     "revisado": false,
-    "descricao": "Espécies jogáveis e seus traços."
+    "descricao": "Espécies jogáveis da SRD 5.2.1 e seus traços. Distâncias convertidas para metros (5 pés = 1,5 m)."
   },
   "dados": {
-    "humano": {
-      "id": "humano",
-      "nome": "Humano",
+    "draconato": {
+      "id": "draconato",
+      "nome": "Draconato",
+      "nome_en": "Dragonborn",
+      "tamanho": "Médio (cerca de 1,5 a 2,1 m)",
       "deslocamento_metros": 9,
       "tracos": [
         {
-          "nome": "Engenhoso",
-          "descricao": "Ganha Inspiração Heroica ao concluir um descanso longo."
+          "nome": "Ancestralidade Dracônica",
+          "nome_en": "Draconic Ancestry",
+          "descricao": "Sua linhagem descende de um progenitor dragão. Escolha o tipo de dragão: isso define o tipo de dano do seu Sopro e da sua Resistência a Dano. Preto, Cobre: Ácido. Azul, Bronze: Elétrico. Latão, Ouro, Vermelho: Fogo. Verde: Veneno. Prata, Branco: Frio."
         },
         {
-          "nome": "Versátil",
-          "descricao": "Ganha um talento de origem adicional e treino em uma perícia extra."
-        }
-      ]
-    },
-    "elfo": {
-      "id": "elfo",
-      "nome": "Elfo",
-      "deslocamento_metros": 9,
-      "tracos": [
+          "nome": "Sopro",
+          "nome_en": "Breath Weapon",
+          "descricao": "Quando realiza a ação de Atacar no seu turno, você pode substituir um dos ataques por uma expiração de energia mágica em um Cone de 4,5 m ou em uma Linha de 9 m de comprimento por 1,5 m de largura (escolha a forma a cada uso). Cada criatura na área faz uma salvaguarda de Destreza (CD 8 + seu modificador de Constituição + seu Bônus de Proficiência). Em uma falha, sofre 1d10 de dano do tipo da sua Ancestralidade Dracônica; em um sucesso, sofre metade. O dano aumenta em 1d10 nos níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10). Você pode usar o Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Longo."
+        },
+        {
+          "nome": "Resistência a Dano",
+          "nome_en": "Damage Resistance",
+          "descricao": "Você tem Resistência ao tipo de dano determinado pela sua Ancestralidade Dracônica."
+        },
         {
           "nome": "Visão no Escuro",
-          "descricao": "Enxerga na penumbra e escuridão dentro do alcance definido pela espécie."
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 18 metros."
         },
         {
-          "nome": "Linhagem Élfica & Transe",
-          "descricao": "Recebe magias de linhagem e descansa em transe de 4 horas."
+          "nome": "Voo Dracônico",
+          "nome_en": "Draconic Flight",
+          "descricao": "No nível de personagem 5, você pode canalizar magia dracônica para voar temporariamente. Como Ação Bônus, surgem asas espectrais nas suas costas que duram 10 minutos, até você recolhê-las (sem ação) ou ficar Incapacitado. Nesse período, você tem Deslocamento de Voo igual ao seu Deslocamento. As asas parecem feitas da mesma energia do seu Sopro. Depois de usar este traço, só pode usá-lo novamente após um Descanso Longo."
         }
       ]
     },
     "anao": {
       "id": "anao",
       "nome": "Anão",
-      "deslocamento_metros": 7.5,
+      "nome_en": "Dwarf",
+      "tamanho": "Médio (cerca de 1,2 a 1,5 m)",
+      "deslocamento_metros": 9,
       "tracos": [
         {
           "nome": "Visão no Escuro",
-          "descricao": "Enxerga na penumbra e escuridão no alcance padrão de visão no escuro."
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 36 metros."
         },
         {
           "nome": "Resiliência Anã",
-          "descricao": "Vantagem ou resistência associada a venenos e +1 PV por nível."
+          "nome_en": "Dwarven Resilience",
+          "descricao": "Você tem Resistência a dano de Veneno e Vantagem em salvaguardas para evitar ou encerrar a condição Envenenado."
+        },
+        {
+          "nome": "Robustez Anã",
+          "nome_en": "Dwarven Toughness",
+          "descricao": "Seu máximo de Pontos de Vida aumenta em 1 e aumenta em 1 novamente sempre que você ganha um nível."
+        },
+        {
+          "nome": "Conhecimento da Pedra",
+          "nome_en": "Stonecunning",
+          "descricao": "Como Ação Bônus, você ganha Sentido de Vibração (Tremorsense) com alcance de 18 metros por 10 minutos. Você precisa estar sobre uma superfície de pedra ou tocando uma, natural ou trabalhada. Você pode usar esta Ação Bônus um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Longo."
+        }
+      ]
+    },
+    "elfo": {
+      "id": "elfo",
+      "nome": "Elfo",
+      "nome_en": "Elf",
+      "tamanho": "Médio (cerca de 1,5 a 1,8 m)",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Visão no Escuro",
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 18 metros."
+        },
+        {
+          "nome": "Linhagem Élfica",
+          "nome_en": "Elven Lineage",
+          "descricao": "Você faz parte de uma linhagem que concede habilidades sobrenaturais. Escolha uma linhagem e receba o benefício de nível 1. Nos níveis de personagem 3 e 5, você aprende uma magia de nível mais alto; ela fica sempre preparada, pode ser conjurada uma vez sem espaço de magia (recupera o uso no Descanso Longo) e também pode ser conjurada com seus espaços de magia. Inteligência, Sabedoria ou Carisma é sua habilidade de conjuração para essas magias (escolha ao selecionar a linhagem). Drow — nível 1: sua Visão no Escuro aumenta para 36 m e você conhece o truque Luzes Dançantes (Dancing Lights); nível 3: Fogo das Fadas (Faerie Fire); nível 5: Escuridão (Darkness). Alto Elfo — nível 1: você conhece o truque Prestidigitação (Prestidigitation) e, ao terminar um Descanso Longo, pode trocá-lo por outro truque da lista de Mago; nível 3: Detectar Magia (Detect Magic); nível 5: Passo Nebuloso (Misty Step). Elfo da Floresta — nível 1: seu Deslocamento aumenta para 10,5 m e você conhece o truque Arte Druídica (Druidcraft); nível 3: Passos Largos (Longstrider); nível 5: Passos sem Pegadas (Pass without Trace)."
+        },
+        {
+          "nome": "Ancestralidade Feérica",
+          "nome_en": "Fey Ancestry",
+          "descricao": "Você tem Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado."
+        },
+        {
+          "nome": "Sentidos Aguçados",
+          "nome_en": "Keen Senses",
+          "descricao": "Você tem proficiência na perícia Intuição, Percepção ou Sobrevivência (à sua escolha)."
+        },
+        {
+          "nome": "Transe",
+          "nome_en": "Trance",
+          "descricao": "Você não precisa dormir e a magia não pode colocá-lo para dormir. Você pode terminar um Descanso Longo em 4 horas se passar esse tempo em meditação semelhante a um transe, durante a qual permanece consciente."
+        }
+      ]
+    },
+    "gnomo": {
+      "id": "gnomo",
+      "nome": "Gnomo",
+      "nome_en": "Gnome",
+      "tamanho": "Pequeno (cerca de 0,9 a 1,2 m)",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Visão no Escuro",
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 18 metros."
+        },
+        {
+          "nome": "Astúcia Gnômica",
+          "nome_en": "Gnomish Cunning",
+          "descricao": "Você tem Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma."
+        },
+        {
+          "nome": "Linhagem Gnômica",
+          "nome_en": "Gnomish Lineage",
+          "descricao": "Escolha uma das opções; qualquer que seja, Inteligência, Sabedoria ou Carisma é sua habilidade de conjuração para essas magias (escolha ao selecionar a linhagem). Gnomo da Floresta: você conhece o truque Ilusão Menor (Minor Illusion) e sempre tem a magia Falar com Animais (Speak with Animals) preparada; pode conjurá-la sem espaço de magia um número de vezes igual ao seu Bônus de Proficiência (recupera todos os usos no Descanso Longo) e também pode usar seus espaços de magia. Gnomo das Rochas: você conhece os truques Reparar (Mending) e Prestidigitação (Prestidigitation). Além disso, pode gastar 10 minutos conjurando Prestidigitação para criar um dispositivo mecânico Miúdo (CA 5, 1 PV), como um brinquedo, um acendedor ou uma caixa de música. Ao criá-lo, você escolhe um efeito da Prestidigitação como sua função; o dispositivo produz esse efeito sempre que você ou outra criatura gasta uma Ação Bônus para ativá-lo com um toque. Você pode ter três desses dispositivos ao mesmo tempo; cada um se desfaz 8 horas após a criação ou quando você o desmonta com um toque como ação de Utilizar."
+        }
+      ]
+    },
+    "golias": {
+      "id": "golias",
+      "nome": "Golias",
+      "nome_en": "Goliath",
+      "tamanho": "Médio (cerca de 2,1 a 2,4 m)",
+      "deslocamento_metros": 10.5,
+      "tracos": [
+        {
+          "nome": "Ancestralidade Gigante",
+          "nome_en": "Giant Ancestry",
+          "descricao": "Você descende de Gigantes. Escolha um dos benefícios abaixo (uma dádiva sobrenatural da sua ancestralidade). Você pode usar o benefício escolhido um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Longo. Salto das Nuvens (Gigante das Nuvens): como Ação Bônus, você se teletransporta magicamente até 9 m para um espaço desocupado que possa ver. Queimadura do Fogo (Gigante do Fogo): ao acertar um alvo com um ataque e causar dano, pode causar também 1d10 de dano de Fogo. Frio do Gelo (Gigante do Gelo): ao acertar um alvo com um ataque e causar dano, pode causar também 1d6 de dano de Frio e reduzir o Deslocamento dele em 3 m até o início do seu próximo turno. Tropeço da Colina (Gigante da Colina): ao acertar uma criatura Grande ou menor e causar dano, pode deixá-la com a condição Caído. Resistência da Pedra (Gigante da Pedra): ao sofrer dano, pode usar uma Reação para rolar 1d12, somar seu modificador de Constituição e reduzir o dano nesse total. Trovão da Tempestade (Gigante da Tempestade): ao sofrer dano de uma criatura a até 18 m, pode usar uma Reação para causar 1d8 de dano Trovejante a ela."
+        },
+        {
+          "nome": "Forma Grande",
+          "nome_en": "Large Form",
+          "descricao": "A partir do nível de personagem 5, você pode mudar seu tamanho para Grande como Ação Bônus, se houver espaço suficiente. A transformação dura 10 minutos ou até você encerrá-la (sem ação). Nesse período, você tem Vantagem em testes de Força e seu Deslocamento aumenta em 3 m. Depois de usar este traço, só pode usá-lo novamente após um Descanso Longo."
+        },
+        {
+          "nome": "Constituição Poderosa",
+          "nome_en": "Powerful Build",
+          "descricao": "Você tem Vantagem em qualquer teste de habilidade para encerrar a condição Agarrado. Você também conta como um tamanho maior ao determinar sua capacidade de carga."
         }
       ]
     },
     "halfling": {
       "id": "halfling",
       "nome": "Halfling",
-      "deslocamento_metros": 7.5,
+      "nome_en": "Halfling",
+      "tamanho": "Pequeno (cerca de 0,6 a 0,9 m)",
+      "deslocamento_metros": 9,
       "tracos": [
         {
-          "nome": "Sorte",
-          "descricao": "Quando rolar 1 no d20 em ataque, teste de atributo ou salvaguarda, pode rolar novamente."
+          "nome": "Corajoso",
+          "nome_en": "Brave",
+          "descricao": "Você tem Vantagem em salvaguardas para evitar ou encerrar a condição Amedrontado."
         },
         {
-          "nome": "Bravura",
-          "descricao": "Vantagem em salvaguardas contra a condição amedrontado."
+          "nome": "Agilidade Halfling",
+          "nome_en": "Halfling Nimbleness",
+          "descricao": "Você pode atravessar o espaço de qualquer criatura que seja de um tamanho maior que o seu, mas não pode parar no mesmo espaço."
+        },
+        {
+          "nome": "Sorte",
+          "nome_en": "Luck",
+          "descricao": "Quando você tira 1 no d20 de um Teste de D20, pode rolar o dado novamente e deve usar o novo resultado."
+        },
+        {
+          "nome": "Furtividade Natural",
+          "nome_en": "Naturally Stealthy",
+          "descricao": "Você pode realizar a ação de Esconder-se mesmo quando está obscurecido apenas por uma criatura que seja pelo menos um tamanho maior que o seu."
+        }
+      ]
+    },
+    "humano": {
+      "id": "humano",
+      "nome": "Humano",
+      "nome_en": "Human",
+      "tamanho": "Médio (cerca de 1,2 a 2,1 m) ou Pequeno (cerca de 0,6 a 1,2 m), à sua escolha",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Engenhoso",
+          "nome_en": "Resourceful",
+          "descricao": "Você ganha Inspiração Heroica sempre que termina um Descanso Longo."
+        },
+        {
+          "nome": "Habilidoso",
+          "nome_en": "Skillful",
+          "descricao": "Você ganha proficiência em uma perícia à sua escolha."
+        },
+        {
+          "nome": "Versátil",
+          "nome_en": "Versatile",
+          "descricao": "Você ganha um talento de Origem à sua escolha. Habilidoso é recomendado."
+        }
+      ]
+    },
+    "orc": {
+      "id": "orc",
+      "nome": "Orc",
+      "nome_en": "Orc",
+      "tamanho": "Médio (cerca de 1,8 a 2,1 m)",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Surto de Adrenalina",
+          "nome_en": "Adrenaline Rush",
+          "descricao": "Você pode realizar a ação de Disparada como Ação Bônus. Quando faz isso, ganha Pontos de Vida Temporários iguais ao seu Bônus de Proficiência. Você pode usar este traço um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Curto ou Longo."
+        },
+        {
+          "nome": "Visão no Escuro",
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 36 metros."
+        },
+        {
+          "nome": "Resistência Implacável",
+          "nome_en": "Relentless Endurance",
+          "descricao": "Quando você é reduzido a 0 Pontos de Vida, mas não morre na hora, pode ficar com 1 Ponto de Vida em vez disso. Depois de usar este traço, só pode usá-lo novamente após um Descanso Longo."
+        }
+      ]
+    },
+    "tiefling": {
+      "id": "tiefling",
+      "nome": "Tiefling",
+      "nome_en": "Tiefling",
+      "tamanho": "Médio (cerca de 1,2 a 2,1 m) ou Pequeno (cerca de 0,9 a 1,2 m), à sua escolha",
+      "deslocamento_metros": 9,
+      "tracos": [
+        {
+          "nome": "Visão no Escuro",
+          "nome_en": "Darkvision",
+          "descricao": "Você tem Visão no Escuro com alcance de 18 metros."
+        },
+        {
+          "nome": "Legado Ínfero",
+          "nome_en": "Fiendish Legacy",
+          "descricao": "Você é o receptor de um legado que concede habilidades sobrenaturais. Escolha um legado e receba o benefício de nível 1. Nos níveis de personagem 3 e 5, você aprende uma magia de nível mais alto; ela fica sempre preparada, pode ser conjurada uma vez sem espaço de magia (recupera o uso no Descanso Longo) e também pode ser conjurada com seus espaços de magia. Inteligência, Sabedoria ou Carisma é sua habilidade de conjuração para essas magias (escolha ao selecionar o legado). Abissal — nível 1: Resistência a dano de Veneno e o truque Spray Venenoso (Poison Spray); nível 3: Raio Nauseante (Ray of Sickness); nível 5: Imobilizar Pessoa (Hold Person). Ctônico — nível 1: Resistência a dano Necrótico e o truque Toque Arrepiante (Chill Touch); nível 3: Vida Falsa (False Life); nível 5: Raio do Enfraquecimento (Ray of Enfeeblement). Infernal — nível 1: Resistência a dano de Fogo e o truque Raio de Fogo (Fire Bolt); nível 3: Repreensão Diabólica (Hellish Rebuke); nível 5: Escuridão (Darkness)."
+        },
+        {
+          "nome": "Presença Sobrenatural",
+          "nome_en": "Otherworldly Presence",
+          "descricao": "Você conhece o truque Taumaturgia (Thaumaturgy). Ao conjurá-lo com este traço, a magia usa a mesma habilidade de conjuração do seu traço Legado Ínfero."
         }
       ]
     }

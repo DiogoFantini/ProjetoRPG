@@ -1,52 +1,84 @@
 {
   "_meta": {
     "schema_versao": 1,
-    "fonte": "Digitado manualmente no projeto original",
-    "licenca": null,
-    "atribuicao": null,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), traduzido para o português neste projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
     "revisado": false,
-    "descricao": "Antecedentes, talento de origem e perícias sugeridas."
+    "descricao": "Antecedentes da SRD 5.2.1: atributos, talento de origem, perícias, ferramenta e equipamento."
   },
   "dados": {
-    "guia": {
-      "id": "guia",
-      "nome": "Guia",
-      "talento_origem": "Alerta",
-      "descricao_talento": "Soma bônus de proficiência na Iniciativa e pode trocar a iniciativa com aliado disposto.",
+    "acolito": {
+      "id": "acolito",
+      "nome": "Acólito",
+      "nome_en": "Acolyte",
+      "atributos": [
+        "inteligencia",
+        "sabedoria",
+        "carisma"
+      ],
+      "talento_origem": "Iniciado em Magia (Clérigo)",
+      "descricao_talento": "Dois Truques: você aprende dois truques à sua escolha da lista de Clérigo. Inteligência, Sabedoria ou Carisma é sua habilidade de conjuração para as magias deste talento (escolha ao selecioná-lo). Magia de Nível 1: escolha uma magia de nível 1 da mesma lista; ela fica sempre preparada, você pode conjurá-la uma vez sem espaço de magia (recupera o uso ao terminar um Descanso Longo) e também pode conjurá-la com seus espaços de magia. Troca de Magia: sempre que ganha um nível, você pode trocar uma das magias escolhidas para este talento por outra do mesmo nível da lista escolhida. Repetível: pode ser escolhido mais de uma vez, mas com uma lista de magias diferente a cada vez.",
       "pericias_sugeridas": [
-        "furtividade",
-        "sobrevivencia"
-      ]
+        "intuicao",
+        "religiao"
+      ],
+      "ferramenta": "Suprimentos de Calígrafo",
+      "equipamento": "Escolha A ou B: (A) Suprimentos de Calígrafo, Livro (orações), Símbolo Sagrado, Pergaminho (10 folhas), Manto e 8 PO; ou (B) 50 PO"
+    },
+    "criminoso": {
+      "id": "criminoso",
+      "nome": "Criminoso",
+      "nome_en": "Criminal",
+      "atributos": [
+        "destreza",
+        "constituicao",
+        "inteligencia"
+      ],
+      "talento_origem": "Alerta",
+      "descricao_talento": "Proficiência em Iniciativa: ao rolar Iniciativa, você pode somar seu Bônus de Proficiência à rolagem. Troca de Iniciativa: imediatamente após rolar Iniciativa, você pode trocar sua Iniciativa com a de um aliado disposto no mesmo combate. Você não pode fazer essa troca se você ou o aliado estiver com a condição Incapacitado.",
+      "pericias_sugeridas": [
+        "prestidigitacao",
+        "furtividade"
+      ],
+      "ferramenta": "Ferramentas de Ladrão",
+      "equipamento": "Escolha A ou B: (A) 2 Adagas, Ferramentas de Ladrão, Pé de Cabra, 2 Bolsas, Roupas de Viajante e 16 PO; ou (B) 50 PO"
+    },
+    "sabio": {
+      "id": "sabio",
+      "nome": "Sábio",
+      "nome_en": "Sage",
+      "atributos": [
+        "constituicao",
+        "inteligencia",
+        "sabedoria"
+      ],
+      "talento_origem": "Iniciado em Magia (Mago)",
+      "descricao_talento": "Dois Truques: você aprende dois truques à sua escolha da lista de Mago. Inteligência, Sabedoria ou Carisma é sua habilidade de conjuração para as magias deste talento (escolha ao selecioná-lo). Magia de Nível 1: escolha uma magia de nível 1 da mesma lista; ela fica sempre preparada, você pode conjurá-la uma vez sem espaço de magia (recupera o uso ao terminar um Descanso Longo) e também pode conjurá-la com seus espaços de magia. Troca de Magia: sempre que ganha um nível, você pode trocar uma das magias escolhidas para este talento por outra do mesmo nível da lista escolhida. Repetível: pode ser escolhido mais de uma vez, mas com uma lista de magias diferente a cada vez.",
+      "pericias_sugeridas": [
+        "arcanismo",
+        "historia"
+      ],
+      "ferramenta": "Suprimentos de Calígrafo",
+      "equipamento": "Escolha A ou B: (A) Bordão, Suprimentos de Calígrafo, Livro (história), Pergaminho (8 folhas), Manto e 8 PO; ou (B) 50 PO"
     },
     "soldado": {
       "id": "soldado",
       "nome": "Soldado",
+      "nome_en": "Soldier",
+      "atributos": [
+        "forca",
+        "destreza",
+        "constituicao"
+      ],
       "talento_origem": "Atacante Selvagem",
-      "descricao_talento": "Uma vez por turno, ao acertar um ataque com arma, pode rolar os dados de dano duas vezes e usar o melhor.",
+      "descricao_talento": "Uma vez por turno, ao acertar um alvo com uma arma, você pode rolar duas vezes os dados de dano da arma e usar qualquer um dos resultados contra o alvo.",
       "pericias_sugeridas": [
         "atletismo",
         "intimidacao"
-      ]
-    },
-    "escriba": {
-      "id": "escriba",
-      "nome": "Escriba",
-      "talento_origem": "Habilidoso",
-      "descricao_talento": "Ganha proficiência em três perícias ou ferramentas adicionais à sua escolha.",
-      "pericias_sugeridas": [
-        "investigacao",
-        "persuasao"
-      ]
-    },
-    "acolito": {
-      "id": "acolito",
-      "nome": "Acólito",
-      "talento_origem": "Iniciado em Magia (Clérigo)",
-      "descricao_talento": "Aprende dois truques e uma magia de 1º círculo da lista de Clérigo.",
-      "pericias_sugeridas": [
-        "intuicao",
-        "religiao"
-      ]
+      ],
+      "ferramenta": "Um tipo de Jogo de Mesa à sua escolha",
+      "equipamento": "Escolha A ou B: (A) Lança, Arco Curto, 20 Flechas, Jogo de Mesa (o mesmo da proficiência), Kit de Curandeiro, Aljava, Roupas de Viajante e 14 PO; ou (B) 50 PO"
     }
   }
 }

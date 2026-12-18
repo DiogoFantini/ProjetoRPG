@@ -437,13 +437,14 @@ button:disabled {
   color: var(--texto_secundario);
 }
 
-.detalhes_origem strong {
-  display: block;
+.detalhes_origem summary {
+  cursor: pointer;
   margin-bottom: 4px;
+  font-weight: 700;
   color: var(--texto_principal);
 }
 
-.detalhes_origem p + p {
+.detalhes_origem p {
   margin-top: 4px;
 }
 
@@ -465,4 +466,17 @@ button:disabled {
 .aviso_catalogo ul {
   margin: 8px 0 0 18px;
   color: var(--texto_secundario);
+}
+
+.creditos_srd p {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--texto_secundario);
+  overflow-wrap: anywhere;
+}
+
+.creditos_srd a {
+  color: inherit;
+  text-decoration: underline;
 }

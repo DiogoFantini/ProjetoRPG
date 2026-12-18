@@ -1,84 +1,364 @@
 {
   "_meta": {
     "schema_versao": 1,
-    "fonte": "Digitado manualmente no projeto original",
-    "licenca": null,
-    "atribuicao": null,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), traduzido para o português neste projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
     "revisado": false,
-    "descricao": "Classes jogáveis (dado de vida e média fixa)."
+    "descricao": "Classes da SRD 5.2.1: dado de vida, salvaguardas, perícias, proficiências e equipamento inicial."
   },
   "dados": {
     "barbaro": {
       "id": "barbaro",
       "nome": "Bárbaro",
+      "nome_en": "Barbarian",
       "dado_vida": 12,
-      "media_fixa": 7
+      "media_fixa": 7,
+      "atributo_primario": "Força",
+      "salvaguardas": [
+        "forca",
+        "constituicao"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "adestrar_animais",
+          "atletismo",
+          "intimidacao",
+          "natureza",
+          "percepcao",
+          "sobrevivencia"
+        ]
+      },
+      "armas": "Armas simples e marciais",
+      "armaduras": "Armaduras leves e médias e Escudos",
+      "equipamento_inicial": "Escolha A ou B: (A) Machado Grande, 4 Machadinhas, Pacote de Explorador (Explorer’s Pack) e 15 PO; ou (B) 75 PO",
+      "subclasse_srd": "Trilha do Berserker (Path of the Berserker)"
     },
     "bardo": {
       "id": "bardo",
       "nome": "Bardo",
+      "nome_en": "Bard",
       "dado_vida": 8,
-      "media_fixa": 5
-    },
-    "bruxo": {
-      "id": "bruxo",
-      "nome": "Bruxo",
-      "dado_vida": 8,
-      "media_fixa": 5
+      "media_fixa": 5,
+      "atributo_primario": "Carisma",
+      "salvaguardas": [
+        "destreza",
+        "carisma"
+      ],
+      "pericias_escolha": {
+        "quantidade": 3,
+        "opcoes": [
+          "acrobacia",
+          "adestrar_animais",
+          "arcanismo",
+          "atletismo",
+          "atuacao",
+          "enganacao",
+          "furtividade",
+          "historia",
+          "intimidacao",
+          "intuicao",
+          "investigacao",
+          "medicina",
+          "natureza",
+          "percepcao",
+          "persuasao",
+          "prestidigitacao",
+          "religiao",
+          "sobrevivencia"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Armaduras leves",
+      "ferramentas": "Três Instrumentos Musicais à sua escolha",
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, um Instrumento Musical à sua escolha, Pacote de Artista (Entertainer’s Pack) e 19 PO; ou (B) 90 PO",
+      "subclasse_srd": "Colégio do Conhecimento (College of Lore)"
     },
     "clerigo": {
       "id": "clerigo",
       "nome": "Clérigo",
+      "nome_en": "Cleric",
       "dado_vida": 8,
-      "media_fixa": 5
+      "media_fixa": 5,
+      "atributo_primario": "Sabedoria",
+      "salvaguardas": [
+        "sabedoria",
+        "carisma"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "historia",
+          "intuicao",
+          "medicina",
+          "persuasao",
+          "religiao"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Armaduras leves e médias e Escudos",
+      "equipamento_inicial": "Escolha A ou B: (A) Camisão de Malha (Chain Shirt), Escudo, Maça, Símbolo Sagrado, Pacote de Sacerdote (Priest’s Pack) e 7 PO; ou (B) 110 PO",
+      "subclasse_srd": "Domínio da Vida (Life Domain)"
     },
     "druida": {
       "id": "druida",
       "nome": "Druida",
+      "nome_en": "Druid",
       "dado_vida": 8,
-      "media_fixa": 5
-    },
-    "feiticeiro": {
-      "id": "feiticeiro",
-      "nome": "Feiticeiro",
-      "dado_vida": 6,
-      "media_fixa": 4
+      "media_fixa": 5,
+      "atributo_primario": "Sabedoria",
+      "salvaguardas": [
+        "inteligencia",
+        "sabedoria"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "adestrar_animais",
+          "arcanismo",
+          "intuicao",
+          "medicina",
+          "natureza",
+          "percepcao",
+          "religiao",
+          "sobrevivencia"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Armaduras leves e Escudos",
+      "ferramentas": "Kit de Herbalismo",
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Escudo, Foice, Foco Druídico (Bordão), Pacote de Explorador, Kit de Herbalismo e 9 PO; ou (B) 50 PO",
+      "subclasse_srd": "Círculo da Terra (Circle of the Land)"
     },
     "guerreiro": {
       "id": "guerreiro",
       "nome": "Guerreiro",
+      "nome_en": "Fighter",
       "dado_vida": 10,
-      "media_fixa": 6
-    },
-    "ladino": {
-      "id": "ladino",
-      "nome": "Ladino",
-      "dado_vida": 8,
-      "media_fixa": 5
-    },
-    "mago": {
-      "id": "mago",
-      "nome": "Mago",
-      "dado_vida": 6,
-      "media_fixa": 4
+      "media_fixa": 6,
+      "atributo_primario": "Força ou Destreza",
+      "salvaguardas": [
+        "forca",
+        "constituicao"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "acrobacia",
+          "adestrar_animais",
+          "atletismo",
+          "historia",
+          "intuicao",
+          "intimidacao",
+          "persuasao",
+          "percepcao",
+          "sobrevivencia"
+        ]
+      },
+      "armas": "Armas simples e marciais",
+      "armaduras": "Armaduras leves, médias e pesadas e Escudos",
+      "equipamento_inicial": "Escolha A, B ou C: (A) Cota de Malha, Montante, Mangual, 8 Azagaias, Pacote de Explorador de Masmorras (Dungeoneer’s Pack) e 4 PO; (B) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Pacote de Explorador de Masmorras e 11 PO; ou (C) 155 PO",
+      "subclasse_srd": "Campeão (Champion)"
     },
     "monge": {
       "id": "monge",
       "nome": "Monge",
+      "nome_en": "Monk",
       "dado_vida": 8,
-      "media_fixa": 5
+      "media_fixa": 5,
+      "atributo_primario": "Destreza e Sabedoria",
+      "salvaguardas": [
+        "forca",
+        "destreza"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "acrobacia",
+          "atletismo",
+          "historia",
+          "intuicao",
+          "religiao",
+          "furtividade"
+        ]
+      },
+      "armas": "Armas simples e armas marciais com a propriedade Leve",
+      "armaduras": "Nenhuma",
+      "ferramentas": "Um tipo de Ferramentas de Artesão ou um Instrumento Musical à sua escolha",
+      "equipamento_inicial": "Escolha A ou B: (A) Lança, 5 Adagas, as Ferramentas de Artesão ou o Instrumento Musical escolhido para a proficiência, Pacote de Explorador e 11 PO; ou (B) 50 PO",
+      "subclasse_srd": "Guerreiro da Mão Aberta (Warrior of the Open Hand)"
     },
     "paladino": {
       "id": "paladino",
       "nome": "Paladino",
+      "nome_en": "Paladin",
       "dado_vida": 10,
-      "media_fixa": 6
+      "media_fixa": 6,
+      "atributo_primario": "Força e Carisma",
+      "salvaguardas": [
+        "sabedoria",
+        "carisma"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "atletismo",
+          "intuicao",
+          "intimidacao",
+          "medicina",
+          "persuasao",
+          "religiao"
+        ]
+      },
+      "armas": "Armas simples e marciais",
+      "armaduras": "Armaduras leves, médias e pesadas e Escudos",
+      "equipamento_inicial": "Escolha A ou B: (A) Cota de Malha, Escudo, Espada Longa, 6 Azagaias, Símbolo Sagrado, Pacote de Sacerdote e 9 PO; ou (B) 150 PO",
+      "subclasse_srd": "Juramento da Devoção (Oath of Devotion)"
     },
     "patrulheiro": {
       "id": "patrulheiro",
       "nome": "Patrulheiro",
+      "nome_en": "Ranger",
       "dado_vida": 10,
-      "media_fixa": 6
+      "media_fixa": 6,
+      "atributo_primario": "Destreza e Sabedoria",
+      "salvaguardas": [
+        "forca",
+        "destreza"
+      ],
+      "pericias_escolha": {
+        "quantidade": 3,
+        "opcoes": [
+          "adestrar_animais",
+          "atletismo",
+          "intuicao",
+          "investigacao",
+          "natureza",
+          "percepcao",
+          "furtividade",
+          "sobrevivencia"
+        ]
+      },
+      "armas": "Armas simples e marciais",
+      "armaduras": "Armaduras leves e médias e Escudos",
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Foco Druídico (ramo de visco), Pacote de Explorador e 7 PO; ou (B) 150 PO",
+      "subclasse_srd": "Caçador (Hunter)"
+    },
+    "ladino": {
+      "id": "ladino",
+      "nome": "Ladino",
+      "nome_en": "Rogue",
+      "dado_vida": 8,
+      "media_fixa": 5,
+      "atributo_primario": "Destreza",
+      "salvaguardas": [
+        "destreza",
+        "inteligencia"
+      ],
+      "pericias_escolha": {
+        "quantidade": 4,
+        "opcoes": [
+          "acrobacia",
+          "atletismo",
+          "enganacao",
+          "intuicao",
+          "intimidacao",
+          "investigacao",
+          "percepcao",
+          "persuasao",
+          "prestidigitacao",
+          "furtividade"
+        ]
+      },
+      "armas": "Armas simples e armas marciais com a propriedade Acuidade ou Leve",
+      "armaduras": "Armaduras leves",
+      "ferramentas": "Ferramentas de Ladrão",
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, Espada Curta, Arco Curto, 20 Flechas, Aljava, Ferramentas de Ladrão, Pacote de Assaltante (Burglar’s Pack) e 8 PO; ou (B) 100 PO",
+      "subclasse_srd": "Ladrão (Thief)"
+    },
+    "feiticeiro": {
+      "id": "feiticeiro",
+      "nome": "Feiticeiro",
+      "nome_en": "Sorcerer",
+      "dado_vida": 6,
+      "media_fixa": 4,
+      "atributo_primario": "Carisma",
+      "salvaguardas": [
+        "constituicao",
+        "carisma"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "arcanismo",
+          "enganacao",
+          "intuicao",
+          "intimidacao",
+          "persuasao",
+          "religiao"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Nenhuma",
+      "equipamento_inicial": "Escolha A ou B: (A) Lança, 2 Adagas, Foco Arcano (cristal), Pacote de Explorador de Masmorras e 28 PO; ou (B) 50 PO",
+      "subclasse_srd": "Feitiçaria Dracônica (Draconic Sorcery)"
+    },
+    "bruxo": {
+      "id": "bruxo",
+      "nome": "Bruxo",
+      "nome_en": "Warlock",
+      "dado_vida": 8,
+      "media_fixa": 5,
+      "atributo_primario": "Carisma",
+      "salvaguardas": [
+        "sabedoria",
+        "carisma"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "arcanismo",
+          "enganacao",
+          "historia",
+          "intimidacao",
+          "investigacao",
+          "natureza",
+          "religiao"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Armaduras leves",
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Foice, 2 Adagas, Foco Arcano (orbe), Livro (conhecimento oculto), Pacote de Estudioso (Scholar’s Pack) e 15 PO; ou (B) 100 PO",
+      "subclasse_srd": "Patrono Ínfero (Fiend Patron)"
+    },
+    "mago": {
+      "id": "mago",
+      "nome": "Mago",
+      "nome_en": "Wizard",
+      "dado_vida": 6,
+      "media_fixa": 4,
+      "atributo_primario": "Inteligência",
+      "salvaguardas": [
+        "inteligencia",
+        "sabedoria"
+      ],
+      "pericias_escolha": {
+        "quantidade": 2,
+        "opcoes": [
+          "arcanismo",
+          "historia",
+          "intuicao",
+          "investigacao",
+          "medicina",
+          "natureza",
+          "religiao"
+        ]
+      },
+      "armas": "Armas simples",
+      "armaduras": "Nenhuma",
+      "equipamento_inicial": "Escolha A ou B: (A) 2 Adagas, Foco Arcano (Bordão), Manto, Grimório, Pacote de Estudioso e 5 PO; ou (B) 55 PO",
+      "subclasse_srd": "Evocador (Evoker)"
     }
   }
 }

@@ -1,72 +1,82 @@
 {
   "_meta": {
     "schema_versao": 1,
-    "fonte": "Digitado manualmente no projeto original",
-    "licenca": null,
-    "atribuicao": null,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), traduzido para o português neste projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
     "revisado": false,
-    "descricao": "Habilidades ganhas por classe e nível."
+    "descricao": "Características de classe da SRD 5.2.1, níveis 1 a 5 (sem características de subclasse e sem as tabelas numéricas por nível)."
   },
   "dados": {
     "barbaro": {
       "1": [
         {
           "nome": "Fúria",
+          "nome_en": "Rage",
           "tipo": "habilidade",
-          "descricao": "Vantagem em testes/salvaguardas de FOR e bônus de dano corpo a corpo."
+          "descricao": "Você pode imbuir-se de um poder primal chamado Fúria, que concede força e resistência extraordinárias. Pode entrar em Fúria como Ação Bônus se não estiver usando Armadura Pesada. O número de vezes que você pode entrar em Fúria aparece na coluna Fúrias da tabela do Bárbaro; você recupera um uso ao terminar um Descanso Curto e todos ao terminar um Descanso Longo. Enquanto ativa: Resistência a Dano: Resistência a dano Contundente, Perfurante e Cortante. Dano da Fúria: ao realizar um ataque usando Força (com arma ou Ataque Desarmado) e causar dano, você ganha um bônus no dano que aumenta com os níveis (coluna Dano da Fúria). Vantagem de Força: Vantagem em testes de Força e salvaguardas de Força. Sem Concentração ou Magias: você não pode manter Concentração nem conjurar magias. Duração: a Fúria dura até o fim do seu próximo turno e termina antes se você vestir Armadura Pesada ou ficar Incapacitado. Se ainda estiver ativa no seu próximo turno, você pode estendê-la por mais uma rodada ao fazer uma destas coisas: realizar uma jogada de ataque contra um inimigo; forçar um inimigo a fazer uma salvaguarda; ou usar uma Ação Bônus para estendê-la. Cada extensão dura até o fim do seu próximo turno. Você pode manter a Fúria por até 10 minutos."
         },
         {
           "nome": "Defesa sem Armadura",
+          "nome_en": "Unarmored Defense",
           "tipo": "habilidade",
-          "descricao": "CA base de 10 + DES + CON sem armadura."
+          "descricao": "Enquanto não estiver usando armadura, sua Classe de Armadura base é 10 + seus modificadores de Destreza e Constituição. Você pode usar um Escudo e ainda receber esse benefício."
         },
         {
           "nome": "Maestria com Armas",
-          "tipo": "habilidade",
-          "descricao": "Use propriedades de maestria com armas elegíveis."
+          "nome_en": "Weapon Mastery",
+          "tipo": "escolha",
+          "descricao": "Seu treinamento com armas permite usar as propriedades de maestria de dois tipos de armas Simples ou Marciais Corpo a Corpo, como Machados Grandes e Machadinhas. Sempre que terminar um Descanso Longo, você pode praticar e trocar uma dessas escolhas. Ao atingir certos níveis, você ganha a capacidade de usar a maestria de mais tipos de armas (coluna Maestria com Armas da tabela da classe)."
         }
       ],
       "2": [
         {
           "nome": "Sentido do Perigo",
+          "nome_en": "Danger Sense",
           "tipo": "habilidade",
-          "descricao": "Vantagem em salvaguardas de DES contra efeitos visíveis."
+          "descricao": "Você tem Vantagem em salvaguardas de Destreza, a menos que esteja Incapacitado."
         },
         {
           "nome": "Ataque Descuidado",
+          "nome_en": "Reckless Attack",
           "tipo": "habilidade",
-          "descricao": "Vantagem nos ataques de FOR no turno, mas ataques contra você ganham vantagem."
+          "descricao": "Ao fazer sua primeira jogada de ataque no turno, você pode decidir atacar de forma descuidada. Isso concede Vantagem nas jogadas de ataque com Força até o início do seu próximo turno, mas as jogadas de ataque contra você têm Vantagem durante esse tempo."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Bárbaro",
+          "nome_en": "Barbarian Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu caminho primal (ex.: Berserker, Coração Selvagem)."
+          "descricao": "Você ganha uma subclasse de Bárbaro à sua escolha. A subclasse da SRD é a Trilha do Berserker (Path of the Berserker). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Bárbaro ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         },
         {
           "nome": "Conhecimento Primal",
-          "tipo": "habilidade",
-          "descricao": "Ganhe treino em uma perícia adicional da lista do Bárbaro."
+          "nome_en": "Primal Knowledge",
+          "tipo": "escolha",
+          "descricao": "Você ganha proficiência em outra perícia à sua escolha da lista de perícias disponíveis para Bárbaros no nível 1. Além disso, enquanto sua Fúria estiver ativa, ao fazer um teste de habilidade com uma destas perícias você pode fazê-lo como um teste de Força, mesmo que normalmente use outra habilidade: Acrobacia, Intimidação, Percepção, Furtividade ou Sobrevivência."
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente um atributo em +2, dois em +1 ou pegue um talento geral."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
           "nome": "Ataque Extra",
+          "nome_en": "Extra Attack",
           "tipo": "habilidade",
-          "descricao": "Ataque duas vezes sempre que usar a ação Atacar."
+          "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação de Atacar no seu turno."
         },
         {
           "nome": "Movimento Rápido",
+          "nome_en": "Fast Movement",
           "tipo": "habilidade",
-          "descricao": "+3 m (10 pés) de deslocamento sem armadura pesada."
+          "descricao": "Seu Deslocamento aumenta em 3 metros enquanto você não estiver usando Armadura Pesada."
         }
       ]
     },
@@ -74,88 +84,53 @@
       "1": [
         {
           "nome": "Inspiração de Bardo",
+          "nome_en": "Bardic Inspiration",
           "tipo": "habilidade",
-          "descricao": "Conceda um dado de inspiração (d6) como ação bônus."
+          "descricao": "Você pode inspirar outras pessoas com palavras, música ou dança. Como Ação Bônus, você inspira outra criatura a até 18 m que possa ver ou ouvir você; ela ganha um dado de Inspiração de Bardo (um d6). Uma criatura só pode ter um dado desses por vez. Uma vez nos próximos 60 minutos, quando a criatura falhar em um Teste de D20, ela pode rolar o dado e somar o resultado ao d20, podendo transformar a falha em sucesso; o dado é gasto ao ser rolado. Usos: um número de vezes igual ao seu modificador de Carisma (mínimo 1); você recupera todos os usos ao terminar um Descanso Longo. Em Níveis Superiores: o dado muda em certos níveis (coluna Dado de Bardo): d8 no nível 5, d10 no 10 e d12 no 15."
         },
         {
           "nome": "Conjuração",
+          "nome_en": "Spellcasting",
           "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias de Bardo usando CAR."
+          "descricao": "Truques: você conhece dois truques da lista de Bardo; ao ganhar um nível de Bardo pode trocar um deles por outro da lista, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha quatro magias de nível 1 da lista de Bardo. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que ganhar um nível de Bardo, você pode trocar uma magia da lista por outra magia de Bardo para a qual tenha espaços. Habilidade de Conjuração: Carisma. Foco de Conjuração: um Instrumento Musical."
         }
       ],
       "2": [
         {
-          "nome": "Especialista",
-          "tipo": "habilidade",
-          "descricao": "Dobre o bônus de proficiência em duas perícias treinadas."
+          "nome": "Especialização",
+          "nome_en": "Expertise",
+          "tipo": "escolha",
+          "descricao": "Você ganha Especialização em duas das suas perícias proficientes à sua escolha (Atuação e Persuasão são recomendadas se você tiver proficiência nelas). No nível 9, ganha Especialização em mais duas."
         },
         {
-          "nome": "Faz-Tudo",
+          "nome": "Pau para Toda Obra",
+          "nome_en": "Jack of All Trades",
           "tipo": "habilidade",
-          "descricao": "Some metade do bônus de proficiência em testes sem proficiência."
+          "descricao": "Você pode somar metade do seu Bônus de Proficiência (arredondado para baixo) a qualquer teste de habilidade que use uma perícia na qual você não tem proficiência e que não use seu Bônus de Proficiência de outra forma. Por exemplo, ao fazer um teste de Força (Atletismo) sem proficiência em Atletismo, você soma metade do Bônus de Proficiência."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Bardo",
+          "nome_en": "Bard Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu colégio de Bardo."
+          "descricao": "Você ganha uma subclasse de Bardo à sua escolha. A subclasse da SRD é o Colégio do Conhecimento (College of Lore). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Bardo ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
           "nome": "Fonte de Inspiração",
+          "nome_en": "Font of Inspiration",
           "tipo": "habilidade",
-          "descricao": "Recupera usos de Inspiração de Bardo em descanso curto ou longo."
-        }
-      ]
-    },
-    "bruxo": {
-      "1": [
-        {
-          "nome": "Invocações Místicas",
-          "tipo": "habilidade",
-          "descricao": "Escolha invocações místicas que ampliam truques, magias ou sentidos."
-        },
-        {
-          "nome": "Magia de Pacto",
-          "tipo": "habilidade",
-          "descricao": "Espaços de magia recarregados em descanso curto."
-        }
-      ],
-      "2": [
-        {
-          "nome": "Novas Invocações Místicas",
-          "tipo": "habilidade",
-          "descricao": "Amplie seu repertório de invocações."
-        }
-      ],
-      "3": [
-        {
-          "nome": "Subclasse de Bruxo",
-          "tipo": "escolha",
-          "descricao": "Escolha seu patrono sobrenatural."
-        }
-      ],
-      "4": [
-        {
-          "nome": "Talento / Aumento de Atributo",
-          "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
-        }
-      ],
-      "5": [
-        {
-          "nome": "Aprimoramento de Invocações",
-          "tipo": "habilidade",
-          "descricao": "Desbloqueie invocações de nível superior."
+          "descricao": "Você agora recupera todos os usos de Inspiração de Bardo ao terminar um Descanso Curto ou Longo. Além disso, pode gastar um espaço de magia (sem ação) para recuperar um uso de Inspiração de Bardo."
         }
       ]
     },
@@ -163,41 +138,47 @@
       "1": [
         {
           "nome": "Conjuração",
+          "nome_en": "Spellcasting",
           "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias de Clérigo usando SAB."
+          "descricao": "Truques: você conhece três truques da lista de Clérigo; ao ganhar um nível de Clérigo pode trocar um deles por outro da lista, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha quatro magias de nível 1 da lista de Clérigo. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que terminar um Descanso Longo, você pode trocar sua lista de magias preparadas, substituindo qualquer uma por outras magias de Clérigo para as quais tenha espaços. Habilidade de Conjuração: Sabedoria. Foco de Conjuração: um Símbolo Sagrado."
         },
         {
           "nome": "Ordem Divina",
+          "nome_en": "Divine Order",
           "tipo": "escolha",
-          "descricao": "Escolha Protetor (armaduras pesadas/armas marciais) ou Taumaturgo."
+          "descricao": "Você se dedicou a um dos seguintes papéis sagrados, à sua escolha. Protetor: treinado para a batalha, você ganha proficiência com armas Marciais e treinamento com Armadura Pesada. Taumaturgo: você conhece um truque adicional da lista de Clérigo. Além disso, sua conexão mística com o divino concede um bônus aos seus testes de Inteligência (Arcanismo ou Religião) igual ao seu modificador de Sabedoria (mínimo +1)."
         }
       ],
       "2": [
         {
           "nome": "Canalizar Divindade",
+          "nome_en": "Channel Divinity",
           "tipo": "habilidade",
-          "descricao": "Use efeitos sagrados como Centelha Divina."
+          "descricao": "Você pode canalizar energia divina diretamente dos Planos Exteriores para alimentar efeitos mágicos. Começa com dois efeitos: Centelha Divina e Expulsar Mortos-Vivos. A cada uso, escolha qual efeito criar; você ganha mais opções em níveis superiores. Você pode usar Canalizar Divindade duas vezes; recupera um uso ao terminar um Descanso Curto e todos ao terminar um Descanso Longo, e ganha usos adicionais em certos níveis (coluna Canalizar Divindade da tabela). Se um efeito exigir salvaguarda, a CD é a CD de magia da sua Conjuração. Centelha Divina: com a ação de Magia, você aponta seu Símbolo Sagrado para uma criatura visível a até 9 m e concentra energia divina nela. Role 1d8 e some seu modificador de Sabedoria: você restaura Pontos de Vida da criatura nesse total ou a força a fazer uma salvaguarda de Constituição; em uma falha, ela sofre dano Necrótico ou Radiante (à sua escolha) igual ao total e, em um sucesso, metade (arredondado para baixo). Você rola um d8 adicional nos níveis de Clérigo 7 (2d8), 13 (3d8) e 18 (4d8). Expulsar Mortos-Vivos: com a ação de Magia, você apresenta seu Símbolo Sagrado e repreende criaturas Mortas-Vivas. Cada Morto-Vivo à sua escolha a até 9 m faz uma salvaguarda de Sabedoria; em uma falha, fica com as condições Amedrontado e Incapacitado por 1 minuto e tenta se afastar o máximo possível de você em seus turnos. O efeito termina antes se a criatura sofrer qualquer dano, se você ficar Incapacitado ou se morrer."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Clérigo",
+          "nome_en": "Cleric Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu domínio divino."
+          "descricao": "Você ganha uma subclasse de Clérigo à sua escolha. A subclasse da SRD é o Domínio da Vida (Life Domain). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Clérigo ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
-          "nome": "Destruir Mortos-Vivos / Aprimoramento",
+          "nome": "Destruir Mortos-Vivos",
+          "nome_en": "Sear Undead",
           "tipo": "habilidade",
-          "descricao": "Fortaleça sua atuação divina e conjuração."
+          "descricao": "Sempre que usar Expulsar Mortos-Vivos, você pode rolar um número de d8 igual ao seu modificador de Sabedoria (mínimo 1d8) e somar os resultados. Cada Morto-Vivo que falhar na salvaguarda contra esse uso sofre dano Radiante igual ao total. Esse dano não encerra o efeito de Expulsar."
         }
       ]
     },
@@ -205,93 +186,59 @@
       "1": [
         {
           "nome": "Conjuração",
+          "nome_en": "Spellcasting",
           "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias de Druida usando SAB."
+          "descricao": "Truques: você conhece dois truques da lista de Druida; ao ganhar um nível de Druida pode trocar um deles por outro da lista, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha quatro magias de nível 1 da lista de Druida. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que terminar um Descanso Longo, você pode trocar sua lista de magias preparadas, substituindo qualquer uma por outras magias de Druida para as quais tenha espaços. Habilidade de Conjuração: Sabedoria. Foco de Conjuração: um Foco Druídico."
         },
         {
           "nome": "Druídico",
+          "nome_en": "Druidic",
           "tipo": "habilidade",
-          "descricao": "Conheça o idioma secreto druídico e magia associada."
+          "descricao": "Você conhece o Druídico, a língua secreta dos Druidas. Ao aprender essa língua antiga, você também desbloqueou a magia de se comunicar com animais: você sempre tem a magia Falar com Animais (Speak with Animals) preparada. Você pode usar o Druídico para deixar mensagens ocultas. Você e outros que conheçam o Druídico percebem automaticamente essas mensagens; outros percebem a presença da mensagem com um teste de Inteligência (Investigação) CD 15, mas não conseguem decifrá-la sem magia."
         },
         {
           "nome": "Ordem Primal",
+          "nome_en": "Primal Order",
           "tipo": "escolha",
-          "descricao": "Escolha Mago (truque extra/conhecimento) ou Guardião."
+          "descricao": "Você se dedicou a um dos seguintes papéis sagrados, à sua escolha. Mágico: você conhece um truque adicional da lista de Druida. Além disso, sua conexão mística com a natureza concede um bônus aos seus testes de Inteligência (Arcanismo ou Natureza) igual ao seu modificador de Sabedoria (mínimo +1). Guardião: treinado para a batalha, você ganha proficiência com armas Marciais e treinamento com Armadura Média."
         }
       ],
       "2": [
         {
           "nome": "Forma Selvagem",
+          "nome_en": "Wild Shape",
           "tipo": "habilidade",
-          "descricao": "Assuma formas animais para exploração e utilidade."
+          "descricao": "O poder da natureza permite que você assuma a forma de um animal. Como Ação Bônus, você se transforma em uma forma de Fera que tenha aprendido (veja Formas Conhecidas). Você permanece na forma por um número de horas igual à metade do seu nível de Druida ou até usar Forma Selvagem novamente, ficar Incapacitado ou morrer; também pode sair da forma antes, como Ação Bônus. Usos: você pode usar Forma Selvagem duas vezes; recupera um uso ao terminar um Descanso Curto e todos ao terminar um Descanso Longo, e ganha usos adicionais em certos níveis (coluna Forma Selvagem da tabela). Formas Conhecidas: você conhece quatro formas de Fera, escolhidas entre fichas de Fera com Nível de Desafio máximo 1/4 e sem Deslocamento de Voo (Rato, Cavalo de Montaria, Aranha e Lobo são recomendados). Ao terminar um Descanso Longo, pode trocar uma forma conhecida por outra elegível. Em certos níveis, o número de formas e o ND máximo aumentam (tabela Formas de Fera) e, a partir do nível 8, você pode adotar uma forma com Deslocamento de Voo. Regras Enquanto Transformado: você mantém personalidade, memórias e capacidade de falar. Ao assumir a forma, ganha Pontos de Vida Temporários iguais ao seu nível de Druida. Suas estatísticas de jogo são substituídas pelas da Fera, mas você mantém tipo de criatura; Pontos de Vida e Dados de Vida; valores de Inteligência, Sabedoria e Carisma; características de classe; idiomas; e talentos. Você também mantém suas proficiências em perícias e salvaguardas (usando seu Bônus de Proficiência), além das proficiências da criatura; se um modificador na ficha da Fera for maior que o seu, use o da ficha. Você não pode conjurar magias, mas a transformação não quebra sua Concentração nem interfere em magias já conjuradas. Sua capacidade de manipular objetos depende dos membros da forma, e você escolhe se seu equipamento cai no chão, se funde à nova forma ou é vestido por ela; equipamento fundido não tem efeito enquanto você estiver na forma."
+        },
+        {
+          "nome": "Companheiro Selvagem",
+          "nome_en": "Wild Companion",
+          "tipo": "habilidade",
+          "descricao": "Você pode invocar um espírito da natureza que assume forma animal para ajudá-lo. Com a ação de Magia, pode gastar um espaço de magia ou um uso de Forma Selvagem para conjurar Convocar Familiar (Find Familiar) sem componentes Materiais. Ao conjurá-la assim, o familiar é Feérico e desaparece quando você termina um Descanso Longo."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Druida",
+          "nome_en": "Druid Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu círculo druídico."
+          "descricao": "Você ganha uma subclasse de Druida à sua escolha. A subclasse da SRD é o Círculo da Terra (Circle of the Land). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Druida ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
-          "nome": "Maré Selvagem",
+          "nome": "Ressurgimento Selvagem",
+          "nome_en": "Wild Resurgence",
           "tipo": "habilidade",
-          "descricao": "Recupere uso de Forma Selvagem ao gastar espaço de magia."
-        }
-      ]
-    },
-    "feiticeiro": {
-      "1": [
-        {
-          "nome": "Conjuração",
-          "tipo": "habilidade",
-          "descricao": "Conjure magias de Feiticeiro usando CAR."
-        },
-        {
-          "nome": "Feitiçaria Inata",
-          "tipo": "habilidade",
-          "descricao": "Aumente a CD das suas magias e ganhe vantagem em ataques mágicos."
-        }
-      ],
-      "2": [
-        {
-          "nome": "Fonte de Feitiçaria",
-          "tipo": "habilidade",
-          "descricao": "Gerencie Pontos de Feitiçaria para criar/converter espaços."
-        }
-      ],
-      "3": [
-        {
-          "nome": "Subclasse de Feiticeiro",
-          "tipo": "escolha",
-          "descricao": "Escolha sua linhagem feérica/dracônica/etc."
-        },
-        {
-          "nome": "Metamagia",
-          "tipo": "escolha",
-          "descricao": "Escolha duas opções de Metamagia."
-        }
-      ],
-      "4": [
-        {
-          "nome": "Talento / Aumento de Atributo",
-          "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
-        }
-      ],
-      "5": [
-        {
-          "nome": "Feitiçaria Restauradora",
-          "tipo": "habilidade",
-          "descricao": "Recupere Pontos de Feitiçaria em descanso curto."
+          "descricao": "Uma vez em cada um dos seus turnos, se você não tiver usos de Forma Selvagem restantes, pode ganhar um uso gastando um espaço de magia (sem ação). Além disso, pode gastar um uso de Forma Selvagem (sem ação) para ganhar um espaço de magia de nível 1, mas não pode fazer isso novamente até terminar um Descanso Longo."
         }
       ]
     },
@@ -299,145 +246,65 @@
       "1": [
         {
           "nome": "Estilo de Luta",
+          "nome_en": "Fighting Style",
           "tipo": "escolha",
-          "descricao": "Escolha um estilo de combate marcial."
+          "descricao": "Você aprimorou sua destreza marcial e ganha um talento de Estilo de Luta à sua escolha (Defesa é recomendado). Sempre que ganhar um nível de Guerreiro, você pode trocar o talento escolhido por outro talento de Estilo de Luta."
         },
         {
           "nome": "Retomar o Fôlego",
+          "nome_en": "Second Wind",
           "tipo": "habilidade",
-          "descricao": "Recupere 1d10 + nível em PV como ação bônus."
+          "descricao": "Você tem uma reserva limitada de resistência física e mental. Como Ação Bônus, pode usá-la para recuperar Pontos de Vida iguais a 1d10 + seu nível de Guerreiro. Você pode usar esta característica duas vezes; recupera um uso ao terminar um Descanso Curto e todos ao terminar um Descanso Longo. Em certos níveis você ganha mais usos (coluna Retomar o Fôlego da tabela)."
         },
         {
           "nome": "Maestria com Armas",
-          "tipo": "habilidade",
-          "descricao": "Use propriedades de maestria com armas."
+          "nome_en": "Weapon Mastery",
+          "tipo": "escolha",
+          "descricao": "Seu treinamento com armas permite usar as propriedades de maestria de três tipos de armas Simples ou Marciais, como Espadas Longas e Arcos Curtos. Sempre que terminar um Descanso Longo, você pode praticar e trocar uma dessas escolhas. Ao atingir certos níveis, você ganha a capacidade de usar a maestria de mais tipos de armas (coluna Maestria com Armas da tabela da classe)."
         }
       ],
       "2": [
         {
           "nome": "Surto de Ação",
+          "nome_en": "Action Surge",
           "tipo": "habilidade",
-          "descricao": "Ganhe uma ação adicional no seu turno."
+          "descricao": "Você pode se forçar além dos seus limites por um instante. No seu turno, pode realizar uma ação adicional, exceto a ação de Magia. Depois de usar esta característica, só pode usá-la novamente após um Descanso Curto ou Longo. A partir do nível 17, pode usá-la duas vezes antes de um descanso, mas apenas uma vez por turno."
         },
         {
           "nome": "Mente Tática",
+          "nome_en": "Tactical Mind",
           "tipo": "habilidade",
-          "descricao": "Gaste Retomar o Fôlego para somar 1d10 em um teste de atributo."
+          "descricao": "Você tem faro para táticas dentro e fora do campo de batalha. Quando falha em um teste de habilidade, pode gastar um uso de Retomar o Fôlego para se impulsionar ao sucesso. Em vez de recuperar Pontos de Vida, você rola 1d10 e soma o resultado ao teste, podendo transformá-lo em sucesso. Se o teste ainda falhar, este uso de Retomar o Fôlego não é gasto."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Guerreiro",
+          "nome_en": "Fighter Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu arquétipo marcial."
+          "descricao": "Você ganha uma subclasse de Guerreiro à sua escolha. A subclasse da SRD é o Campeão (Champion). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Guerreiro ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 6, 8, 12, 14 e 16."
         }
       ],
       "5": [
         {
           "nome": "Ataque Extra",
+          "nome_en": "Extra Attack",
           "tipo": "habilidade",
-          "descricao": "Ataque duas vezes ao usar a ação Atacar."
-        }
-      ]
-    },
-    "ladino": {
-      "1": [
-        {
-          "nome": "Especialista",
-          "tipo": "habilidade",
-          "descricao": "Dobre o bônus de proficiência em duas perícias."
+          "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação de Atacar no seu turno."
         },
         {
-          "nome": "Ataque Furtivo",
+          "nome": "Mudança Tática",
+          "nome_en": "Tactical Shift",
           "tipo": "habilidade",
-          "descricao": "Dano extra com vantagem ou aliado próximo ao alvo."
-        },
-        {
-          "nome": "Gíria de Ladrão / Maestria com Armas",
-          "tipo": "habilidade",
-          "descricao": "Comunicação secreta e maestria com armas leves/ágeis."
-        }
-      ],
-      "2": [
-        {
-          "nome": "Ação Ardilosa",
-          "tipo": "habilidade",
-          "descricao": "Correr, Desengajar ou Esconder-se como ação bônus."
-        }
-      ],
-      "3": [
-        {
-          "nome": "Subclasse de Ladino",
-          "tipo": "escolha",
-          "descricao": "Escolha seu arquétipo de Ladino."
-        }
-      ],
-      "4": [
-        {
-          "nome": "Talento / Aumento de Atributo",
-          "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
-        }
-      ],
-      "5": [
-        {
-          "nome": "Ataques Astutos",
-          "tipo": "habilidade",
-          "descricao": "Troque dados de Ataque Furtivo por efeitos táticos."
-        },
-        {
-          "nome": "Esquiva Sobrenatural",
-          "tipo": "habilidade",
-          "descricao": "Reduza pela metade o dano de um ataque que te acertou."
-        }
-      ]
-    },
-    "mago": {
-      "1": [
-        {
-          "nome": "Conjuração",
-          "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias do seu grimório usando INT."
-        },
-        {
-          "nome": "Recuperação Arcana",
-          "tipo": "habilidade",
-          "descricao": "Recupere espaços de magia gastos após descanso curto."
-        }
-      ],
-      "2": [
-        {
-          "nome": "Erudição",
-          "tipo": "habilidade",
-          "descricao": "Ganhe especialização em uma perícia arcana/acadêmica."
-        }
-      ],
-      "3": [
-        {
-          "nome": "Subclasse de Mago",
-          "tipo": "escolha",
-          "descricao": "Escolha sua tradição ou especialização arcana."
-        }
-      ],
-      "4": [
-        {
-          "nome": "Talento / Aumento de Atributo",
-          "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
-        }
-      ],
-      "5": [
-        {
-          "nome": "Memorização de Magias",
-          "tipo": "habilidade",
-          "descricao": "Troque magias preparadas com mais flexibilidade."
+          "descricao": "Sempre que ativar Retomar o Fôlego com uma Ação Bônus, você pode se mover até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
         }
       ]
     },
@@ -445,113 +312,149 @@
       "1": [
         {
           "nome": "Artes Marciais",
+          "nome_en": "Martial Arts",
           "tipo": "habilidade",
-          "descricao": "Use DES para ataques/dano desarmados e dado crescente de artes marciais."
+          "descricao": "Sua prática de artes marciais lhe dá maestria em estilos de combate que usam seu Ataque Desarmado e armas de Monge, que são: armas Simples Corpo a Corpo e armas Marciais Corpo a Corpo com a propriedade Leve. Você ganha os benefícios a seguir enquanto estiver desarmado ou empunhando apenas armas de Monge e sem usar armadura nem empunhar Escudo. Ataque Desarmado Bônus: você pode fazer um Ataque Desarmado como Ação Bônus. Dado de Artes Marciais: você pode rolar 1d6 no lugar do dano normal do seu Ataque Desarmado ou das armas de Monge; esse dado muda com os níveis de Monge (coluna Artes Marciais da tabela). Ataques Destros: você pode usar seu modificador de Destreza em vez do de Força nas jogadas de ataque e dano dos seus Ataques Desarmados e armas de Monge. Além disso, ao usar a opção Agarrar ou Empurrar do Ataque Desarmado, pode usar o modificador de Destreza em vez do de Força para determinar a CD da salvaguarda."
         },
         {
           "nome": "Defesa sem Armadura",
+          "nome_en": "Unarmored Defense",
           "tipo": "habilidade",
-          "descricao": "CA base de 10 + DES + SAB sem armadura nem escudo."
+          "descricao": "Enquanto não estiver usando armadura nem empunhando um Escudo, sua Classe de Armadura base é 10 + seus modificadores de Destreza e Sabedoria."
         }
       ],
       "2": [
         {
           "nome": "Foco do Monge",
+          "nome_en": "Monk’s Focus",
           "tipo": "habilidade",
-          "descricao": "Use Pontos de Foco para Rajada de Golpes, Defesa Paciente ou Passo do Vento."
+          "descricao": "Seu foco e treinamento marcial permitem canalizar uma fonte de energia extraordinária dentro de você, representada por Pontos de Foco. Seu nível de Monge determina quantos pontos você tem (coluna Pontos de Foco da tabela). Você pode gastá-los para aprimorar ou alimentar certas características de Monge; começa conhecendo três: Rajada de Golpes, Defesa Paciente e Passo do Vento. Quando gasta um Ponto de Foco, ele fica indisponível até você terminar um Descanso Curto ou Longo, ao fim do qual recupera todos os pontos gastos. Algumas características exigem que o alvo faça uma salvaguarda; a CD é 8 + seu modificador de Sabedoria + seu Bônus de Proficiência. Rajada de Golpes: você pode gastar 1 Ponto de Foco para fazer dois Ataques Desarmados como Ação Bônus. Defesa Paciente: você pode realizar a ação de Desengajar como Ação Bônus; ou, gastando 1 Ponto de Foco, realizar Desengajar e Esquiva como Ação Bônus. Passo do Vento: você pode realizar a ação de Disparada como Ação Bônus; ou, gastando 1 Ponto de Foco, realizar Desengajar e Disparada como Ação Bônus, com sua distância de salto dobrada no turno."
         },
         {
           "nome": "Movimento sem Armadura",
+          "nome_en": "Unarmored Movement",
           "tipo": "habilidade",
-          "descricao": "Aumente seu deslocamento base."
+          "descricao": "Seu Deslocamento aumenta em 3 metros enquanto você não estiver usando armadura nem empunhando um Escudo. Esse bônus aumenta em certos níveis de Monge (tabela da classe)."
+        },
+        {
+          "nome": "Metabolismo Sobrenatural",
+          "nome_en": "Uncanny Metabolism",
+          "tipo": "habilidade",
+          "descricao": "Quando rola Iniciativa, você pode recuperar todos os seus Pontos de Foco gastos. Ao fazer isso, role seu dado de Artes Marciais e recupere Pontos de Vida iguais ao seu nível de Monge + o resultado. Depois de usar esta característica, só pode usá-la novamente após um Descanso Longo."
         }
       ],
       "3": [
         {
-          "nome": "Subclasse de Monge",
-          "tipo": "escolha",
-          "descricao": "Escolha sua tradição monástica."
+          "nome": "Defletir Ataques",
+          "nome_en": "Deflect Attacks",
+          "tipo": "habilidade",
+          "descricao": "Quando uma jogada de ataque o acerta e o dano inclui dano Contundente, Perfurante ou Cortante, você pode usar uma Reação para reduzir o dano total do ataque contra você. A redução é igual a 1d10 + seu modificador de Destreza + seu nível de Monge. Se reduzir o dano a 0, você pode gastar 1 Ponto de Foco para redirecionar parte da força do ataque: escolha uma criatura que possa ver a até 1,5 m, se o ataque foi corpo a corpo, ou uma criatura que possa ver a até 18 m e que não esteja atrás de Cobertura Total, se foi à distância. Essa criatura deve ser bem-sucedida em uma salvaguarda de Destreza ou sofrer dano igual a duas rolagens do seu dado de Artes Marciais + seu modificador de Destreza, do mesmo tipo do dano do ataque."
         },
         {
-          "nome": "Desviar Projéteis",
-          "tipo": "habilidade",
-          "descricao": "Reduza o dano de ataques à distância com reação."
+          "nome": "Subclasse de Monge",
+          "nome_en": "Monk Subclass",
+          "tipo": "escolha",
+          "descricao": "Você ganha uma subclasse de Monge à sua escolha. A subclasse da SRD é o Guerreiro da Mão Aberta (Warrior of the Open Hand). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Monge ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         },
         {
           "nome": "Queda Lenta",
+          "nome_en": "Slow Fall",
           "tipo": "habilidade",
-          "descricao": "Reduza dano de queda usando reação."
+          "descricao": "Você pode usar uma Reação ao cair para reduzir qualquer dano de queda em um valor igual a cinco vezes seu nível de Monge."
         }
       ],
       "5": [
         {
           "nome": "Ataque Extra",
+          "nome_en": "Extra Attack",
           "tipo": "habilidade",
-          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+          "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação de Atacar no seu turno."
         },
         {
           "nome": "Golpe Atordoante",
+          "nome_en": "Stunning Strike",
           "tipo": "habilidade",
-          "descricao": "Tente atordoar um alvo atingido gastando Foco."
+          "descricao": "Uma vez por turno, ao acertar uma criatura com uma arma de Monge ou um Ataque Desarmado, você pode gastar 1 Ponto de Foco para tentar um golpe atordoante. O alvo deve fazer uma salvaguarda de Constituição. Em uma falha, fica com a condição Atordoado até o início do seu próximo turno. Em um sucesso, o Deslocamento do alvo é reduzido à metade até o início do seu próximo turno e a próxima jogada de ataque contra ele antes disso tem Vantagem."
         }
       ]
     },
     "paladino": {
       "1": [
         {
-          "nome": "Imposição das Mãos",
+          "nome": "Mãos Consagradas",
+          "nome_en": "Lay On Hands",
           "tipo": "habilidade",
-          "descricao": "Reserva de cura divina para restaurar PV ou remover condições."
+          "descricao": "Seu toque abençoado pode curar ferimentos. Você tem uma reserva de poder de cura que se renova ao terminar um Descanso Longo; com ela, pode restaurar um total de Pontos de Vida igual a cinco vezes seu nível de Paladino. Como Ação Bônus, você pode tocar uma criatura (inclusive você) e usar a reserva para restaurar Pontos de Vida a ela, até o máximo restante na reserva. Você também pode gastar 5 Pontos de Vida da reserva para remover a condição Envenenado da criatura; esses pontos não restauram Pontos de Vida."
         },
         {
           "nome": "Conjuração",
+          "nome_en": "Spellcasting",
           "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias de Paladino usando CAR."
+          "descricao": "Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha duas magias de nível 1 de Paladino. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que terminar um Descanso Longo, você pode trocar uma magia da sua lista por outra magia de Paladino para a qual tenha espaços. Habilidade de Conjuração: Carisma. Foco de Conjuração: um Símbolo Sagrado."
+        },
+        {
+          "nome": "Maestria com Armas",
+          "nome_en": "Weapon Mastery",
+          "tipo": "escolha",
+          "descricao": "Seu treinamento com armas permite usar as propriedades de maestria de dois tipos de armas com as quais você tenha proficiência, como Espadas Longas e Azagaias. Sempre que terminar um Descanso Longo, você pode mudar os tipos de armas escolhidos. Ao atingir certos níveis, você ganha a capacidade de usar a maestria de mais tipos de armas (coluna Maestria com Armas da tabela da classe)."
         }
       ],
       "2": [
         {
           "nome": "Estilo de Luta",
+          "nome_en": "Fighting Style",
           "tipo": "escolha",
-          "descricao": "Escolha um estilo de combate."
+          "descricao": "Você ganha um talento de Estilo de Luta à sua escolha. Em vez de um desses talentos, pode escolher a opção Guerreiro Abençoado: você aprende dois truques de Clérigo à sua escolha (Orientação e Chama Sagrada são recomendados). Eles contam como magias de Paladino para você, e Carisma é sua habilidade de conjuração para eles. Sempre que ganhar um nível de Paladino, pode trocar um desses truques por outro truque de Clérigo."
         },
         {
-          "nome": "Golpe Divino",
+          "nome": "Golpe do Paladino",
+          "nome_en": "Paladin’s Smite",
           "tipo": "habilidade",
-          "descricao": "Canalize energia radiante em seus ataques."
+          "descricao": "Você sempre tem a magia Golpe Divino (Divine Smite) preparada. Além disso, pode conjurá-la sem gastar um espaço de magia, mas precisa terminar um Descanso Longo antes de conjurá-la dessa forma novamente."
         }
       ],
       "3": [
         {
+          "nome": "Canalizar Divindade",
+          "nome_en": "Channel Divinity",
+          "tipo": "habilidade",
+          "descricao": "Você pode canalizar energia divina diretamente dos Planos Exteriores para alimentar efeitos mágicos. Começa com um efeito: Sentido Divino. Outras características de Paladino dão opções adicionais. A cada uso, escolha qual efeito criar. Você pode usar Canalizar Divindade duas vezes; recupera um uso ao terminar um Descanso Curto e todos ao terminar um Descanso Longo, e ganha um uso adicional no nível 11. Se um efeito exigir salvaguarda, a CD é a CD de magia da sua Conjuração. Sentido Divino: como Ação Bônus, você abre sua percepção para detectar Celestiais, Ínferos e Mortos-Vivos. Pelos próximos 10 minutos ou até ficar Incapacitado, você sabe a localização de qualquer criatura desses tipos a até 18 m e sabe qual é o seu tipo. No mesmo raio, você também detecta a presença de qualquer lugar ou objeto consagrado ou profanado, como pela magia Santificar (Hallow)."
+        },
+        {
           "nome": "Subclasse de Paladino",
+          "nome_en": "Paladin Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu juramento sagrado."
+          "descricao": "Você ganha uma subclasse de Paladino à sua escolha. A subclasse da SRD é o Juramento da Devoção (Oath of Devotion). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Paladino ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
           "nome": "Ataque Extra",
+          "nome_en": "Extra Attack",
           "tipo": "habilidade",
-          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+          "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação de Atacar no seu turno."
         },
         {
-          "nome": "Montaria Conjuração",
+          "nome": "Montaria Fiel",
+          "nome_en": "Faithful Steed",
           "tipo": "habilidade",
-          "descricao": "Aprimore o acesso a magias de montaria/apoio."
+          "descricao": "Você pode chamar a ajuda de uma montaria de outro mundo. Você sempre tem a magia Encontrar Montaria (Find Steed) preparada. Também pode conjurá-la uma vez sem gastar um espaço de magia e recupera essa capacidade ao terminar um Descanso Longo."
         }
       ]
     },
@@ -559,51 +462,279 @@
       "1": [
         {
           "nome": "Conjuração",
+          "nome_en": "Spellcasting",
           "tipo": "habilidade",
-          "descricao": "Prepare e conjure magias de Patrulheiro usando SAB."
+          "descricao": "Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha duas magias de nível 1 de Patrulheiro. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que terminar um Descanso Longo, você pode trocar uma magia da sua lista por outra magia de Patrulheiro para a qual tenha espaços. Habilidade de Conjuração: Sabedoria. Foco de Conjuração: um Foco Druídico."
         },
         {
           "nome": "Inimigo Favorito",
+          "nome_en": "Favored Enemy",
           "tipo": "habilidade",
-          "descricao": "Prepare Marca do Caçador sem gastar espaço de magia adicional."
+          "descricao": "Você sempre tem a magia Marca do Caçador (Hunter’s Mark) preparada. Pode conjurá-la duas vezes sem gastar um espaço de magia e recupera todos os usos dessa capacidade ao terminar um Descanso Longo. O número de vezes aumenta em certos níveis de Patrulheiro (coluna Inimigo Favorito da tabela)."
         },
         {
           "nome": "Maestria com Armas",
-          "tipo": "habilidade",
-          "descricao": "Use propriedades de maestria com armas."
+          "nome_en": "Weapon Mastery",
+          "tipo": "escolha",
+          "descricao": "Seu treinamento com armas permite usar as propriedades de maestria de dois tipos de armas com as quais você tenha proficiência, como Arcos Longos e Espadas Curtas. Sempre que terminar um Descanso Longo, você pode mudar os tipos de armas escolhidos. Ao atingir certos níveis, você ganha a capacidade de usar a maestria de mais tipos de armas (coluna Maestria com Armas da tabela da classe)."
         }
       ],
       "2": [
         {
-          "nome": "Estilo de Luta",
+          "nome": "Explorador Habilidoso",
+          "nome_en": "Deft Explorer",
           "tipo": "escolha",
-          "descricao": "Escolha um estilo de combate."
+          "descricao": "Graças às suas viagens, você ganha os benefícios a seguir. Especialização: escolha uma das suas perícias proficientes na qual você não tenha Especialização; você ganha Especialização nela. Idiomas: você conhece dois idiomas à sua escolha das tabelas de idiomas da criação de personagem."
         },
         {
-          "nome": "Rastreador",
-          "tipo": "habilidade",
-          "descricao": "Aprimore percepção e rastreamento na natureza."
+          "nome": "Estilo de Luta",
+          "nome_en": "Fighting Style",
+          "tipo": "escolha",
+          "descricao": "Você ganha um talento de Estilo de Luta à sua escolha. Em vez de um desses talentos, pode escolher a opção Guerreiro Druídico: você aprende dois truques de Druida à sua escolha (Orientação e Fagulha Estelar são recomendados). Eles contam como magias de Patrulheiro para você, e Sabedoria é sua habilidade de conjuração para eles. Sempre que ganhar um nível de Patrulheiro, pode trocar um desses truques por outro truque de Druida."
         }
       ],
       "3": [
         {
           "nome": "Subclasse de Patrulheiro",
+          "nome_en": "Ranger Subclass",
           "tipo": "escolha",
-          "descricao": "Escolha seu arquétipo de Patrulheiro."
+          "descricao": "Você ganha uma subclasse de Patrulheiro à sua escolha. A subclasse da SRD é o Caçador (Hunter). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Patrulheiro ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
         }
       ],
       "4": [
         {
-          "nome": "Talento / Aumento de Atributo",
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
           "tipo": "escolha",
-          "descricao": "Aumente atributos ou escolha um talento."
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
         }
       ],
       "5": [
         {
           "nome": "Ataque Extra",
+          "nome_en": "Extra Attack",
           "tipo": "habilidade",
-          "descricao": "Ataque duas vezes ao usar a ação Atacar."
+          "descricao": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação de Atacar no seu turno."
+        }
+      ]
+    },
+    "ladino": {
+      "1": [
+        {
+          "nome": "Especialização",
+          "nome_en": "Expertise",
+          "tipo": "escolha",
+          "descricao": "Você ganha Especialização em duas das suas perícias proficientes à sua escolha (Prestidigitação e Furtividade são recomendadas se você tiver proficiência nelas). No nível 6, ganha Especialização em mais duas."
+        },
+        {
+          "nome": "Ataque Furtivo",
+          "nome_en": "Sneak Attack",
+          "tipo": "habilidade",
+          "descricao": "Você sabe atacar de forma sutil e explorar a distração de um inimigo. Uma vez por turno, pode causar 1d6 de dano extra a uma criatura que acertar com uma jogada de ataque, se tiver Vantagem na jogada e o ataque usar uma arma com a propriedade Acuidade ou uma arma à Distância. O tipo do dano extra é o mesmo da arma. Você não precisa de Vantagem na jogada se pelo menos um aliado seu estiver a até 1,5 m do alvo, não estiver Incapacitado e você não tiver Desvantagem na jogada. O dano extra aumenta com os níveis de Ladino (coluna Ataque Furtivo da tabela)."
+        },
+        {
+          "nome": "Gíria de Ladrão",
+          "nome_en": "Thieves’ Cant",
+          "tipo": "habilidade",
+          "descricao": "Você aprendeu diversos idiomas nas comunidades onde exerceu seus talentos de ladino. Você conhece a Gíria de Ladrão e mais um idioma à sua escolha, das tabelas de idiomas da criação de personagem."
+        },
+        {
+          "nome": "Maestria com Armas",
+          "nome_en": "Weapon Mastery",
+          "tipo": "escolha",
+          "descricao": "Seu treinamento com armas permite usar as propriedades de maestria de dois tipos de armas com as quais você tenha proficiência, como Adagas e Arcos Curtos. Sempre que terminar um Descanso Longo, você pode mudar os tipos de armas escolhidos. Ao atingir certos níveis, você ganha a capacidade de usar a maestria de mais tipos de armas (coluna Maestria com Armas da tabela da classe)."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Ação Ardilosa",
+          "nome_en": "Cunning Action",
+          "tipo": "habilidade",
+          "descricao": "Seu raciocínio rápido e agilidade permitem se mover e agir depressa. No seu turno, você pode realizar uma das seguintes ações como Ação Bônus: Disparada, Desengajar ou Esconder."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Ladino",
+          "nome_en": "Rogue Subclass",
+          "tipo": "escolha",
+          "descricao": "Você ganha uma subclasse de Ladino à sua escolha. A subclasse da SRD é o Ladrão (Thief). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Ladino ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
+        },
+        {
+          "nome": "Mira Firme",
+          "nome_en": "Steady Aim",
+          "tipo": "habilidade",
+          "descricao": "Como Ação Bônus, você se concede Vantagem na sua próxima jogada de ataque no turno atual. Só pode usar esta característica se não tiver se movido neste turno e, depois de usá-la, seu Deslocamento é 0 até o fim do turno atual."
+        }
+      ],
+      "4": [
+        {
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
+          "tipo": "escolha",
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 10, 12 e 16."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Golpe Ardiloso",
+          "nome_en": "Cunning Strike",
+          "tipo": "habilidade",
+          "descricao": "Você desenvolveu maneiras ardilosas de usar seu Ataque Furtivo. Ao causar dano de Ataque Furtivo, pode adicionar um dos efeitos abaixo. Cada efeito tem um custo em dados: o número de dados de dano do Ataque Furtivo a que você renuncia para aplicá-lo (você remove o dado antes de rolar, e o efeito ocorre imediatamente após o dano do ataque). Se o efeito exigir salvaguarda, a CD é 8 + seu modificador de Destreza + seu Bônus de Proficiência. Veneno (custo: 1d6): você adiciona uma toxina ao golpe e o alvo faz uma salvaguarda de Constituição; em uma falha, fica Envenenado por 1 minuto, repetindo a salvaguarda ao fim de cada um dos seus turnos e encerrando o efeito em um sucesso. Para usar este efeito, você precisa ter um Kit de Envenenador consigo. Rasteira (custo: 1d6): se o alvo for Grande ou menor, ele deve ser bem-sucedido em uma salvaguarda de Destreza ou ficará com a condição Caído. Retirada (custo: 1d6): imediatamente após o ataque, você se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
+        },
+        {
+          "nome": "Esquiva Sobrenatural",
+          "nome_en": "Uncanny Dodge",
+          "tipo": "habilidade",
+          "descricao": "Quando um atacante que você possa ver o acerta com uma jogada de ataque, você pode usar uma Reação para reduzir à metade o dano do ataque contra você (arredondado para baixo)."
+        }
+      ]
+    },
+    "feiticeiro": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "nome_en": "Spellcasting",
+          "tipo": "habilidade",
+          "descricao": "Truques: você conhece quatro truques da lista de Feiticeiro; ao ganhar um nível de Feiticeiro pode trocar um deles por outro da lista, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: escolha duas magias de nível 1 de Feiticeiro. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de um nível para o qual você tenha espaços. Trocar Magias Preparadas: sempre que ganhar um nível de Feiticeiro, você pode trocar uma magia da sua lista por outra magia de Feiticeiro para a qual tenha espaços. Habilidade de Conjuração: Carisma. Foco de Conjuração: um Foco Arcano."
+        },
+        {
+          "nome": "Feitiçaria Inata",
+          "nome_en": "Innate Sorcery",
+          "tipo": "habilidade",
+          "descricao": "Um evento do seu passado deixou uma marca indelével em você, infundindo-o com uma magia latente. Como Ação Bônus, você pode liberar essa magia por 1 minuto, durante o qual ganha estes benefícios: a CD de salvaguarda das suas magias de Feiticeiro aumenta em 1; e você tem Vantagem nas jogadas de ataque das magias de Feiticeiro que conjurar. Você pode usar esta característica duas vezes e recupera todos os usos ao terminar um Descanso Longo."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Fonte de Magia",
+          "nome_en": "Font of Magic",
+          "tipo": "habilidade",
+          "descricao": "Você pode acessar a fonte de magia dentro de si, representada por Pontos de Feitiçaria, que permitem criar uma variedade de efeitos mágicos. Você tem 2 Pontos de Feitiçaria e ganha mais em níveis superiores (coluna Pontos de Feitiçaria da tabela); não pode ter mais pontos do que o valor da tabela para o seu nível. Recupera todos os pontos gastos ao terminar um Descanso Longo. Você pode usar os pontos nas opções abaixo e em outras características, como Metamagia. Converter Espaços de Magia em Pontos de Feitiçaria: você pode gastar um espaço de magia para ganhar Pontos de Feitiçaria iguais ao nível do espaço (sem ação). Criar Espaços de Magia: como Ação Bônus, você pode transformar Pontos de Feitiçaria não gastos em um espaço de magia. A tabela Criando Espaços de Magia mostra o custo de cada nível de espaço e o nível mínimo de Feiticeiro exigido; você não pode criar um espaço acima do nível 5. Espaços criados dessa forma desaparecem ao terminar um Descanso Longo."
+        },
+        {
+          "nome": "Metamagia",
+          "nome_en": "Metamagic",
+          "tipo": "escolha",
+          "descricao": "Como sua magia flui de dentro, você pode alterar suas magias para atender às suas necessidades: você ganha duas opções de Metamagia à sua escolha, da lista de Opções de Metamagia da classe. Você usa as opções escolhidas para modificar temporariamente as magias que conjura, gastando o número de Pontos de Feitiçaria que a opção custa. Você só pode usar uma opção de Metamagia por magia, a menos que uma opção diga o contrário. Sempre que ganhar um nível de Feiticeiro, pode trocar uma das opções por outra que não conheça. Você ganha mais duas opções no nível 10 e mais duas no nível 17."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Feiticeiro",
+          "nome_en": "Sorcerer Subclass",
+          "tipo": "escolha",
+          "descricao": "Você ganha uma subclasse de Feiticeiro à sua escolha. A subclasse da SRD é a Feitiçaria Dracônica (Draconic Sorcery). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Feiticeiro ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
+        }
+      ],
+      "4": [
+        {
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
+          "tipo": "escolha",
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Restauração Feiticeira",
+          "nome_en": "Sorcerous Restoration",
+          "tipo": "habilidade",
+          "descricao": "Ao terminar um Descanso Curto, você pode recuperar Pontos de Feitiçaria gastos, até um máximo igual à metade do seu nível de Feiticeiro (arredondado para baixo). Depois de usar esta característica, só pode usá-la novamente após um Descanso Longo."
+        }
+      ]
+    },
+    "bruxo": {
+      "1": [
+        {
+          "nome": "Invocações Místicas",
+          "nome_en": "Eldritch Invocations",
+          "tipo": "escolha",
+          "descricao": "Você desenterrou Invocações Místicas, fragmentos de conhecimento proibido que o imbuem com uma habilidade mágica duradoura ou outros ensinamentos. Você ganha uma invocação à sua escolha, como Pacto do Tomo. As invocações são descritas na seção Opções de Invocações Místicas da classe. Pré-requisitos: se uma invocação tiver pré-requisito, você precisa cumpri-lo para aprendê-la (por exemplo, ser Bruxo de nível 5+). Trocar e Ganhar Invocações: sempre que ganhar um nível de Bruxo, você pode trocar uma das suas invocações por outra para a qual se qualifique; não pode trocar uma que seja pré-requisito de outra invocação que você tenha. Em certos níveis de Bruxo, você ganha mais invocações à sua escolha (coluna Invocações da tabela). Você não pode escolher a mesma invocação mais de uma vez, a menos que a descrição diga o contrário."
+        },
+        {
+          "nome": "Magia de Pacto",
+          "nome_en": "Pact Magic",
+          "tipo": "habilidade",
+          "descricao": "Por meio de uma cerimônia oculta, você firmou um pacto com uma entidade misteriosa para ganhar poderes mágicos. Truques: você conhece dois truques de Bruxo à sua escolha; sempre que ganhar um nível de Bruxo, pode trocar um deles por outro truque de Bruxo, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Espaços de Magia: a tabela de características mostra quantos espaços você tem para suas magias de Bruxo de níveis 1 a 5 e qual o nível desses espaços, todos iguais. Você recupera todos os espaços de Magia de Pacto gastos ao terminar um Descanso Curto ou Longo. Por exemplo, no nível 5 você tem dois espaços de nível 3; para conjurar a magia de nível 1 Enfeitiçar Pessoa (Charm Person), gasta um desses espaços e a conjura como uma magia de nível 3. Magias Preparadas: escolha duas magias de nível 1 de Bruxo. O número de magias na lista cresce com os níveis (coluna Magias Preparadas) e as escolhidas devem ser de nível não superior ao mostrado na coluna Nível do Espaço para o seu nível. Trocar Magias Preparadas: sempre que ganhar um nível de Bruxo, pode trocar uma magia da sua lista por outra magia de Bruxo de nível elegível. Habilidade de Conjuração: Carisma. Foco de Conjuração: um Foco Arcano."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Astúcia Mágica",
+          "nome_en": "Magical Cunning",
+          "tipo": "habilidade",
+          "descricao": "Você pode realizar um rito esotérico por 1 minuto. Ao final dele, recupera espaços de Magia de Pacto gastos, até no máximo metade do seu máximo (arredondado para cima). Depois de usar esta característica, só pode usá-la novamente após um Descanso Longo."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Bruxo",
+          "nome_en": "Warlock Subclass",
+          "tipo": "escolha",
+          "descricao": "Você ganha uma subclasse de Bruxo à sua escolha. A subclasse da SRD é o Patrono Ínfero (Fiend Patron). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Bruxo ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
+        }
+      ],
+      "4": [
+        {
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
+          "tipo": "escolha",
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
+        }
+      ]
+    },
+    "mago": {
+      "1": [
+        {
+          "nome": "Conjuração",
+          "nome_en": "Spellcasting",
+          "tipo": "habilidade",
+          "descricao": "Como estudante da magia arcana, você aprendeu a conjurar magias. Truques: você conhece três truques de Mago à sua escolha; sempre que terminar um Descanso Longo, pode trocar um deles por outro truque de Mago, e nos níveis 4 e 10 aprende mais um (coluna Truques da tabela). Grimório: seu aprendizado culminou na criação de um livro único, o seu grimório: um objeto Miúdo de cerca de 1,5 kg com 100 páginas, que só pode ser lido por você ou por alguém conjurando Identificar. Ele contém as magias de nível 1+ que você conhece e começa com seis magias de nível 1 de Mago à sua escolha. Sempre que ganhar um nível de Mago após o 1, adicione duas magias de Mago ao grimório, cada uma de um nível para o qual você tenha espaços. Espaços de Magia: a tabela de características mostra quantos espaços você tem para magias de nível 1+; você recupera todos ao terminar um Descanso Longo. Magias Preparadas: para preparar sua lista, escolha quatro magias do seu grimório, de nível para o qual você tenha espaços; o número cresce com os níveis (coluna Magias Preparadas). Trocar Magias Preparadas: sempre que terminar um Descanso Longo, você pode mudar sua lista, substituindo magias por outras do seu grimório. Habilidade de Conjuração: Inteligência. Foco de Conjuração: um Foco Arcano ou seu grimório. Copiar uma Magia para o Grimório: ao encontrar uma magia de Mago de nível 1+ de um nível que possa preparar, você pode copiá-la se tiver tempo; para cada nível da magia, a transcrição leva 2 horas e custa 50 PO. Copiar o próprio grimório para outro livro leva apenas 1 hora e 10 PO por nível da magia."
+        },
+        {
+          "nome": "Adepto de Rituais",
+          "nome_en": "Ritual Adept",
+          "tipo": "habilidade",
+          "descricao": "Você pode conjurar qualquer magia como Ritual se ela tiver a marca de Ritual e estiver no seu grimório. Você não precisa tê-la preparada, mas precisa ler o grimório para conjurá-la dessa forma."
+        },
+        {
+          "nome": "Recuperação Arcana",
+          "nome_en": "Arcane Recovery",
+          "tipo": "habilidade",
+          "descricao": "Você pode recuperar parte da sua energia mágica estudando seu grimório. Ao terminar um Descanso Curto, escolha espaços de magia gastos para recuperar: eles podem ter um nível combinado de até metade do seu nível de Mago (arredondado para cima), e nenhum pode ser de nível 6 ou superior. Por exemplo, um Mago de nível 4 pode recuperar até dois níveis de espaços: um espaço de nível 2 ou dois de nível 1. Depois de usar esta característica, só pode usá-la novamente após um Descanso Longo."
+        }
+      ],
+      "2": [
+        {
+          "nome": "Erudito",
+          "nome_en": "Scholar",
+          "tipo": "escolha",
+          "descricao": "Enquanto estudava magia, você também se especializou em outra área. Escolha uma das perícias a seguir em que tenha proficiência: Arcanismo, História, Investigação, Medicina, Natureza ou Religião. Você tem Especialização na perícia escolhida."
+        }
+      ],
+      "3": [
+        {
+          "nome": "Subclasse de Mago",
+          "nome_en": "Wizard Subclass",
+          "tipo": "escolha",
+          "descricao": "Você ganha uma subclasse de Mago à sua escolha. A subclasse da SRD é o Evocador (Evoker). Uma subclasse é uma especialização que concede características em certos níveis; pelo resto da carreira, você recebe todas as características da subclasse que sejam do seu nível de Mago ou inferior. (As características de subclasse não estão incluídas neste arquivo.)"
+        }
+      ],
+      "4": [
+        {
+          "nome": "Aumento de Valor de Habilidade",
+          "nome_en": "Ability Score Improvement",
+          "tipo": "escolha",
+          "descricao": "Você ganha o talento Aumento de Valor de Habilidade ou outro talento à sua escolha para o qual se qualifique. Você ganha esta característica novamente nos níveis 8, 12 e 16."
+        }
+      ],
+      "5": [
+        {
+          "nome": "Memorizar Magia",
+          "nome_en": "Memorize Spell",
+          "tipo": "habilidade",
+          "descricao": "Sempre que terminar um Descanso Curto, você pode estudar seu grimório e trocar uma das magias de nível 1+ que tem preparadas para sua Conjuração por outra magia de nível 1+ do grimório."
         }
       ]
     }

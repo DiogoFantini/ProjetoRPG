@@ -98,10 +98,38 @@ function percorrer_itens(arquivo, dados, r, callback) {
   }
 }
 
-function validar_classes(dados, r) {
+const CAMPOS_TEXTO_CLASSE = [
+  "atributo_primario",
+  "armas",
+  "armaduras",
+  "ferramentas",
+  "equipamento_inicial",
+  "subclasse_srd"
+];
+
+function validar_lista_atributos(caminho, campo, valor, quantidade, r) {
+  if (!Array.isArray(valor) || valor.length !== quantidade) {
+    r.erro(caminho, `"${campo}" deve ser uma lista com exatamente ${quantidade} atributos`);
+    return;
+  }
+  valor.forEach((id) => {
+    if (!ATRIBUTOS_VALIDOS.includes(id)) {
+      r.erro(caminho, `"${campo}" contém atributo inválido: ${JSON.stringify(id)}`);
+    }
+  });
+  if (new Set(valor).size !== valor.length) r.erro(caminho, `"${campo}" tem atributos repetidos`);
+}
+
+function validar_classes(dados, ids_pericias, r) {
   const arquivo = "classes";
   percorrer_itens(arquivo, dados, r, (caminho, c) => {
-    checar_campos(caminho, c, ["id", "nome", "dado_vida", "media_fixa"], [], r);
+    checar_campos(
+      caminho,
+      c,
+      ["id", "nome", "dado_vida", "media_fixa"],
+      ["salvaguardas", "pericias_escolha", ...CAMPOS_TEXTO_CLASSE],
+      r
+    );
     if ("nome" in c && !eh_texto(c.nome)) r.erro(caminho, '"nome" deve ser um texto não vazio');
     if ("dado_vida" in c && !DADOS_VIDA_VALIDOS.includes(c.dado_vida)) {
       r.erro(caminho, `"dado_vida" deve ser um de ${DADOS_VIDA_VALIDOS.join(", ")}`);
@@ -113,6 +141,38 @@ function validar_classes(dados, r) {
         caminho,
         `"media_fixa" (${c.media_fixa}) deveria ser ${c.dado_vida / 2 + 1} para d${c.dado_vida}`
       );
+    }
+
+    for (const campo of CAMPOS_TEXTO_CLASSE) {
+      if (campo in c && !eh_texto(c[campo])) r.erro(caminho, `"${campo}" deve ser um texto não vazio`);
+    }
+    if ("salvaguardas" in c) validar_lista_atributos(caminho, "salvaguardas", c.salvaguardas, 2, r);
+
+    if ("pericias_escolha" in c) {
+      const pe = c.pericias_escolha;
+      const caminho_pe = `${caminho}.pericias_escolha`;
+      if (!eh_objeto(pe)) {
+        r.erro(caminho_pe, 'deve ser um objeto { quantidade, opcoes }');
+      } else {
+        checar_campos(caminho_pe, pe, ["quantidade", "opcoes"], [], r);
+        if ("quantidade" in pe && !(Number.isInteger(pe.quantidade) && pe.quantidade >= 1)) {
+          r.erro(caminho_pe, '"quantidade" deve ser um inteiro maior ou igual a 1');
+        }
+        if ("opcoes" in pe) {
+          if (!Array.isArray(pe.opcoes) || pe.opcoes.length === 0) {
+            r.erro(caminho_pe, '"opcoes" deve ser uma lista de ids de perícias');
+          } else {
+            pe.opcoes.forEach((id) => {
+              if (ids_pericias && !ids_pericias.has(id)) {
+                r.erro(caminho_pe, `perícia inexistente em pericias.json: ${JSON.stringify(id)}`);
+              }
+            });
+            if (Number.isInteger(pe.quantidade) && pe.quantidade > pe.opcoes.length) {
+              r.erro(caminho_pe, `"quantidade" (${pe.quantidade}) maior que o número de opções (${pe.opcoes.length})`);
+            }
+          }
+        }
+      }
     }
   });
 }
@@ -137,7 +197,8 @@ function validar_pericias(dados, r) {
 function validar_especies(dados, r) {
   const arquivo = "especies";
   percorrer_itens(arquivo, dados, r, (caminho, e) => {
-    checar_campos(caminho, e, ["id", "nome", "deslocamento_metros", "tracos"], [], r);
+    checar_campos(caminho, e, ["id", "nome", "deslocamento_metros", "tracos"], ["tamanho"], r);
+    if ("tamanho" in e && !eh_texto(e.tamanho)) r.erro(caminho, '"tamanho" deve ser um texto não vazio');
     if ("nome" in e && !eh_texto(e.nome)) r.erro(caminho, '"nome" deve ser um texto não vazio');
     if (
       "deslocamento_metros" in e &&
@@ -154,6 +215,8 @@ function validar_especies(dados, r) {
           const caminho_traco = `${caminho}.tracos[${i}]`;
           if (!eh_objeto(t) || !eh_texto(t.nome) || !eh_texto(t.descricao)) {
             r.erro(caminho_traco, 'cada traço precisa de "nome" e "descricao" (textos não vazios)');
+          } else {
+            checar_campos(caminho_traco, t, ["nome", "descricao"], [], r);
           }
         });
       }
@@ -168,9 +231,13 @@ function validar_antecedentes(dados, ids_pericias, r) {
       caminho,
       a,
       ["id", "nome", "talento_origem", "descricao_talento", "pericias_sugeridas"],
-      [],
+      ["atributos", "ferramenta", "equipamento"],
       r
     );
+    if ("atributos" in a) validar_lista_atributos(caminho, "atributos", a.atributos, 3, r);
+    for (const campo of ["ferramenta", "equipamento"]) {
+      if (campo in a && !eh_texto(a[campo])) r.erro(caminho, `"${campo}" deve ser um texto não vazio`);
+    }
     for (const campo of ["nome", "talento_origem", "descricao_talento"]) {
       if (campo in a && !eh_texto(a[campo])) r.erro(caminho, `"${campo}" deve ser um texto não vazio`);
     }
@@ -280,7 +347,7 @@ export function validar_catalogo(catalogo) {
   const dados = (chave) => (eh_objeto(catalogo[chave]) ? catalogo[chave].dados : undefined);
   const ids = (chave) => (eh_objeto(dados(chave)) ? new Set(Object.keys(dados(chave))) : null);
 
-  if ("dados" in (catalogo.classes || {})) validar_classes(dados("classes"), r);
+  if ("dados" in (catalogo.classes || {})) validar_classes(dados("classes"), ids("pericias"), r);
   if ("dados" in (catalogo.pericias || {})) validar_pericias(dados("pericias"), r);
   if ("dados" in (catalogo.especies || {})) validar_especies(dados("especies"), r);
   if ("dados" in (catalogo.antecedentes || {})) {

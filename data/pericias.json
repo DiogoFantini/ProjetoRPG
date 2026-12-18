@@ -1,11 +1,11 @@
 {
   "_meta": {
     "schema_versao": 1,
-    "fonte": "Digitado manualmente no projeto original",
-    "licenca": null,
-    "atribuicao": null,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), tabela de perícias; nomes em português do projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
     "revisado": false,
-    "descricao": "Perícias e o atributo-chave de cada uma."
+    "descricao": "As 18 perícias e o atributo-chave de cada uma (conferidos com a SRD 5.2.1). O campo treinado_padrao é um padrão do app, não da SRD."
   },
   "dados": {
     "acrobacia": {
