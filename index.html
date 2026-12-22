@@ -25,6 +25,11 @@
             <option value="investigacao_misterio">Investigação e Mistério</option>
             <option value="ficcao_cientifica">Ficção Científica</option>
           </select>
+          <label for="seletor_modelo" class="sr_only">Modelo de IA</label>
+          <select id="seletor_modelo" class="seletor_cenario" title="Modelo de IA do Mestre">
+            <option value="gemini-3.5-flash-lite">Lite (Rápido)</option>
+            <option value="gemini-helium">Helium (Detalhado)</option>
+          </select>
           <button id="botao_nova_cena" type="button" class="botao_secundario">
             Reiniciar cena
           </button>
@@ -134,7 +139,8 @@
 
           <div class="campo_grupo">
             <label for="antecedente_personagem">Antecedente (2024)</label>
-            <input id="antecedente_personagem" type="text" list="lista_antecedentes" placeholder="Ex.: Guia, Escriba, Soldado..." />
+            <input id="antecedente_personagem" type="text" list="lista_antecedentes"
+              placeholder="Ex.: Guia, Escriba, Soldado..." />
             <datalist id="lista_antecedentes"></datalist>
           </div>
 
@@ -220,9 +226,11 @@
           <p>
             This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the
             Coast LLC, available at
-            <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">https://www.dndbeyond.com/srd</a>.
+            <a href="https://www.dndbeyond.com/srd" target="_blank"
+              rel="noopener noreferrer">https://www.dndbeyond.com/srd</a>.
             The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at
-            <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+            <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank"
+              rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
           </p>
           <p>
             Espécies, antecedentes, classes e características foram traduzidos para o português e adaptados neste
@@ -329,6 +337,30 @@
     const historico_mensagens = document.getElementById("historico_mensagens");
     const lista_ganhos_nivel = document.getElementById("lista_ganhos_nivel");
 
+    const CHAVE_STORAGE_MODELO = "rpg_mestre_ia_modelo_v1";
+    const MODELOS_DISPONIVEIS = new Set([
+      "gemini-3.5-flash-lite",
+      "gemini-helium"
+    ]);
+    const seletor_modelo = document.getElementById("seletor_modelo");
+
+    if (seletor_modelo) {
+      const modelo_salvo = localStorage.getItem(CHAVE_STORAGE_MODELO);
+      const modelo_inicial = MODELOS_DISPONIVEIS.has(modelo_salvo)
+        ? modelo_salvo
+        : "gemini-3.5-flash-lite";
+
+      seletor_modelo.value = modelo_inicial;
+
+      seletor_modelo.addEventListener("change", (evento) => {
+        const novo_modelo = MODELOS_DISPONIVEIS.has(evento.target.value)
+          ? evento.target.value
+          : "gemini-3.5-flash-lite";
+        localStorage.setItem(CHAVE_STORAGE_MODELO, novo_modelo);
+        window.location.reload();
+      });
+    }
+
     function popular_selects_do_catalogo() {
       [seletor_classe, seletor_classe_secundaria].forEach((select) => {
         select.innerHTML = "";
@@ -366,8 +398,21 @@
       const mapa_classes = {
         mestre: "mensagem_mestre",
         jogador: "mensagem_jogador",
+        npc: "mensagem_npc",
         sistema: "mensagem_sistema"
       };
+
+      const paragrafos = String(texto ?? "")
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+      const conteudo_paragrafos =
+        paragrafos.length > 0
+          ? paragrafos
+            .map((p) => `<p class="texto_mensagem">${escapar_html(p)}</p>`)
+            .join("")
+          : `<p class="texto_mensagem"></p>`;
 
       const artigo = document.createElement("article");
       artigo.className = `mensagem ${mapa_classes[tipo] || "mensagem_sistema"}`;
@@ -376,11 +421,12 @@
           <span class="autor_mensagem">${escapar_html(autor)}</span>
           <span class="hora_mensagem">Agora</span>
         </div>
-        <p class="texto_mensagem">${escapar_html(texto)}</p>
+        ${conteudo_paragrafos}
       `;
       historico_mensagens.appendChild(artigo);
       historico_mensagens.scrollTop = historico_mensagens.scrollHeight;
     }
+
 
     let controlador = null;
 
@@ -797,7 +843,9 @@
 
     controlador = criar_controlador_turno({
       obter_ficha: () => ficha_atual,
-      adicionar_mensagem
+      adicionar_mensagem,
+      obter_historico: () =>
+        controlador?.obter_memoria().obter_sessao().janela_recente || []
     });
 
     const memoria_inicial = controlador.obter_memoria();

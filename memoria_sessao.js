@@ -1,6 +1,6 @@
 const CHAVE_STORAGE_SESSAO = "rpg_mestre_ia_sessao_v1";
-const LIMITE_JANELA_RECENTE = 10;
-const LIMITE_MARCOS_CAMPANHA = 12;
+const LIMITE_JANELA_RECENTE = 24;
+const LIMITE_MARCOS_CAMPANHA = 20;
 
 export function criar_sessao_padrao() {
   return {
@@ -12,6 +12,19 @@ export function criar_sessao_padrao() {
       local_atual: "Entrada da taverna O Javali Adormecido",
       condicoes: [],
       itens_relevantes: []
+    },
+    arco_historia: {
+      ato_atual: "comeco",
+      turnos_no_ato: 0,
+      objetivo_atual:
+        "Investigar o gancho inicial do cenário e descobrir a ameaça principal.",
+      concluida: false
+    },
+    conversa_ativa: {
+      em_andamento: false,
+      npc_nome: null,
+      npc_papel: null,
+      topico: null
     },
     mensagens_completas: [],
     janela_recente: []
@@ -34,6 +47,14 @@ export function carregar_sessao_local() {
       estado_personagem_narrativo: {
         ...padrao.estado_personagem_narrativo,
         ...(dados?.estado_personagem_narrativo || {})
+      },
+      arco_historia: {
+        ...padrao.arco_historia,
+        ...(dados?.arco_historia || {})
+      },
+      conversa_ativa: {
+        ...padrao.conversa_ativa,
+        ...(dados?.conversa_ativa || {})
       },
       fatos_importantes: Array.isArray(dados?.fatos_importantes)
         ? dados.fatos_importantes
@@ -66,9 +87,13 @@ function condensar_mensagem_antiga(sessao, mensagem_antiga) {
 
   const trecho = mensagem_antiga.texto.replace(/\s+/g, " ").trim();
   const trecho_curto =
-    trecho.length > 140 ? `${trecho.slice(0, 137)}...` : trecho;
+    trecho.length > 280 ? `${trecho.slice(0, 277)}...` : trecho;
 
-  if (mensagem_antiga.tipo === "sistema" || mensagem_antiga.tipo === "jogador") {
+  if (
+    mensagem_antiga.tipo === "sistema" ||
+    mensagem_antiga.tipo === "jogador" ||
+    mensagem_antiga.tipo === "npc"
+  ) {
     sessao.fatos_importantes.push(`${mensagem_antiga.autor}: ${trecho_curto}`);
     if (sessao.fatos_importantes.length > LIMITE_MARCOS_CAMPANHA) {
       sessao.fatos_importantes.shift();
@@ -77,8 +102,8 @@ function condensar_mensagem_antiga(sessao, mensagem_antiga) {
 
   if (mensagem_antiga.tipo === "mestre") {
     sessao.resumo_campanha = `${sessao.resumo_campanha} ${trecho_curto}`.trim();
-    if (sessao.resumo_campanha.length > 900) {
-      sessao.resumo_campanha = `...${sessao.resumo_campanha.slice(-880)}`;
+    if (sessao.resumo_campanha.length > 1800) {
+      sessao.resumo_campanha = `...${sessao.resumo_campanha.slice(-1750)}`;
     }
   }
 }
@@ -125,6 +150,33 @@ export function criar_gerenciador_memoria() {
     }
   }
 
+  function atualizar_arco_e_conversa({ arco_historia, conversa_ativa }) {
+    if (arco_historia && typeof arco_historia === "object") {
+      const ato_anterior = sessao.arco_historia?.ato_atual;
+      const ato_novo = arco_historia.ato_atual || ato_anterior || "comeco";
+      const turnos_no_ato =
+        ato_novo === ato_anterior
+          ? (sessao.arco_historia?.turnos_no_ato || 0) + 1
+          : 1;
+
+      sessao.arco_historia = {
+        ...sessao.arco_historia,
+        ...arco_historia,
+        ato_atual: ato_novo,
+        turnos_no_ato
+      };
+    }
+
+    if (conversa_ativa && typeof conversa_ativa === "object") {
+      sessao.conversa_ativa = {
+        ...sessao.conversa_ativa,
+        ...conversa_ativa
+      };
+    }
+
+    salvar_sessao_local(sessao);
+  }
+
   function montar_contexto_ia() {
     return {
       tema_cenario: sessao.tema_cenario,
@@ -132,6 +184,12 @@ export function criar_gerenciador_memoria() {
       fatos_importantes: [...sessao.fatos_importantes],
       estado_personagem_narrativo: {
         ...sessao.estado_personagem_narrativo
+      },
+      arco_historia: {
+        ...sessao.arco_historia
+      },
+      conversa_ativa: {
+        ...sessao.conversa_ativa
       },
       historico_recente: [...sessao.janela_recente]
     };
@@ -152,6 +210,7 @@ export function criar_gerenciador_memoria() {
     registrar_mensagem,
     atualizar_estado_narrativo,
     atualizar_resumo_campanha,
+    atualizar_arco_e_conversa,
     montar_contexto_ia,
     limpar_sessao
   };

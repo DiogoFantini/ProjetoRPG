@@ -89,7 +89,7 @@ export function criar_controlador_turno({
       autor: mensagem.autor,
       texto: mensagem.texto
     });
-    if (historico_interno.length > 12) {
+    if (historico_interno.length > 24) {
       historico_interno.shift();
     }
     adicionar_mensagem(mensagem);
@@ -146,6 +146,60 @@ export function criar_controlador_turno({
       texto: resposta.narrativa
     });
 
+    if (resposta.erro) {
+      pedido_pendente = null;
+      estado_atual = ESTADOS_TURNO.AGUARDANDO_ACAO;
+      atualizar_interface_estado();
+      elementos.entrada_acao.focus();
+      return;
+    }
+
+    const dialogos = Array.isArray(resposta.dialogo_npcs)
+      ? resposta.dialogo_npcs
+      : [];
+
+    dialogos.forEach((linha) => {
+      const rotulo_papel = linha.npc_papel ? ` (${linha.npc_papel})` : "";
+      const rotulo_tom = linha.tom ? ` [${linha.tom}]` : "";
+      registrar_e_exibir_mensagem({
+        tipo: "npc",
+        autor: `${linha.npc_nome}${rotulo_papel}${rotulo_tom}`,
+        texto: `“${linha.fala}”`
+      });
+    });
+
+    const ultimo_npc = dialogos[dialogos.length - 1] || null;
+    memoria.atualizar_arco_e_conversa({
+      arco_historia: {
+        ato_atual: resposta.ato_atual || "comeco",
+        objetivo_atual: resposta.objetivo_atual || "",
+        concluida: Boolean(resposta.historia_concluida)
+      },
+      conversa_ativa: ultimo_npc
+        ? {
+          em_andamento: true,
+          npc_nome: ultimo_npc.npc_nome,
+          npc_papel: ultimo_npc.npc_papel || null,
+          topico: resposta.objetivo_atual || null
+        }
+        : resposta.requer_rolagem
+          ? undefined
+          : {
+            em_andamento: false,
+            npc_nome: null,
+            npc_papel: null,
+            topico: null
+          }
+    });
+
+    if (resposta.historia_concluida) {
+      registrar_e_exibir_mensagem({
+        tipo: "sistema",
+        autor: "Fim da Aventura",
+        texto: "A história chegou ao seu desfecho. Você pode continuar conversando ou iniciar uma Nova Cena."
+      });
+    }
+
     if (resposta.requer_rolagem) {
       pedido_pendente = {
         tipo_teste: resposta.tipo_teste,
@@ -162,13 +216,27 @@ export function criar_controlador_turno({
     atualizar_interface_estado();
   }
 
+  function extrair_falas_entre_aspas(texto) {
+    const falas = [];
+    const regex = /["“]([^"”]+)["”]/g;
+    let match = regex.exec(texto);
+    while (match) {
+      const limpa = match[1].trim();
+      if (limpa) falas.push(limpa);
+      match = regex.exec(texto);
+    }
+    return falas;
+  }
+
   async function enviar_acao(texto_acao) {
     if (estado_atual !== ESTADOS_TURNO.AGUARDANDO_ACAO) return;
 
     const acao_limpa = texto_acao.trim();
     if (!acao_limpa) return;
 
+    const falas_jogador = extrair_falas_entre_aspas(acao_limpa);
     ultima_acao = acao_limpa;
+
     registrar_e_exibir_mensagem({
       tipo: "jogador",
       autor: obter_ficha().nome || "Jogador",
@@ -182,6 +250,7 @@ export function criar_controlador_turno({
     const resposta = await consultar_mestre_ia({
       ficha_calculada: obter_ficha(),
       acao_jogador: ultima_acao,
+      falas_jogador,
       historico_recente: montar_historico_envio(),
       contexto_sessao: memoria.montar_contexto_ia()
     });
@@ -228,6 +297,7 @@ export function criar_controlador_turno({
     const resposta = await consultar_mestre_ia({
       ficha_calculada: obter_ficha(),
       acao_jogador: ultima_acao,
+      falas_jogador: extrair_falas_entre_aspas(ultima_acao),
       pedido_anterior: pedido_atual,
       resultado_rolagem: resultado,
       historico_recente: montar_historico_envio(),

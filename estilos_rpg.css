@@ -222,7 +222,7 @@ body {
   pointer-events: none;
 }
 
-.painel_chat > * {
+.painel_chat>* {
   position: relative;
   z-index: 1;
 }
@@ -330,12 +330,12 @@ body {
   text-indent: 1.8em;
 }
 
-.historico_mensagens > .mensagem_mestre:first-child .texto_mensagem {
+.historico_mensagens>.mensagem_mestre:first-child .texto_mensagem {
   text-indent: 0;
 }
 
 /* Capitular: só na abertura da história. */
-.historico_mensagens > .mensagem_mestre:first-child .texto_mensagem::first-letter {
+.historico_mensagens>.mensagem_mestre:first-child .texto_mensagem::first-letter {
   float: left;
   margin: 0.06em 0.1em 0 0;
   font-family: var(--fonte_titulo);
@@ -940,7 +940,7 @@ button:disabled {
   color: var(--tinta);
 }
 
-.detalhes_origem details + details {
+.detalhes_origem details+details {
   padding-top: 8px;
   border-top: 1px dotted var(--linha_tinta);
 }
@@ -1099,4 +1099,48 @@ button:disabled {
   button {
     transition: none;
   }
+}
+
+.mensagem_mestre .texto_mensagem+.texto_mensagem {
+  margin-top: 0.7em;
+}
+
+.historico_mensagens>.mensagem_mestre:first-child .texto_mensagem:first-of-type {
+  text-indent: 0;
+}
+
+/* Capitular: só no primeiro parágrafo da abertura da história. */
+.historico_mensagens>.mensagem_mestre:first-child .texto_mensagem:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-family: var(--fonte_titulo);
+  font-weight: 700;
+  font-size: 3.9em;
+  line-height: 0.82;
+  color: var(--lacre);
+}
+
+/* NPC: fala direta destacada em filete dourado. */
+.mensagem_npc {
+  margin: 0.65rem auto;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-left: 3px solid var(--ouro_escuro);
+  background-color: rgba(190, 140, 50, 0.07);
+}
+
+.mensagem_npc .cabecalho_mensagem {
+  justify-content: flex-start;
+}
+
+.mensagem_npc .autor_mensagem {
+  font-family: var(--fonte_titulo);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tinta_suave);
+}
+
+.mensagem_npc .texto_mensagem {
+  font-size: 1.16rem;
+  line-height: 1.62;
+  color: var(--tinta);
 }

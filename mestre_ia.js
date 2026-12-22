@@ -1,5 +1,15 @@
 const ENDPOINT_MESTRE = "/api/mestre";
 const TEMPO_LIMITE_MS = 60000;
+const CHAVE_STORAGE_MODELO = "rpg_mestre_ia_modelo_v1";
+const MODELO_PADRAO = "gemini-3.5-flash-lite";
+
+function obter_modelo_selecionado() {
+  try {
+    return localStorage.getItem(CHAVE_STORAGE_MODELO) || MODELO_PADRAO;
+  } catch {
+    return MODELO_PADRAO;
+  }
+}
 
 export function montar_resumo_ficha(ficha_calculada) {
   if (!ficha_calculada) return {};
@@ -51,6 +61,7 @@ function extrair_mensagem_erro(dados, texto_bruto, status_http) {
 export async function consultar_mestre_ia({
   ficha_calculada,
   acao_jogador = "",
+  falas_jogador = [],
   resultado_rolagem = null,
   pedido_anterior = null,
   historico_recente = [],
@@ -69,10 +80,14 @@ export async function consultar_mestre_ia({
       headers: { "Content-Type": "application/json" },
       signal: controlador_abort.signal,
       body: JSON.stringify({
+        modelo: obter_modelo_selecionado(),
         resumo_ficha: montar_resumo_ficha(ficha_calculada),
-        historico_recente,
+        historico_recente: contexto_sessao?.historico_recente
+          ? []
+          : historico_recente,
         contexto_sessao,
         acao_jogador,
+        falas_jogador,
         pedido_anterior,
         resultado_rolagem
       })
@@ -107,9 +122,18 @@ export async function consultar_mestre_ia({
         typeof dados?.narrativa === "string" && dados.narrativa.trim()
           ? dados.narrativa.trim()
           : "O Mestre não retornou uma narrativa válida.",
+      ato_atual: dados?.ato_atual || "comeco",
+      objetivo_atual:
+        typeof dados?.objetivo_atual === "string" ? dados.objetivo_atual : "",
+      historia_concluida: Boolean(dados?.historia_concluida),
+      dialogo_npcs: Array.isArray(dados?.dialogo_npcs)
+        ? dados.dialogo_npcs
+        : [],
       requer_rolagem: Boolean(dados?.requer_rolagem),
       tipo_teste: dados?.requer_rolagem ? dados?.tipo_teste || "pericia" : null,
-      chave_teste: dados?.requer_rolagem ? dados?.chave_teste || "percepcao" : null,
+      chave_teste: dados?.requer_rolagem
+        ? dados?.chave_teste || "percepcao"
+        : null,
       cd: dados?.requer_rolagem ? Number(dados?.cd) || 12 : null
     };
   } catch (erro) {
@@ -120,6 +144,10 @@ export async function consultar_mestre_ia({
 
     return {
       narrativa: mensagem_erro,
+      ato_atual: null,
+      objetivo_atual: "",
+      historia_concluida: false,
+      dialogo_npcs: [],
       requer_rolagem: false,
       tipo_teste: null,
       chave_teste: null,
