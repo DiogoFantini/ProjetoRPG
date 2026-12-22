@@ -9,6 +9,7 @@ export function montar_resumo_ficha(ficha_calculada) {
     nome: ficha_calculada.nome || "Aventureiro",
     classe: ficha_calculada.classe || "Sem classe",
     especie: ficha_calculada.especie || "",
+    subclasse: ficha_calculada.subclasse || "",
     antecedente: ficha_calculada.antecedente || "",
     nivel: ficha_calculada.nivel ?? 1,
     bonus_proficiencia: ficha_calculada.bonus_proficiencia ?? 2,

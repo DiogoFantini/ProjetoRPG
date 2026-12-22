@@ -24,6 +24,7 @@ Todas as regras usadas pela ficha ficam em JSON, em português, **sem nada digit
 | `especies.json`           | espécies, tamanho, deslocamento (m) e traços     |
 | `antecedentes.json`       | antecedentes, atributos, talento, perícias, equipamento |
 | `progressao_classes.json` | habilidades por classe e nível                   |
+| `subclasses.json`         | subclasses (uma por classe), com características por nível |
 
 Cada arquivo tem a forma `{ "_meta": {...}, "dados": { "<id>": {...} } }`.
 O `_meta` registra a `fonte`, a `licenca`, o texto de `atribuicao` e se o conteúdo já foi `revisado`.
@@ -70,19 +71,39 @@ Todo o conteúdo de regras do projeto vem da SRD 5.2.1 (CC-BY-4.0) e foi traduzi
 
 - 9 espécies: Draconato, Anão, Elfo, Gnomo, Golias, Halfling, Humano, Orc e Tiefling.
 - 4 antecedentes: Acólito, Criminoso, Sábio e Soldado (com seus talentos de origem).
-- 12 classes, cada uma com sua subclasse da SRD citada, e as características de classe dos níveis 1 a 5.
+- 12 classes, com as características de classe dos níveis 1 a 5.
+- 12 subclasses (uma por classe): Trilha do Berserker, Colégio do Conhecimento, Domínio da Vida, Círculo da Terra,
+  Campeão, Guerreiro da Mão Aberta, Juramento da Devoção, Caçador, Ladrão, Feitiçaria Dracônica, Patrono Ínfero e
+  Evocador, com as características dos níveis 3 a 5 (incluindo as magias sempre preparadas que chegam no nível 5).
 - 18 perícias.
 
 Guia e Escriba foram removidos: não fazem parte da SRD (são do Livro do Jogador, protegido por direitos autorais).
 Distâncias foram convertidas para metros (5 pés = 1,5 m). Nomes originais ficam em `nome_en`.
 
-Ainda não incluído: níveis 6 a 20, características de subclasse, tabelas numéricas por nível (espaços de magia,
+Ainda não incluído: níveis 6 a 20 (de classes e subclasses), tabelas numéricas por nível (espaços de magia,
 usos por nível), magias, equipamentos e talentos além dos de origem.
 
+A subclasse é escolhida a partir do nível 3 e pertence à classe principal da ficha. Como o app não controla o nível de
+cada classe separadamente (a progressão já usa o nível total), as características de subclasse seguem a mesma regra.
+
 Todo o conteúdo está marcado com `"revisado": false`: a tradução foi feita por IA e deve ser revisada.
-Termos como "Pau para Toda Obra" ou "Atacante Selvagem" podem diferir da tradução oficial publicada no Brasil.
+Termos como "Pau para Toda Obra" ou "Atacante Selvagem" e os nomes das magias em português podem diferir da
+tradução oficial publicada no Brasil (o nome em inglês das magias fica entre parênteses).
 
 ## Atribuição (obrigatória)
 
 A licença CC-BY-4.0 exige que o texto de atribuição acompanhe qualquer trabalho que use a SRD. Ele aparece no
 painel "Créditos e licença" do app e em `_meta.atribuicao` de cada arquivo de `data/`. Mantenha-o ao publicar.
+
+## Visual
+
+O chat é um livro (capa de couro, página de papel com a pilha de folhas, narração em prosa justificada e barra de
+rolagem em forma de fita) e a ficha é um pergaminho (papel envelhecido com bordas rasgadas, rolos de madeira e um
+selo de lacre para o bônus de proficiência). Tudo é CSS: não há imagens, as texturas são SVG embutido.
+
+- As cores e as fontes ficam nas variáveis no início de `.container_mesa` em `estilos_rpg.css`
+  (`--couro`, `--papel`, `--pergaminho`, `--tinta`, `--lacre`, `--fonte_texto`, `--fonte_titulo`).
+- As variáveis globais de `:root` não mudam, porque a bandeja de dados (`estilos_bandeja.css`) depende delas.
+- As fontes ficam em `fonts/` (IM Fell English, Almendra e Libre Baskerville, licença SIL OFL, com os textos de
+  licença ao lado). Os dígitos usam a Libre Baskerville porque o "1" das outras duas parece um "I".
+

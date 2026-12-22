@@ -153,6 +153,8 @@ export function criar_ficha_padrao() {
     especie: "",
     antecedente_id: "",
     antecedente: "",
+    subclasse_id: "",
+    subclasse: "",
     nivel: 1,
     pv_base_nivel_1: 11,
     pv_atual: 11,

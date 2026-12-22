@@ -1,4 +1,4 @@
-// Catálogo de dados do jogo (classes, perícias, espécies, antecedentes, progressão).
+// Catálogo de dados do jogo (classes, perícias, espécies, antecedentes, progressão, subclasses).
 // Fonte única: os arquivos JSON em data/. Nada de regras fica "digitado" no código.
 //
 // Uso no app:
@@ -15,7 +15,8 @@ export const ARQUIVOS_CATALOGO = {
   pericias: "pericias.json",
   especies: "especies.json",
   antecedentes: "antecedentes.json",
-  progressao: "progressao_classes.json"
+  progressao: "progressao_classes.json",
+  subclasses: "subclasses.json"
 };
 
 export class ErroCatalogo extends Error {
@@ -47,12 +48,14 @@ export function definir_catalogo(catalogo_bruto) {
     especies: catalogo_bruto.especies.dados,
     antecedentes: catalogo_bruto.antecedentes.dados,
     progressao: catalogo_bruto.progressao.dados,
+    subclasses: catalogo_bruto.subclasses.dados,
     metadados: {
       classes: catalogo_bruto.classes._meta,
       pericias: catalogo_bruto.pericias._meta,
       especies: catalogo_bruto.especies._meta,
       antecedentes: catalogo_bruto.antecedentes._meta,
-      progressao: catalogo_bruto.progressao._meta
+      progressao: catalogo_bruto.progressao._meta,
+      subclasses: catalogo_bruto.subclasses._meta
     }
   };
 

@@ -15,6 +15,8 @@
 //  especies      { id, nome, deslocamento_metros: 9, tracos: [{ nome, descricao }] }
 //  antecedentes  { id, nome, talento_origem, descricao_talento, pericias_sugeridas: [id, id] }
 //  progressao    { <id_classe>: { "1": [{ nome, tipo: "habilidade"|"escolha", descricao }] } }
+//  subclasses    { id, nome, classe_id, resumo?, caracteristicas: { "3": [{ nome, tipo, descricao }] } }
+//                (classe_id precisa existir em classes.json; o nível é o nível de classe)
 //
 // Campos opcionais em qualquer item: nome_en (nome original) e id_externo (id na API de origem).
 // Guarde sempre o nome original em `nome_en`: ajuda a achar o item depois e a revisar traduções.

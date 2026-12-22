@@ -55,6 +55,7 @@
 
     <!-- Coluna Lateral: Ficha do Personagem -->
     <aside class="painel_ficha" aria-label="Ficha do Personagem">
+      <div class="rolo_pergaminho" aria-hidden="true"></div>
       <header class="cabecalho_painel">
         <div>
           <h2>Ficha do Personagem</h2>
@@ -96,6 +97,13 @@
           <div id="bloco_classe_secundaria" class="campo_grupo oculto">
             <label for="classe_secundaria">Classe Secundária (Multiclasse)</label>
             <select id="classe_secundaria" class="seletor_ficha">
+            </select>
+          </div>
+
+          <div id="bloco_subclasse" class="campo_grupo oculto">
+            <label for="subclasse_personagem">Subclasse (a partir do nível 3)</label>
+            <select id="subclasse_personagem" class="seletor_ficha">
+              <option value="">— Selecionar —</option>
             </select>
           </div>
 
@@ -222,6 +230,7 @@
           </p>
         </section>
       </div>
+      <div class="rolo_pergaminho" aria-hidden="true"></div>
     </aside>
   </div>
 
@@ -252,6 +261,12 @@
       obter_cenario_por_id
     } from "./cenarios_e_exportacao.js";
     import { obter_ganhos_nivel_classe } from "./dados_progressao_classes.js";
+    import {
+      listar_subclasses_da_classe,
+      buscar_subclasse_dnd,
+      obter_caracteristicas_subclasse_nivel,
+      listar_caracteristicas_subclasse_ate_nivel
+    } from "./dados_subclasses.js";
 
     function exibir_falha_catalogo(erro) {
       const aviso = document.createElement("div");
@@ -295,6 +310,8 @@
     const checkbox_multiclasse = document.getElementById("checkbox_multiclasse");
     const bloco_classe_secundaria = document.getElementById("bloco_classe_secundaria");
     const seletor_classe_secundaria = document.getElementById("classe_secundaria");
+    const bloco_subclasse = document.getElementById("bloco_subclasse");
+    const seletor_subclasse = document.getElementById("subclasse_personagem");
     const painel_subir_nivel = document.getElementById("painel_subir_nivel");
     const texto_subir_nivel = document.getElementById("texto_subir_nivel");
     const aviso_risco_dado = document.getElementById("aviso_risco_dado");
@@ -407,13 +424,31 @@
       botao_pv_media.textContent = `Média (+${ganho_media} PV)`;
       botao_pv_rolar.textContent = `Rolar 1d${classe_ganho.dado_vida}`;
 
-      const ganhos = obter_ganhos_nivel_classe(
+      const linhas_ganhos = obter_ganhos_nivel_classe(
         classe_ganho.id,
         nivel_pendente_escolha
-      );
+      ).map((item) => `${item.nome}: ${item.descricao}`);
+
+      // Características da subclasse escolhida (só se ela for da classe que está subindo).
+      const subclasse = buscar_subclasse_dnd(ficha_atual.subclasse_id);
+      if (subclasse && subclasse.classe_id === classe_ganho.id) {
+        obter_caracteristicas_subclasse_nivel(subclasse.id, nivel_pendente_escolha).forEach((item) => {
+          linhas_ganhos.push(`${subclasse.nome} — ${item.nome}: ${item.descricao}`);
+        });
+      } else if (
+        !subclasse &&
+        classe_ganho.id === ficha_atual.classe_id &&
+        nivel_pendente_escolha >= 3 &&
+        listar_subclasses_da_classe(classe_ganho.id).length > 0
+      ) {
+        linhas_ganhos.push(
+          "Subclasse: depois de confirmar o nível, escolha sua subclasse no campo Subclasse da ficha."
+        );
+      }
+
       lista_ganhos_nivel.innerHTML = "";
 
-      if (ganhos.length === 0) {
+      if (linhas_ganhos.length === 0) {
         const li = document.createElement("li");
         li.textContent =
           "Sem marcos cadastrados neste nível na tabela atual; aplique os PV da classe.";
@@ -421,11 +456,38 @@
         return;
       }
 
-      ganhos.forEach((item) => {
+      linhas_ganhos.forEach((texto) => {
         const li = document.createElement("li");
-        li.textContent = `${item.nome}: ${item.descricao}`;
+        li.textContent = texto;
         lista_ganhos_nivel.appendChild(li);
       });
+    }
+
+    function atualizar_seletor_subclasse() {
+      const subclasses = listar_subclasses_da_classe(ficha_atual.classe_id);
+
+      // Trocar de classe invalida a subclasse anterior.
+      if (ficha_atual.subclasse_id && !subclasses.some((s) => s.id === ficha_atual.subclasse_id)) {
+        ficha_atual.subclasse_id = "";
+        ficha_atual.subclasse = "";
+      }
+
+      seletor_subclasse.innerHTML = "";
+      const opcao_vazia = document.createElement("option");
+      opcao_vazia.value = "";
+      opcao_vazia.textContent = "— Selecionar —";
+      seletor_subclasse.appendChild(opcao_vazia);
+      subclasses.forEach((subclasse) => {
+        const opcao = document.createElement("option");
+        opcao.value = subclasse.id;
+        opcao.textContent = subclasse.nome;
+        seletor_subclasse.appendChild(opcao);
+      });
+      seletor_subclasse.value = ficha_atual.subclasse_id || "";
+
+      const visivel =
+        subclasses.length > 0 && (ficha_atual.nivel >= 3 || Boolean(ficha_atual.subclasse_id));
+      bloco_subclasse.classList.toggle("oculto", !visivel);
     }
 
     function renderizar_lista_pericias() {
@@ -563,6 +625,22 @@
         adicionar_bloco(`Classe: ${classe.nome}`, linhas, false);
       }
 
+      const subclasse = buscar_subclasse_dnd(ficha_atual.subclasse_id);
+      if (subclasse && subclasse.classe_id === classe?.id) {
+        const linhas = [];
+        if (subclasse.resumo) linhas.push(subclasse.resumo);
+
+        const caracteristicas = listar_caracteristicas_subclasse_ate_nivel(subclasse.id, ficha_atual.nivel);
+        if (caracteristicas.length === 0) {
+          linhas.push("Nenhuma característica de subclasse até o nível atual.");
+        } else {
+          caracteristicas.forEach((item) => {
+            linhas.push(`Nível ${item.nivel_obtido} — ${item.nome}: ${item.descricao}`);
+          });
+        }
+        adicionar_bloco(`Subclasse: ${subclasse.nome}`, linhas);
+      }
+
       detalhes_origem.classList.toggle("oculto", detalhes_origem.children.length === 0);
     }
 
@@ -584,6 +662,7 @@
       indicador_proficiencia.textContent = `Prof.: ${formatar_sinal(ficha_atual.bonus_proficiencia)}`;
 
       atualizar_controles_multiclasse();
+      atualizar_seletor_subclasse();
       atualizar_painel_subir_nivel();
 
       document.querySelectorAll(".valor_atributo").forEach((input) => {
@@ -681,6 +760,13 @@
       ficha_atual.antecedente_id = buscar_antecedente_por_nome(e.target.value)?.id || "";
       renderizar_detalhes_origem();
       salvar_ficha_local(ficha_atual);
+    });
+
+    seletor_subclasse.addEventListener("change", (e) => {
+      const subclasse = buscar_subclasse_dnd(e.target.value);
+      ficha_atual.subclasse_id = subclasse?.id || "";
+      ficha_atual.subclasse = subclasse?.nome || "";
+      renderizar_ficha();
     });
 
     seletor_especie.addEventListener("change", (e) => {

@@ -32,8 +32,7 @@
       },
       "armas": "Armas simples e marciais",
       "armaduras": "Armaduras leves e médias e Escudos",
-      "equipamento_inicial": "Escolha A ou B: (A) Machado Grande, 4 Machadinhas, Pacote de Explorador (Explorer’s Pack) e 15 PO; ou (B) 75 PO",
-      "subclasse_srd": "Trilha do Berserker (Path of the Berserker)"
+      "equipamento_inicial": "Escolha A ou B: (A) Machado Grande, 4 Machadinhas, Pacote de Explorador (Explorer’s Pack) e 15 PO; ou (B) 75 PO"
     },
     "bardo": {
       "id": "bardo",
@@ -72,8 +71,7 @@
       "armas": "Armas simples",
       "armaduras": "Armaduras leves",
       "ferramentas": "Três Instrumentos Musicais à sua escolha",
-      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, um Instrumento Musical à sua escolha, Pacote de Artista (Entertainer’s Pack) e 19 PO; ou (B) 90 PO",
-      "subclasse_srd": "Colégio do Conhecimento (College of Lore)"
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, um Instrumento Musical à sua escolha, Pacote de Artista (Entertainer’s Pack) e 19 PO; ou (B) 90 PO"
     },
     "clerigo": {
       "id": "clerigo",
@@ -98,8 +96,7 @@
       },
       "armas": "Armas simples",
       "armaduras": "Armaduras leves e médias e Escudos",
-      "equipamento_inicial": "Escolha A ou B: (A) Camisão de Malha (Chain Shirt), Escudo, Maça, Símbolo Sagrado, Pacote de Sacerdote (Priest’s Pack) e 7 PO; ou (B) 110 PO",
-      "subclasse_srd": "Domínio da Vida (Life Domain)"
+      "equipamento_inicial": "Escolha A ou B: (A) Camisão de Malha (Chain Shirt), Escudo, Maça, Símbolo Sagrado, Pacote de Sacerdote (Priest’s Pack) e 7 PO; ou (B) 110 PO"
     },
     "druida": {
       "id": "druida",
@@ -128,8 +125,7 @@
       "armas": "Armas simples",
       "armaduras": "Armaduras leves e Escudos",
       "ferramentas": "Kit de Herbalismo",
-      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Escudo, Foice, Foco Druídico (Bordão), Pacote de Explorador, Kit de Herbalismo e 9 PO; ou (B) 50 PO",
-      "subclasse_srd": "Círculo da Terra (Circle of the Land)"
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Escudo, Foice, Foco Druídico (Bordão), Pacote de Explorador, Kit de Herbalismo e 9 PO; ou (B) 50 PO"
     },
     "guerreiro": {
       "id": "guerreiro",
@@ -158,8 +154,7 @@
       },
       "armas": "Armas simples e marciais",
       "armaduras": "Armaduras leves, médias e pesadas e Escudos",
-      "equipamento_inicial": "Escolha A, B ou C: (A) Cota de Malha, Montante, Mangual, 8 Azagaias, Pacote de Explorador de Masmorras (Dungeoneer’s Pack) e 4 PO; (B) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Pacote de Explorador de Masmorras e 11 PO; ou (C) 155 PO",
-      "subclasse_srd": "Campeão (Champion)"
+      "equipamento_inicial": "Escolha A, B ou C: (A) Cota de Malha, Montante, Mangual, 8 Azagaias, Pacote de Explorador de Masmorras (Dungeoneer’s Pack) e 4 PO; (B) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Pacote de Explorador de Masmorras e 11 PO; ou (C) 155 PO"
     },
     "monge": {
       "id": "monge",
@@ -186,8 +181,7 @@
       "armas": "Armas simples e armas marciais com a propriedade Leve",
       "armaduras": "Nenhuma",
       "ferramentas": "Um tipo de Ferramentas de Artesão ou um Instrumento Musical à sua escolha",
-      "equipamento_inicial": "Escolha A ou B: (A) Lança, 5 Adagas, as Ferramentas de Artesão ou o Instrumento Musical escolhido para a proficiência, Pacote de Explorador e 11 PO; ou (B) 50 PO",
-      "subclasse_srd": "Guerreiro da Mão Aberta (Warrior of the Open Hand)"
+      "equipamento_inicial": "Escolha A ou B: (A) Lança, 5 Adagas, as Ferramentas de Artesão ou o Instrumento Musical escolhido para a proficiência, Pacote de Explorador e 11 PO; ou (B) 50 PO"
     },
     "paladino": {
       "id": "paladino",
@@ -213,8 +207,7 @@
       },
       "armas": "Armas simples e marciais",
       "armaduras": "Armaduras leves, médias e pesadas e Escudos",
-      "equipamento_inicial": "Escolha A ou B: (A) Cota de Malha, Escudo, Espada Longa, 6 Azagaias, Símbolo Sagrado, Pacote de Sacerdote e 9 PO; ou (B) 150 PO",
-      "subclasse_srd": "Juramento da Devoção (Oath of Devotion)"
+      "equipamento_inicial": "Escolha A ou B: (A) Cota de Malha, Escudo, Espada Longa, 6 Azagaias, Símbolo Sagrado, Pacote de Sacerdote e 9 PO; ou (B) 150 PO"
     },
     "patrulheiro": {
       "id": "patrulheiro",
@@ -242,8 +235,7 @@
       },
       "armas": "Armas simples e marciais",
       "armaduras": "Armaduras leves e médias e Escudos",
-      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Foco Druídico (ramo de visco), Pacote de Explorador e 7 PO; ou (B) 150 PO",
-      "subclasse_srd": "Caçador (Hunter)"
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro Batido, Cimitarra, Espada Curta, Arco Longo, 20 Flechas, Aljava, Foco Druídico (ramo de visco), Pacote de Explorador e 7 PO; ou (B) 150 PO"
     },
     "ladino": {
       "id": "ladino",
@@ -274,8 +266,7 @@
       "armas": "Armas simples e armas marciais com a propriedade Acuidade ou Leve",
       "armaduras": "Armaduras leves",
       "ferramentas": "Ferramentas de Ladrão",
-      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, Espada Curta, Arco Curto, 20 Flechas, Aljava, Ferramentas de Ladrão, Pacote de Assaltante (Burglar’s Pack) e 8 PO; ou (B) 100 PO",
-      "subclasse_srd": "Ladrão (Thief)"
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, 2 Adagas, Espada Curta, Arco Curto, 20 Flechas, Aljava, Ferramentas de Ladrão, Pacote de Assaltante (Burglar’s Pack) e 8 PO; ou (B) 100 PO"
     },
     "feiticeiro": {
       "id": "feiticeiro",
@@ -301,8 +292,7 @@
       },
       "armas": "Armas simples",
       "armaduras": "Nenhuma",
-      "equipamento_inicial": "Escolha A ou B: (A) Lança, 2 Adagas, Foco Arcano (cristal), Pacote de Explorador de Masmorras e 28 PO; ou (B) 50 PO",
-      "subclasse_srd": "Feitiçaria Dracônica (Draconic Sorcery)"
+      "equipamento_inicial": "Escolha A ou B: (A) Lança, 2 Adagas, Foco Arcano (cristal), Pacote de Explorador de Masmorras e 28 PO; ou (B) 50 PO"
     },
     "bruxo": {
       "id": "bruxo",
@@ -329,8 +319,7 @@
       },
       "armas": "Armas simples",
       "armaduras": "Armaduras leves",
-      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Foice, 2 Adagas, Foco Arcano (orbe), Livro (conhecimento oculto), Pacote de Estudioso (Scholar’s Pack) e 15 PO; ou (B) 100 PO",
-      "subclasse_srd": "Patrono Ínfero (Fiend Patron)"
+      "equipamento_inicial": "Escolha A ou B: (A) Armadura de Couro, Foice, 2 Adagas, Foco Arcano (orbe), Livro (conhecimento oculto), Pacote de Estudioso (Scholar’s Pack) e 15 PO; ou (B) 100 PO"
     },
     "mago": {
       "id": "mago",
@@ -357,8 +346,7 @@
       },
       "armas": "Armas simples",
       "armaduras": "Nenhuma",
-      "equipamento_inicial": "Escolha A ou B: (A) 2 Adagas, Foco Arcano (Bordão), Manto, Grimório, Pacote de Estudioso e 5 PO; ou (B) 55 PO",
-      "subclasse_srd": "Evocador (Evoker)"
+      "equipamento_inicial": "Escolha A ou B: (A) 2 Adagas, Foco Arcano (Bordão), Manto, Grimório, Pacote de Estudioso e 5 PO; ou (B) 55 PO"
     }
   }
 }

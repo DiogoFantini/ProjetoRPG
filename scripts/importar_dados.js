@@ -3,7 +3,7 @@
 // Uso:
 //   node scripts/importar_dados.js <tipo> <arquivo.json> [opções]
 //
-//   tipo: classes | pericias | especies | antecedentes | progressao
+//   tipo: classes | pericias | especies | antecedentes | progressao | subclasses
 //   --adaptador <nome>   usa scripts/adaptadores/<nome>.js para converter dados de uma API
 //                        (sem isso, o arquivo precisa já estar no formato interno)
 //   --fonte "texto"      origem dos dados (vai para _meta.fonte)

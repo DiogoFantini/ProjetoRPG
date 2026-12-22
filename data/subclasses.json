@@ -1,0 +1,322 @@
+{
+  "_meta": {
+    "schema_versao": 1,
+    "fonte": "System Reference Document 5.2.1 (Wizards of the Coast LLC), traduzido para o português neste projeto",
+    "licenca": "CC-BY-4.0",
+    "atribuicao": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "revisado": false,
+    "descricao": "Subclasses da SRD 5.2.1 (uma por classe): características dos níveis 3 a 5 e magias sempre preparadas. Níveis posteriores ainda não incluídos."
+  },
+  "dados": {
+    "berserker": {
+      "id": "berserker",
+      "nome": "Trilha do Berserker",
+      "nome_en": "Path of the Berserker",
+      "classe_id": "barbaro",
+      "resumo": "Canalize a Fúria em violência desenfreada.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Frenesi",
+            "nome_en": "Frenzy",
+            "tipo": "habilidade",
+            "descricao": "Se você usar Ataque Descuidado enquanto sua Fúria estiver ativa, causa dano extra ao primeiro alvo que acertar no seu turno com um ataque baseado em Força. Para determinar o dano extra, role um número de d6 igual ao seu bônus de Dano da Fúria e some os resultados. O dano tem o mesmo tipo da arma ou do Ataque Desarmado usado no ataque."
+          }
+        ]
+      }
+    },
+    "colegio_do_conhecimento": {
+      "id": "colegio_do_conhecimento",
+      "nome": "Colégio do Conhecimento",
+      "nome_en": "College of Lore",
+      "classe_id": "bardo",
+      "resumo": "Mergulhe nas profundezas do conhecimento mágico.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Proficiências Adicionais",
+            "nome_en": "Bonus Proficiencies",
+            "tipo": "escolha",
+            "descricao": "Você ganha proficiência em três perícias à sua escolha."
+          },
+          {
+            "nome": "Palavras Cortantes",
+            "nome_en": "Cutting Words",
+            "tipo": "habilidade",
+            "descricao": "Você aprende a usar seu raciocínio para distrair, confundir e minar a confiança e a competência dos outros de forma sobrenatural. Quando uma criatura que você possa ver a até 18 m faz uma jogada de dano ou é bem-sucedida em um teste de habilidade ou em uma jogada de ataque, você pode usar uma Reação para gastar um uso de Inspiração de Bardo: role o dado de Inspiração de Bardo e subtraia o resultado da jogada da criatura, reduzindo o dano ou possivelmente transformando o sucesso em falha."
+          }
+        ]
+      }
+    },
+    "dominio_da_vida": {
+      "id": "dominio_da_vida",
+      "nome": "Domínio da Vida",
+      "nome_en": "Life Domain",
+      "classe_id": "clerigo",
+      "resumo": "Alivie as feridas do mundo.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Discípulo da Vida",
+            "nome_en": "Disciple of Life",
+            "tipo": "habilidade",
+            "descricao": "Quando uma magia que você conjura com um espaço de magia restaura Pontos de Vida a uma criatura, essa criatura recupera Pontos de Vida adicionais no turno em que você conjurou a magia. Os Pontos de Vida adicionais são iguais a 2 + o nível do espaço de magia."
+          },
+          {
+            "nome": "Magias do Domínio da Vida",
+            "nome_en": "Life Domain Spells",
+            "tipo": "habilidade",
+            "descricao": "Sua conexão com este domínio divino garante que você sempre tenha certas magias prontas. Ao atingir um nível de Clérigo indicado na tabela Magias do Domínio da Vida, você passa a ter sempre preparadas as magias listadas. Nível 3: Ajuda (Aid), Bênção (Bless), Curar Ferimentos (Cure Wounds), Restauração Menor (Lesser Restoration). Nível 5: veja a característica do nível 5 (os níveis 7 e 9 ainda não estão incluídos)."
+          },
+          {
+            "nome": "Preservar a Vida",
+            "nome_en": "Preserve Life",
+            "tipo": "habilidade",
+            "descricao": "Com a ação de Magia, você apresenta seu Símbolo Sagrado e gasta um uso de Canalizar Divindade para evocar energia curativa que pode restaurar um total de Pontos de Vida igual a cinco vezes seu nível de Clérigo. Escolha criaturas Machucadas (Bloodied) a até 9 m de você (podendo incluir você) e divida esses Pontos de Vida entre elas. Esta característica não pode restaurar uma criatura além da metade do seu máximo de Pontos de Vida."
+          }
+        ],
+        "5": [
+          {
+            "nome": "Magias do Domínio da Vida (nível 5)",
+            "nome_en": "Life Domain Spells",
+            "tipo": "habilidade",
+            "descricao": "Você passa a ter sempre preparadas as magias: Palavra Curativa em Massa (Mass Healing Word) e Reviver (Revivify)."
+          }
+        ]
+      }
+    },
+    "circulo_da_terra": {
+      "id": "circulo_da_terra",
+      "nome": "Círculo da Terra",
+      "nome_en": "Circle of the Land",
+      "classe_id": "druida",
+      "resumo": "Celebre a conexão com o mundo natural.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Magias do Círculo da Terra",
+            "nome_en": "Circle of the Land Spells",
+            "tipo": "escolha",
+            "descricao": "Sempre que terminar um Descanso Longo, escolha um tipo de terreno: árido, polar, temperado ou tropical. Consulte a tabela correspondente ao tipo escolhido; você tem preparadas as magias listadas para o seu nível de Druida e inferiores. Nível 3 — Árido: Borrão (Blur), Mãos Flamejantes (Burning Hands), Raio de Fogo (Fire Bolt). Polar: Nuvem de Névoa (Fog Cloud), Imobilizar Pessoa (Hold Person), Raio de Gelo (Ray of Frost). Temperado: Passo Nebuloso (Misty Step), Toque Chocante (Shocking Grasp), Sono (Sleep). Tropical: Respingo de Ácido (Acid Splash), Raio Nauseante (Ray of Sickness), Teia (Web)."
+          },
+          {
+            "nome": "Auxílio da Terra",
+            "nome_en": "Land’s Aid",
+            "tipo": "habilidade",
+            "descricao": "Com a ação de Magia, você pode gastar um uso de Forma Selvagem e escolher um ponto a até 18 m de você. Flores que dão vitalidade e espinhos que drenam a vida surgem por um instante em uma Esfera de 3 m de raio centrada nesse ponto. Cada criatura à sua escolha na Esfera deve fazer uma salvaguarda de Constituição contra a CD de magia, sofrendo 2d6 de dano Necrótico em uma falha ou metade desse dano em um sucesso. Uma criatura à sua escolha nessa área recupera 2d6 Pontos de Vida. O dano e a cura aumentam em 1d6 nos níveis de Druida 10 (3d6) e 14 (4d6)."
+          }
+        ],
+        "5": [
+          {
+            "nome": "Magias do Círculo da Terra (nível 5)",
+            "nome_en": "Circle of the Land Spells",
+            "tipo": "habilidade",
+            "descricao": "Conforme o tipo de terreno escolhido, você passa a ter preparada: Árido: Bola de Fogo (Fireball). Polar: Tempestade de Granizo (Sleet Storm). Temperado: Relâmpago (Lightning Bolt). Tropical: Nuvem Fétida (Stinking Cloud)."
+          }
+        ]
+      }
+    },
+    "campeao": {
+      "id": "campeao",
+      "nome": "Campeão",
+      "nome_en": "Champion",
+      "classe_id": "guerreiro",
+      "resumo": "Busque a excelência física em combate.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Crítico Aprimorado",
+            "nome_en": "Improved Critical",
+            "tipo": "habilidade",
+            "descricao": "Suas jogadas de ataque com armas e Ataques Desarmados podem causar um Acerto Crítico com um resultado 19 ou 20 no d20."
+          },
+          {
+            "nome": "Atleta Notável",
+            "nome_en": "Remarkable Athlete",
+            "tipo": "habilidade",
+            "descricao": "Graças ao seu atletismo, você tem Vantagem em jogadas de Iniciativa e em testes de Força (Atletismo). Além disso, imediatamente após causar um Acerto Crítico, você pode se mover até metade do seu Deslocamento sem provocar Ataques de Oportunidade."
+          }
+        ]
+      }
+    },
+    "guerreiro_da_mao_aberta": {
+      "id": "guerreiro_da_mao_aberta",
+      "nome": "Guerreiro da Mão Aberta",
+      "nome_en": "Warrior of the Open Hand",
+      "classe_id": "monge",
+      "resumo": "Domine técnicas de combate desarmado.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Técnica da Mão Aberta",
+            "nome_en": "Open Hand Technique",
+            "tipo": "habilidade",
+            "descricao": "Sempre que você acertar uma criatura com um ataque concedido pela sua Rajada de Golpes, pode impor ao alvo um dos efeitos a seguir. Desnortear: o alvo não pode realizar Ataques de Oportunidade até o início do próximo turno dele. Empurrar: o alvo deve ser bem-sucedido em uma salvaguarda de Força ou será empurrado até 4,5 m para longe de você. Derrubar: o alvo deve ser bem-sucedido em uma salvaguarda de Destreza ou ficará com a condição Caído."
+          }
+        ]
+      }
+    },
+    "juramento_da_devocao": {
+      "id": "juramento_da_devocao",
+      "nome": "Juramento da Devoção",
+      "nome_en": "Oath of Devotion",
+      "classe_id": "paladino",
+      "resumo": "Defenda os ideais de justiça e ordem. Dogmas: que sua palavra seja sua promessa; proteja os fracos e nunca tema agir; que seus atos honrados sirvam de exemplo.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Magias do Juramento da Devoção",
+            "nome_en": "Oath of Devotion Spells",
+            "tipo": "habilidade",
+            "descricao": "A magia do seu juramento garante que você sempre tenha certas magias prontas. Ao atingir um nível de Paladino indicado na tabela Magias do Juramento da Devoção, você passa a ter sempre preparadas as magias listadas. Nível 3: Proteção contra o Bem e o Mal (Protection from Evil and Good), Escudo da Fé (Shield of Faith). Nível 5: veja a característica do nível 5 (os níveis 7 e 9 ainda não estão incluídos)."
+          },
+          {
+            "nome": "Arma Sagrada",
+            "nome_en": "Sacred Weapon",
+            "tipo": "habilidade",
+            "descricao": "Quando realizar a ação de Atacar, você pode gastar um uso de Canalizar Divindade para imbuir uma arma Corpo a Corpo que esteja empunhando com energia positiva. Por 10 minutos ou até usar esta característica novamente, você soma seu modificador de Carisma (bônus mínimo de +1) às jogadas de ataque feitas com essa arma, e cada vez que a acertar ela causa seu tipo de dano normal ou dano Radiante. A arma também emite Luz Plena em um raio de 6 m e Luz Fraca por mais 6 m além disso. Você pode encerrar o efeito antes (sem ação). O efeito também termina se você não estiver carregando a arma."
+          }
+        ],
+        "5": [
+          {
+            "nome": "Magias do Juramento da Devoção (nível 5)",
+            "nome_en": "Oath of Devotion Spells",
+            "tipo": "habilidade",
+            "descricao": "Você passa a ter sempre preparadas as magias: Ajuda (Aid) e Zona da Verdade (Zone of Truth)."
+          }
+        ]
+      }
+    },
+    "cacador": {
+      "id": "cacador",
+      "nome": "Caçador",
+      "nome_en": "Hunter",
+      "classe_id": "patrulheiro",
+      "resumo": "Proteja a natureza e as pessoas da destruição.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Conhecimento do Caçador",
+            "nome_en": "Hunter’s Lore",
+            "tipo": "habilidade",
+            "descricao": "Você pode invocar as forças da natureza para revelar certos pontos fortes e fracos de suas presas. Enquanto uma criatura estiver marcada pela sua Marca do Caçador, você sabe se ela tem Imunidades, Resistências ou Vulnerabilidades e, se tiver, quais são."
+          },
+          {
+            "nome": "Presa do Caçador",
+            "nome_en": "Hunter’s Prey",
+            "tipo": "escolha",
+            "descricao": "Você ganha uma das opções de característica a seguir, à sua escolha. Sempre que terminar um Descanso Curto ou Longo, pode trocar a opção escolhida pela outra. Matador de Colossos: sua tenacidade desgasta até os inimigos mais resistentes. Quando você acerta uma criatura com uma arma, a arma causa 1d8 de dano extra ao alvo se ele estiver sem algum dos seus Pontos de Vida. Você só pode causar esse dano extra uma vez por turno. Quebra-Hordas: uma vez em cada um dos seus turnos, ao fazer um ataque com uma arma, você pode fazer outro ataque com a mesma arma contra uma criatura diferente que esteja a até 1,5 m do alvo original, dentro do alcance da arma e que você não tenha atacado neste turno."
+          }
+        ]
+      }
+    },
+    "ladrao": {
+      "id": "ladrao",
+      "nome": "Ladrão",
+      "nome_en": "Thief",
+      "classe_id": "ladino",
+      "resumo": "Busque tesouros como um aventureiro clássico.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Mãos Rápidas",
+            "nome_en": "Fast Hands",
+            "tipo": "habilidade",
+            "descricao": "Como Ação Bônus, você pode fazer uma das seguintes coisas. Prestidigitação: faça um teste de Destreza (Prestidigitação) para abrir uma fechadura ou desarmar uma armadilha com Ferramentas de Ladrão, ou para bater uma carteira. Usar um Objeto: realize a ação de Utilizar, ou a ação de Magia para usar um item mágico que exija essa ação."
+          },
+          {
+            "nome": "Trabalho no Segundo Andar",
+            "nome_en": "Second-Story Work",
+            "tipo": "habilidade",
+            "descricao": "Você treinou para chegar a lugares especialmente difíceis de alcançar, o que lhe concede estes benefícios. Escalador: você ganha um Deslocamento de Escalada igual ao seu Deslocamento. Saltador: você pode determinar sua distância de salto usando Destreza em vez de Força."
+          }
+        ]
+      }
+    },
+    "feiticaria_draconica": {
+      "id": "feiticaria_draconica",
+      "nome": "Feitiçaria Dracônica",
+      "nome_en": "Draconic Sorcery",
+      "classe_id": "feiticeiro",
+      "resumo": "Respire a magia dos dragões.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Resiliência Dracônica",
+            "nome_en": "Draconic Resilience",
+            "tipo": "habilidade",
+            "descricao": "A magia em seu corpo manifesta traços físicos da sua dádiva dracônica. Seu máximo de Pontos de Vida aumenta em 3 e aumenta em 1 sempre que você ganha outro nível de Feiticeiro. Partes do seu corpo também são cobertas por escamas semelhantes às de um dragão. Enquanto não estiver usando armadura, sua Classe de Armadura base é 10 + seus modificadores de Destreza e Carisma."
+          },
+          {
+            "nome": "Magias Dracônicas",
+            "nome_en": "Draconic Spells",
+            "tipo": "habilidade",
+            "descricao": "Ao atingir um nível de Feiticeiro indicado na tabela Magias Dracônicas, você passa a ter sempre preparadas as magias listadas. Nível 3: Alterar-se (Alter Self), Orbe Cromático (Chromatic Orb), Comando (Command), Sopro do Dragão (Dragon’s Breath). Nível 5: veja a característica do nível 5 (os níveis 7 e 9 ainda não estão incluídos)."
+          }
+        ],
+        "5": [
+          {
+            "nome": "Magias Dracônicas (nível 5)",
+            "nome_en": "Draconic Spells",
+            "tipo": "habilidade",
+            "descricao": "Você passa a ter sempre preparadas as magias: Medo (Fear) e Voo (Fly)."
+          }
+        ]
+      }
+    },
+    "patrono_infero": {
+      "id": "patrono_infero",
+      "nome": "Patrono Ínfero",
+      "nome_en": "Fiend Patron",
+      "classe_id": "bruxo",
+      "resumo": "Faça um pacto com os Planos Inferiores.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Bênção do Maligno",
+            "nome_en": "Dark One’s Blessing",
+            "tipo": "habilidade",
+            "descricao": "Quando você reduz um inimigo a 0 Pontos de Vida, ganha Pontos de Vida Temporários iguais ao seu modificador de Carisma + seu nível de Bruxo (mínimo de 1 Ponto de Vida Temporário). Você também ganha esse benefício se outra criatura reduzir a 0 Pontos de Vida um inimigo a até 3 m de você."
+          },
+          {
+            "nome": "Magias do Ínfero",
+            "nome_en": "Fiend Spells",
+            "tipo": "habilidade",
+            "descricao": "A magia do seu patrono garante que você sempre tenha certas magias prontas. Ao atingir um nível de Bruxo indicado na tabela Magias do Ínfero, você passa a ter sempre preparadas as magias listadas. Nível 3: Mãos Flamejantes (Burning Hands), Comando (Command), Raio Ardente (Scorching Ray), Sugestão (Suggestion). Nível 5: veja a característica do nível 5 (os níveis 7 e 9 ainda não estão incluídos)."
+          }
+        ],
+        "5": [
+          {
+            "nome": "Magias do Ínfero (nível 5)",
+            "nome_en": "Fiend Spells",
+            "tipo": "habilidade",
+            "descricao": "Você passa a ter sempre preparadas as magias: Bola de Fogo (Fireball) e Nuvem Fétida (Stinking Cloud)."
+          }
+        ]
+      }
+    },
+    "evocador": {
+      "id": "evocador",
+      "nome": "Evocador",
+      "nome_en": "Evoker",
+      "classe_id": "mago",
+      "resumo": "Crie efeitos elementais explosivos.",
+      "caracteristicas": {
+        "3": [
+          {
+            "nome": "Savante de Evocação",
+            "nome_en": "Evocation Savant",
+            "tipo": "escolha",
+            "descricao": "Escolha duas magias de Mago da escola de Evocação, cada uma de nível não superior a 2, e adicione-as ao seu grimório sem custo. Além disso, sempre que você ganhar acesso a um novo nível de espaços de magia nesta classe, pode adicionar ao seu grimório, sem custo, uma magia de Mago da escola de Evocação; a magia escolhida deve ser de um nível para o qual você tenha espaços."
+          },
+          {
+            "nome": "Truque Potente",
+            "nome_en": "Potent Cantrip",
+            "tipo": "habilidade",
+            "descricao": "Seus truques de dano afetam até criaturas que evitam o grosso do efeito. Quando você conjura um truque contra uma criatura e erra a jogada de ataque, ou o alvo é bem-sucedido em uma salvaguarda contra o truque, o alvo sofre metade do dano do truque (se houver), mas não sofre nenhum efeito adicional dele."
+          }
+        ]
+      }
+    }
+  }
+}

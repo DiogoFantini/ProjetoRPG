@@ -1,3 +1,79 @@
+/* ==========================================================================
+   Crônicas da Mesa — visual de livro (chat) e pergaminho (ficha)
+   Fontes hospedadas em fonts/ (IM Fell English, Almendra e Libre Baskerville, licença OFL).
+   ========================================================================== */
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Almendra";
+  src: url("fonts/almendra-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Almendra";
+  src: url("fonts/almendra-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Almendra";
+  src: url("fonts/almendra-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* O "1" do IM Fell e o da Almendra parecem um "I" (numeral romano).
+   Só os dígitos vêm da Libre Baskerville (algarismos claros, "1" com serifa na base);
+   as letras seguem nas fontes de livro. */
+@font-face {
+  font-family: "Algarismos";
+  src: url("fonts/libre-baskerville-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Algarismos";
+  src: url("fonts/libre-baskerville-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Algarismos";
+  src: url("fonts/libre-baskerville-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+/* Variáveis globais originais: a bandeja de dados e o aviso de erro dependem delas. */
 :root {
   --fundo_principal: #12151c;
   --fundo_painel: #191e29;
@@ -18,6 +94,12 @@
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: var(--fundo_principal);
+  /* A "mesa" onde o livro e o pergaminho repousam: nogueira escura com veio sutil. */
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(110, 70, 30, 0.32), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.6  0.5 0 0 0 -0.2'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1c140d, #0e0a07);
+  background-attachment: fixed;
   color: var(--texto_principal);
   min-height: 100vh;
 }
@@ -35,165 +117,355 @@ body {
   display: none !important;
 }
 
+/* --------------------------------------------------------------------------
+   Layout e tokens do livro / pergaminho
+   -------------------------------------------------------------------------- */
 .container_mesa {
+  --fonte_texto: "Algarismos", "IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --fonte_titulo: "Algarismos", "Almendra", "IM Fell English", Georgia, serif;
+
+  --couro: #1f3a32;
+  --ouro: #c7a24f;
+  --ouro_escuro: #8f6f26;
+  --papel: #f3e8cd;
+  --pergaminho: #dcc592;
+  --tinta: #2a1a0d;
+  --tinta_suave: #4a341c;
+  --tinta_azul: #2b3a55;
+  --lacre: #7d2a22;
+  --lacre_claro: #9a3a2f;
+  --linha_tinta: rgba(64, 38, 14, 0.42);
+  --campo_tinta: rgba(106, 66, 24, 0.1);
+
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(330px, 0.9fr);
+  grid-template-rows: minmax(0, 1fr);
   height: 100vh;
-  gap: 16px;
-  padding: 16px;
+  gap: 34px;
+  padding: 22px 28px;
 }
 
 .painel_chat,
 .painel_ficha {
-  background-color: var(--fundo_painel);
-  border: 1px solid var(--borda_suave);
-  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  color-scheme: light;
+  font-family: var(--fonte_texto);
+  color: var(--tinta);
 }
 
-.cabecalho_painel {
+.painel_chat button,
+.painel_ficha button,
+.painel_chat input,
+.painel_ficha input,
+.painel_chat select,
+.painel_ficha select {
+  font-family: var(--fonte_texto);
+}
+
+/* --------------------------------------------------------------------------
+   O LIVRO (painel do chat)
+   -------------------------------------------------------------------------- */
+.painel_chat {
+  position: relative;
+  isolation: isolate;
+  padding: 24px 28px 30px 34px;
+  border-radius: 5px 14px 14px 5px;
+  background-color: var(--couro);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -0.42'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0) 13px, rgba(255, 255, 255, 0.08) 16px, rgba(0, 0, 0, 0.2) 19px, transparent 28px),
+    radial-gradient(ellipse at 28% 8%, rgba(255, 255, 255, 0.09), transparent 62%),
+    linear-gradient(160deg, #28493f 0%, #1c352d 55%, #12251e 100%);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.65),
+    0 0 0 1px #0a1511,
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* A página: papel com a lombada à esquerda e a pilha de folhas à direita/embaixo. */
+.painel_chat::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 24px 28px 30px 34px;
+  border-radius: 2px 6px 6px 2px;
+  background-color: var(--papel);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0 0.08  1.25 0 0 0 -0.4'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(70, 40, 12, 0.36) 0, rgba(70, 40, 12, 0.13) 24px, transparent 78px),
+    linear-gradient(270deg, rgba(120, 80, 30, 0.17), transparent 46px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 62%),
+    linear-gradient(180deg, #f6ecd3, #ecdab0);
+  box-shadow:
+    1px 1px 0 #f0e5c6,
+    2px 2px 0 #b8a272,
+    3px 3px 0 #ebdcb9,
+    4px 4px 0 #b8a272,
+    5px 5px 0 #e6d6ae,
+    8px 10px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Filetes dourados estampados na capa. */
+.painel_chat::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 9px 10px 12px 17px;
+  border: 1px solid rgba(199, 162, 79, 0.8);
+  border-radius: 3px 9px 9px 3px;
+  outline: 1px solid rgba(199, 162, 79, 0.35);
+  outline-offset: -4px;
+  pointer-events: none;
+}
+
+.painel_chat > * {
+  position: relative;
+  z-index: 1;
+}
+
+.painel_chat .cabecalho_painel {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--borda_suave);
+  gap: 10px 18px;
+  padding: 18px 28px 12px 38px;
+  border-bottom: 3px double rgba(70, 40, 14, 0.5);
 }
 
-.cabecalho_painel h1,
-.cabecalho_painel h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
+.painel_chat .cabecalho_painel h1 {
+  font-family: var(--fonte_titulo);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+.painel_chat .badge_estado {
+  display: block;
+  margin-top: 3px;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--tinta_suave);
 }
 
 .controles_cabecalho {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
-.seletor_cenario {
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_cartao);
-  color: var(--texto_principal);
-  font-size: 0.8rem;
-  font-weight: 500;
+.painel_chat .seletor_cenario {
+  padding: 5px 8px;
+  border: 1px solid var(--linha_tinta);
+  border-radius: 3px;
+  background-color: rgba(255, 248, 225, 0.4);
+  color: var(--tinta);
+  font-size: 1rem;
+  font-style: italic;
 }
 
-.badge_estado,
-.badge_auto {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 0.75rem;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background-color: var(--fundo_cartao);
-  color: var(--texto_secundario);
-  border: 1px solid var(--borda_suave);
-}
-
+/* As páginas: a narrativa cresce e a barra de rolagem acompanha. */
 .historico_mensagens {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 18px;
+  padding: 24px 20px 28px 38px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
+  scrollbar-gutter: stable;
 }
 
 .mensagem {
-  max-width: 88%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_cartao);
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  animation: tinta_secando 0.5s ease both;
 }
 
-.mensagem_mestre {
-  align-self: flex-start;
-  border-left: 3px solid var(--destaque_primario);
+@keyframes tinta_secando {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-.mensagem_jogador {
-  align-self: flex-end;
-  background-color: #1f2b44;
-  border-color: #365185;
-}
-
-.mensagem_sistema {
-  align-self: center;
-  max-width: 95%;
-  font-size: 0.88rem;
-  border-color: rgba(245, 158, 11, 0.45);
-  background-color: rgba(245, 158, 11, 0.08);
-}
-
+/* Cabeçalho da mensagem: só leitores de tela precisam do autor/hora na narração. */
 .cabecalho_mensagem {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.75rem;
-  color: var(--texto_secundario);
-  margin-bottom: 6px;
+}
+
+.mensagem_mestre .cabecalho_mensagem,
+.hora_mensagem {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .texto_mensagem {
-  line-height: 1.5;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
+  line-height: 1.72;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
 }
 
+/* Mestre: prosa de livro, justificada, com recuo de parágrafo. */
+.mensagem_mestre .texto_mensagem {
+  text-align: justify;
+  hyphens: auto;
+  text-indent: 1.8em;
+}
+
+.historico_mensagens > .mensagem_mestre:first-child .texto_mensagem {
+  text-indent: 0;
+}
+
+/* Capitular: só na abertura da história. */
+.historico_mensagens > .mensagem_mestre:first-child .texto_mensagem::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-family: var(--fonte_titulo);
+  font-weight: 700;
+  font-size: 3.9em;
+  line-height: 0.82;
+  color: var(--lacre);
+}
+
+/* Jogador: anotação à margem, em outra tinta. */
+.mensagem_jogador {
+  margin: 0.75rem auto;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 2px solid rgba(125, 42, 34, 0.6);
+}
+
+.mensagem_jogador .cabecalho_mensagem {
+  justify-content: flex-start;
+}
+
+.mensagem_jogador .autor_mensagem {
+  font-family: var(--fonte_titulo);
+  font-size: 1rem;
+  color: var(--lacre);
+}
+
+.mensagem_jogador .texto_mensagem {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--tinta_azul);
+}
+
+/* Sistema (rolagens e avisos): nota do escriba entre filetes. */
+.mensagem_sistema {
+  position: relative;
+  margin: 1.1rem auto 0.9rem;
+  padding: 0.85rem 0 0.4rem;
+  border-top: 1px solid rgba(70, 40, 14, 0.4);
+  text-align: center;
+}
+
+.mensagem_sistema::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  transform: rotate(45deg);
+  background: var(--ouro_escuro);
+  box-shadow: 0 0 0 2px var(--papel);
+}
+
+.mensagem_sistema .cabecalho_mensagem {
+  justify-content: center;
+}
+
+.mensagem_sistema .autor_mensagem {
+  font-family: var(--fonte_titulo);
+  font-size: 0.95rem;
+  color: var(--tinta_suave);
+}
+
+.mensagem_sistema .texto_mensagem {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--tinta_suave);
+}
+
+/* Pedido de teste do Mestre: bilhete colado na página. */
 .area_rolagem {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 18px 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background-color: rgba(245, 158, 11, 0.12);
-  border: 1px solid var(--destaque_rolagem);
+  gap: 14px;
+  margin: 0 28px 14px 38px;
+  padding: 11px 14px;
+  border: 1px solid var(--ouro_escuro);
+  border-radius: 3px;
+  background-color: rgba(190, 140, 50, 0.17);
+  box-shadow: inset 0 0 0 3px rgba(255, 248, 225, 0.25);
 }
 
 .texto_pedido_teste {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--tinta);
 }
 
 .formulario_acao {
   display: flex;
-  gap: 10px;
-  padding: 14px 18px;
-  border-top: 1px solid var(--borda_suave);
+  align-items: flex-end;
+  gap: 16px;
+  padding: 14px 28px 20px 38px;
+  border-top: 3px double rgba(70, 40, 14, 0.5);
 }
 
 .formulario_acao input {
   flex: 1;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_cartao);
-  color: var(--texto_principal);
-  font-size: 0.95rem;
+  min-width: 0;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 1.5px solid var(--linha_tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1.2rem;
+}
+
+.formulario_acao input::placeholder {
+  color: rgba(74, 52, 28, 0.78);
+  font-style: italic;
 }
 
 .formulario_acao input:focus {
-  outline: 2px solid var(--destaque_primario);
-  outline-offset: 1px;
+  border-bottom-color: var(--lacre);
 }
 
+/* --------------------------------------------------------------------------
+   Botões (gerais e por painel)
+   -------------------------------------------------------------------------- */
 button {
   cursor: pointer;
   border: none;
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.9rem;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
 }
 
 button:active {
@@ -205,249 +477,492 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.painel_chat button,
+.painel_ficha button {
+  border-radius: 3px;
+  font-family: var(--fonte_titulo);
+  font-weight: 700;
+}
+
+/* Lacre: confirma e envia. */
 .botao_primario {
-  padding: 10px 18px;
-  background-color: var(--destaque_primario);
-  color: #ffffff;
+  padding: 10px 22px;
+  background-color: var(--lacre);
+  background-image: linear-gradient(180deg, #944034, #6c231c);
+  color: #f6e3b0;
+  border: 1px solid #4d1510;
+  font-size: 1.05rem;
+  box-shadow: inset 0 0 0 1px rgba(224, 190, 100, 0.4), 0 2px 0 #4a130e;
+}
+
+.botao_primario:hover {
+  background-image: linear-gradient(180deg, #a34b3d, #7a2a22);
+}
+
+/* Folha de ouro: tudo o que rola dados. */
+.botao_rolagem {
+  padding: 8px 16px;
+  background-color: #c9a244;
+  background-image: linear-gradient(180deg, #e3c466, #b98f2d);
+  color: var(--tinta);
+  border: 1px solid #7a5d17;
+  font-size: 1rem;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 200, 0.55);
+}
+
+.botao_rolagem:hover {
+  background-image: linear-gradient(180deg, #ecd07d, #c49a35);
 }
 
 .botao_secundario {
   padding: 7px 12px;
-  background-color: var(--fundo_cartao);
-  color: var(--texto_principal);
-  border: 1px solid var(--borda_suave);
-  font-size: 0.8rem;
+  background-color: rgba(255, 248, 225, 0.38);
+  color: var(--tinta);
+  border: 1px solid var(--linha_tinta);
+  font-size: 0.95rem;
 }
 
-.botao_rolagem {
-  padding: 9px 16px;
-  background-color: var(--destaque_rolagem);
-  color: #111318;
-  white-space: nowrap;
+.botao_secundario:hover {
+  background-color: rgba(255, 248, 225, 0.65);
+}
+
+.painel_chat .botao_secundario {
+  font-size: 0.95rem;
+}
+
+/* Foco visível para teclado. */
+.painel_chat :focus-visible,
+.painel_ficha :focus-visible {
+  outline: 2px solid var(--lacre);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   O PERGAMINHO (painel da ficha)
+   -------------------------------------------------------------------------- */
+.painel_ficha {
+  position: relative;
+  isolation: isolate;
+}
+
+/* A folha: papel envelhecido, bordas laterais rasgadas e queimadas. */
+.painel_ficha::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 14px 5px;
+  background-color: var(--pergaminho);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.17  0 0 0 0 0.05  1.45 0 0 0 -0.42'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.38  0 0 0 0 0.22  0 0 0 0 0.06  1.5 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, transparent calc(33% - 6px), rgba(80, 45, 12, 0.07) 33%, rgba(255, 240, 200, 0.14) calc(33% + 2px), transparent calc(33% + 10px)),
+    linear-gradient(90deg, transparent calc(66% - 6px), rgba(80, 45, 12, 0.06) 66%, rgba(255, 240, 200, 0.12) calc(66% + 2px), transparent calc(66% + 10px)),
+    radial-gradient(circle at 78% 14%, rgba(110, 60, 20, 0.2) 0, rgba(110, 60, 20, 0.08) 7%, transparent 7.6%),
+    radial-gradient(ellipse at 18% 10%, rgba(255, 246, 215, 0.6), transparent 55%),
+    radial-gradient(ellipse at 88% 72%, rgba(120, 70, 22, 0.28), transparent 52%),
+    radial-gradient(ellipse at 14% 86%, rgba(120, 70, 22, 0.22), transparent 46%),
+    linear-gradient(180deg, #e6d2a0, #d2b678);
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 55, 20, 0.5),
+    inset 0 0 34px rgba(110, 65, 20, 0.55),
+    inset 0 0 95px rgba(140, 90, 35, 0.26);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2.3px) 2.13%, calc(100% - 2.6px) 4.26%, calc(100% - 4.8px) 6.38%, calc(100% - 4.6px) 8.51%, calc(100% - 4.6px) 10.64%, calc(100% - 5.1px) 12.77%, calc(100% - 3.4px) 14.89%, calc(100% - 3.5px) 17.02%, calc(100% - 4.2px) 19.15%, calc(100% - 5.7px) 21.28%, calc(100% - 3.6px) 23.40%, calc(100% - 2.6px) 25.53%, calc(100% - 0.4px) 27.66%, calc(100% - 2.1px) 29.79%, calc(100% - 3.1px) 31.91%, calc(100% - 0.7px) 34.04%, calc(100% - 3.2px) 36.17%, calc(100% - 5.6px) 38.30%, calc(100% - 6.4px) 40.43%, calc(100% - 6.8px) 42.55%, calc(100% - 5.0px) 44.68%, calc(100% - 2.5px) 46.81%, calc(100% - 2.6px) 48.94%, calc(100% - 0.4px) 51.06%, calc(100% - 0.3px) 53.19%, calc(100% - 0.3px) 55.32%, calc(100% - 0.3px) 57.45%, calc(100% - 0.3px) 59.57%, calc(100% - 0.3px) 61.70%, calc(100% - 2.1px) 63.83%, calc(100% - 2.2px) 65.96%, calc(100% - 2.9px) 68.09%, calc(100% - 2.9px) 70.21%, calc(100% - 3.8px) 72.34%, calc(100% - 3.5px) 74.47%, calc(100% - 2.4px) 76.60%, calc(100% - 5.0px) 78.72%, calc(100% - 6.8px) 80.85%, calc(100% - 6.8px) 82.98%, calc(100% - 6.8px) 85.11%, calc(100% - 5.8px) 87.23%, calc(100% - 4.4px) 89.36%, calc(100% - 3.3px) 91.49%, calc(100% - 1.1px) 93.62%, calc(100% - 2.5px) 95.74%, calc(100% - 2.0px) 97.87%, 100% 100%, 0 100%, 3.6px 97.87%, 4.8px 95.74%, 6.3px 93.62%, 3.8px 91.49%, 5.8px 89.36%, 5.1px 87.23%, 3.3px 85.11%, 3.8px 82.98%, 5.3px 80.85%, 3.3px 78.72%, 4.3px 76.60%, 2.7px 74.47%, 0.3px 72.34%, 0.3px 70.21%, 0.3px 68.09%, 0.3px 65.96%, 1.0px 63.83%, 0.3px 61.70%, 1.5px 59.57%, 0.3px 57.45%, 0.3px 55.32%, 0.6px 53.19%, 0.3px 51.06%, 1.8px 48.94%, 0.3px 46.81%, 0.3px 44.68%, 2.4px 42.55%, 3.7px 40.43%, 5.7px 38.30%, 4.4px 36.17%, 2.0px 34.04%, 2.8px 31.91%, 5.0px 29.79%, 6.2px 27.66%, 4.7px 25.53%, 4.0px 23.40%, 6.3px 21.28%, 6.8px 19.15%, 4.7px 17.02%, 4.8px 14.89%, 2.7px 12.77%, 4.2px 10.64%, 6.8px 8.51%, 6.1px 6.38%, 3.7px 4.26%, 4.3px 2.13%);
+}
+
+/* Sombra projetada pela folha (separada porque o clip-path cortaria a própria). */
+.painel_ficha::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22px 12px;
+  border-radius: 4px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+}
+
+.rolo_pergaminho {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  height: 24px;
+  margin: 0 -3px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2b1809 0%, #6e4624 22%, #8d6035 38%, #51311a 62%, #2a1709 100%);
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.rolo_pergaminho::before,
+.rolo_pergaminho::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 20px;
+  height: 34px;
+  border-radius: 7px;
+  background: radial-gradient(circle at 35% 28%, #f0d58a 0, #b8913a 46%, #6a4f14 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.rolo_pergaminho::before {
+  left: -9px;
+}
+
+.rolo_pergaminho::after {
+  right: -9px;
+}
+
+.painel_ficha .cabecalho_painel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 28px 14px 30px;
+  background: linear-gradient(90deg, var(--lacre) 0 46px, var(--linha_tinta) 46px) bottom / 100% 2px no-repeat;
+}
+
+.painel_ficha .cabecalho_painel h2 {
+  font-family: var(--fonte_titulo);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+.painel_ficha .badge_auto {
+  display: block;
+  margin-top: 3px;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--tinta_suave);
+}
+
+/* "Prof." vira um selo de lacre. */
+.painel_ficha #indicador_proficiencia {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  margin: 0;
+  padding: 0.2rem;
+  text-align: center;
+  line-height: 1.05;
+  font-family: var(--fonte_titulo);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #f2dca4;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 28%, #b8493c 0, #8a2c23 46%, #5a1812 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 4px rgba(240, 200, 120, 0.28),
+    0 3px 6px rgba(50, 15, 8, 0.5);
+  transform: rotate(-6deg);
 }
 
 .corpo_ficha {
+  position: relative;
+  z-index: 2;
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px 18px;
+  padding: 16px 24px 30px 30px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
+  scrollbar-gutter: stable;
 }
 
 .bloco_identidade,
 .bloco_ficha {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.bloco_ficha h3 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--texto_secundario);
+.painel_ficha .bloco_ficha h3 {
+  padding-bottom: 5px;
+  font-family: var(--fonte_titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--tinta);
+  background: linear-gradient(90deg, var(--lacre) 0 34px, var(--linha_tinta) 34px) bottom / 100% 1.5px no-repeat;
 }
 
 .linha_dupla {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 }
 
 .campo_grupo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.campo_grupo label {
-  font-size: 0.78rem;
-  color: var(--texto_secundario);
+.painel_ficha .campo_grupo label {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--tinta_suave);
 }
 
-.campo_grupo input {
+/* Campos: linha de tinta sobre o papel. */
+.painel_ficha .campo_grupo input,
+.painel_ficha .seletor_ficha {
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_cartao);
-  color: var(--texto_principal);
-  font-size: 0.9rem;
+  padding: 6px 8px;
+  border: none;
+  border-bottom: 1.5px solid var(--linha_tinta);
+  border-radius: 3px 3px 0 0;
+  background-color: var(--campo_tinta);
+  color: var(--tinta);
+  font-size: 1.05rem;
 }
 
-.grade_atributos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+.painel_ficha .campo_grupo input[readonly] {
+  background-color: rgba(106, 66, 24, 0.05);
+  color: var(--tinta_suave);
 }
 
-.cartao_atributo {
-  background-color: var(--fundo_cartao);
-  border: 1px solid var(--borda_suave);
-  border-radius: 8px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+.painel_ficha .campo_grupo input:focus,
+.painel_ficha .seletor_ficha:focus {
+  border-bottom-color: var(--lacre);
+  background-color: rgba(255, 248, 225, 0.5);
 }
 
-.rotulo_atributo {
-  font-size: 0.75rem;
-  color: var(--texto_secundario);
-}
-
-.valor_atributo {
-  width: 56px;
-  text-align: center;
-  padding: 4px;
-  border-radius: 6px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_painel);
-  color: var(--texto_principal);
-  font-weight: 600;
-}
-
-.modificador_atributo {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--destaque_primario);
-}
-
-.lista_pericias {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.item_pericia {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background-color: var(--fundo_cartao);
-  border: 1px solid var(--borda_suave);
-}
-
-.treino_pericia {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex: 1;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
-.atributo_vinculado {
-  font-size: 0.75rem;
-  color: var(--texto_secundario);
-}
-
-.valor_pericia {
-  font-weight: 700;
-  font-size: 0.9rem;
-  min-width: 28px;
-  text-align: center;
-}
-
-.botao_dado_rapido {
-  padding: 5px 9px;
-  font-size: 0.75rem;
-  background-color: var(--fundo_painel);
-  color: var(--texto_principal);
-  border: 1px solid var(--borda_suave);
-}
-
-.destaque_teste {
-  border-color: var(--destaque_rolagem) !important;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
-}
-
-@media (max-width: 860px) {
-  .container_mesa {
-    grid-template-columns: 1fr;
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .painel_chat {
-    min-height: 62vh;
-  }
+.painel_ficha .campo_grupo input::placeholder {
+  color: rgba(74, 52, 28, 0.9);
+  font-style: italic;
 }
 
 .linha_classe_multiclasse {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.seletor_ficha {
+.painel_ficha .seletor_ficha {
   flex: 1;
-  padding: 7px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--borda_suave);
-  background-color: var(--fundo_cartao);
-  color: var(--texto_principal);
-  font-size: 0.88rem;
 }
 
-.caixa_multiclasse {
+.painel_ficha .caixa_multiclasse {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
-  color: var(--texto_secundario);
+  gap: 6px;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--tinta_suave);
   white-space: nowrap;
 }
 
+.painel_ficha .caixa_multiclasse input {
+  width: auto;
+  accent-color: var(--lacre);
+}
+
+/* Atributos: cartelas com moldura dupla. */
+.grade_atributos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.cartao_atributo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px 8px;
+  border: 1px solid var(--linha_tinta);
+  border-radius: 3px;
+  outline: 1px solid var(--linha_tinta);
+  outline-offset: -5px;
+  background-color: rgba(255, 246, 215, 0.3);
+}
+
+.painel_ficha .rotulo_atributo {
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--tinta_suave);
+}
+
+.painel_ficha .valor_atributo {
+  width: 62px;
+  padding: 0 2px;
+  text-align: center;
+  border: none;
+  border-bottom: 1px dotted var(--linha_tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--fonte_titulo);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.painel_ficha .modificador_atributo {
+  font-family: var(--fonte_titulo);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--lacre);
+}
+
+/* Perícias: linhas de livro-razão. */
+.lista_pericias {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.painel_ficha .item_pericia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px dotted var(--linha_tinta);
+}
+
+.painel_ficha .treino_pericia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.painel_ficha .treino_pericia input {
+  accent-color: var(--lacre);
+}
+
+.painel_ficha .atributo_vinculado {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--tinta_suave);
+}
+
+.painel_ficha .valor_pericia {
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--fonte_titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--tinta);
+}
+
+.painel_ficha .botao_dado_rapido {
+  padding: 3px 9px;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--ouro_escuro);
+}
+
+.painel_ficha .botao_dado_rapido:hover {
+  background-color: rgba(199, 162, 79, 0.5);
+}
+
+.destaque_teste {
+  border-color: var(--lacre) !important;
+  box-shadow: 0 0 0 2px rgba(125, 42, 34, 0.3);
+}
+
+.painel_ficha .item_pericia.destaque_teste {
+  background-color: rgba(125, 42, 34, 0.1);
+  box-shadow: none;
+  border-bottom: 1px solid var(--lacre);
+}
+
+/* Subir de nível: recado preso à folha. */
 .painel_subir_nivel {
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--destaque_rolagem);
-  background-color: rgba(245, 158, 11, 0.1);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--ouro_escuro);
+  border-radius: 3px;
+  background-color: rgba(170, 120, 40, 0.16);
 }
 
-.texto_subir_nivel {
-  font-size: 0.84rem;
-  font-weight: 600;
+.painel_ficha .texto_subir_nivel {
+  font-family: var(--fonte_titulo);
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
-.aviso_risco_dado {
-  font-size: 0.76rem;
-  color: var(--texto_secundario);
+.painel_ficha .aviso_risco_dado {
+  font-size: 0.92rem;
+  font-style: italic;
   line-height: 1.4;
+  color: var(--tinta_suave);
 }
 
+.painel_subir_nivel .lista_pericias li {
+  padding: 5px 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  border-bottom: 1px dotted var(--linha_tinta);
+}
+
+/* Espécie, antecedente, classe e subclasse: tiras de papel coladas. */
 .detalhes_origem {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--borda_suave);
-  border-radius: 8px;
-  background-color: var(--fundo_cartao);
-  font-size: 0.8rem;
-  color: var(--texto_secundario);
+  border: 1px solid var(--linha_tinta);
+  border-left: 3px solid var(--lacre);
+  border-radius: 2px;
+  background-color: rgba(252, 243, 214, 0.42);
+  box-shadow: 0 1px 2px rgba(60, 35, 10, 0.25);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--tinta);
 }
 
 .detalhes_origem summary {
   cursor: pointer;
   margin-bottom: 4px;
+  font-family: var(--fonte_titulo);
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--texto_principal);
+  color: var(--tinta);
+}
+
+.detalhes_origem details + details {
+  padding-top: 8px;
+  border-top: 1px dotted var(--linha_tinta);
 }
 
 .detalhes_origem p {
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
+.painel_ficha .creditos_srd p {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--tinta_suave);
+  overflow-wrap: anywhere;
+}
+
+.painel_ficha .creditos_srd a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Aviso de falha ao carregar os dados (mantém o visual escuro original). */
 .aviso_catalogo {
   position: fixed;
   top: 12px;
@@ -468,15 +983,120 @@ button:disabled {
   color: var(--texto_secundario);
 }
 
-.creditos_srd p {
-  margin-top: 6px;
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: var(--texto_secundario);
-  overflow-wrap: anywhere;
+/* --------------------------------------------------------------------------
+   Barras de rolagem
+   -------------------------------------------------------------------------- */
+/* Livro: a "fita" de couro com filete dourado desliza ao longo da história. */
+.historico_mensagens::-webkit-scrollbar {
+  width: 15px;
 }
 
-.creditos_srd a {
-  color: inherit;
-  text-decoration: underline;
+.historico_mensagens::-webkit-scrollbar-track {
+  border-left: 1px solid rgba(70, 40, 14, 0.35);
+  background: linear-gradient(90deg, rgba(90, 55, 20, 0.1), rgba(90, 55, 20, 0.24));
+}
+
+.historico_mensagens::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 2px solid #f0e4c4;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #6a1f19, #92302a 50%, #6a1f19);
+  box-shadow: inset 0 0 0 1px rgba(224, 190, 100, 0.65);
+}
+
+.historico_mensagens::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #7d2a22, #a63a31 50%, #7d2a22);
+}
+
+/* Pergaminho: fina e em tinta. */
+.corpo_ficha::-webkit-scrollbar {
+  width: 11px;
+}
+
+.corpo_ficha::-webkit-scrollbar-track {
+  background: rgba(90, 55, 20, 0.14);
+  border-radius: 6px;
+}
+
+.corpo_ficha::-webkit-scrollbar-thumb {
+  border: 2px solid #d9c18c;
+  border-radius: 6px;
+  background: #6b4a26;
+}
+
+.corpo_ficha::-webkit-scrollbar-thumb:hover {
+  background: #4f351a;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .historico_mensagens {
+    scrollbar-width: thin;
+    scrollbar-color: #7d2a22 rgba(90, 55, 20, 0.18);
+  }
+
+  .corpo_ficha {
+    scrollbar-width: thin;
+    scrollbar-color: #6b4a26 rgba(90, 55, 20, 0.18);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Telas estreitas e preferências de movimento
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .container_mesa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+    min-height: 100vh;
+    gap: 38px;
+    padding: 16px 14px 34px;
+  }
+
+  .painel_chat {
+    min-height: 66vh;
+    padding: 16px 18px 22px 22px;
+  }
+
+  .painel_chat::before {
+    inset: 16px 18px 22px 22px;
+  }
+
+  .painel_chat .cabecalho_painel {
+    padding: 14px 16px 10px 20px;
+  }
+
+  .historico_mensagens {
+    padding: 18px 12px 20px 20px;
+  }
+
+  .area_rolagem {
+    margin: 0 16px 12px 20px;
+  }
+
+  .formulario_acao {
+    padding: 12px 16px 16px 20px;
+  }
+
+  .painel_chat .cabecalho_painel h1 {
+    font-size: 1.5rem;
+  }
+
+  .texto_mensagem {
+    font-size: 1.1rem;
+  }
+
+  .painel_ficha {
+    min-height: 70vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mensagem {
+    animation: none;
+  }
+
+  button {
+    transition: none;
+  }
 }

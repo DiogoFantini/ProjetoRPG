@@ -1,4 +1,4 @@
-// Validador do catálogo de dados (classes, perícias, espécies, antecedentes, progressão).
+// Validador do catálogo de dados (classes, perícias, espécies, antecedentes, progressão, subclasses).
 // Sem dependências e sem DOM: roda no navegador (ao carregar o app) e no Node (scripts/).
 //
 // Formato de cada arquivo em data/:
@@ -103,8 +103,7 @@ const CAMPOS_TEXTO_CLASSE = [
   "armas",
   "armaduras",
   "ferramentas",
-  "equipamento_inicial",
-  "subclasse_srd"
+  "equipamento_inicial"
 ];
 
 function validar_lista_atributos(caminho, campo, valor, quantidade, r) {
@@ -258,6 +257,46 @@ function validar_antecedentes(dados, ids_pericias, r) {
   });
 }
 
+// Valida { "<nivel>": [ { nome, tipo, descricao } ] }. Retorna os níveis válidos encontrados.
+// Usada pela progressão das classes e pelas características das subclasses.
+function validar_niveis_de_habilidades(caminho_base, niveis, r) {
+  const niveis_validos = [];
+  for (const [chave_nivel, habilidades] of Object.entries(niveis)) {
+    const caminho = `${caminho_base}.${chave_nivel}`;
+    const nivel = Number(chave_nivel);
+    if (!Number.isInteger(nivel) || nivel < 1 || nivel > NIVEL_MAXIMO) {
+      r.erro(caminho, `nível inválido (use inteiros de 1 a ${NIVEL_MAXIMO})`);
+      continue;
+    }
+    niveis_validos.push(nivel);
+    if (!Array.isArray(habilidades) || habilidades.length === 0) {
+      r.erro(caminho, "deve ser uma lista com ao menos uma habilidade");
+      continue;
+    }
+    const nomes_vistos = new Set();
+    habilidades.forEach((h, i) => {
+      const caminho_h = `${caminho}[${i}]`;
+      if (!eh_objeto(h)) {
+        r.erro(caminho_h, "a habilidade deve ser um objeto");
+        return;
+      }
+      checar_campos(caminho_h, h, ["nome", "tipo", "descricao"], [], r);
+      if ("nome" in h && !eh_texto(h.nome)) r.erro(caminho_h, '"nome" deve ser um texto não vazio');
+      if ("descricao" in h && !eh_texto(h.descricao)) {
+        r.erro(caminho_h, '"descricao" deve ser um texto não vazio');
+      }
+      if ("tipo" in h && !TIPOS_HABILIDADE.includes(h.tipo)) {
+        r.erro(caminho_h, `"tipo" inválido: ${JSON.stringify(h.tipo)} (válidos: ${TIPOS_HABILIDADE.join(", ")})`);
+      }
+      if (eh_texto(h.nome)) {
+        if (nomes_vistos.has(h.nome)) r.aviso(caminho_h, `habilidade repetida no mesmo nível: "${h.nome}"`);
+        nomes_vistos.add(h.nome);
+      }
+    });
+  }
+  return niveis_validos;
+}
+
 function validar_progressao(dados, ids_classes, r) {
   const arquivo = "progressao_classes";
   if (!eh_objeto(dados)) {
@@ -273,40 +312,7 @@ function validar_progressao(dados, ids_classes, r) {
       r.erro(caminho_classe, "deve ser um objeto { nivel: [habilidades] }");
       continue;
     }
-    const niveis_validos = [];
-    for (const [chave_nivel, habilidades] of Object.entries(niveis)) {
-      const caminho = `${caminho_classe}.${chave_nivel}`;
-      const nivel = Number(chave_nivel);
-      if (!Number.isInteger(nivel) || nivel < 1 || nivel > NIVEL_MAXIMO) {
-        r.erro(caminho, `nível inválido (use inteiros de 1 a ${NIVEL_MAXIMO})`);
-        continue;
-      }
-      niveis_validos.push(nivel);
-      if (!Array.isArray(habilidades) || habilidades.length === 0) {
-        r.erro(caminho, "deve ser uma lista com ao menos uma habilidade");
-        continue;
-      }
-      const nomes_vistos = new Set();
-      habilidades.forEach((h, i) => {
-        const caminho_h = `${caminho}[${i}]`;
-        if (!eh_objeto(h)) {
-          r.erro(caminho_h, "a habilidade deve ser um objeto");
-          return;
-        }
-        checar_campos(caminho_h, h, ["nome", "tipo", "descricao"], [], r);
-        if ("nome" in h && !eh_texto(h.nome)) r.erro(caminho_h, '"nome" deve ser um texto não vazio');
-        if ("descricao" in h && !eh_texto(h.descricao)) {
-          r.erro(caminho_h, '"descricao" deve ser um texto não vazio');
-        }
-        if ("tipo" in h && !TIPOS_HABILIDADE.includes(h.tipo)) {
-          r.erro(caminho_h, `"tipo" inválido: ${JSON.stringify(h.tipo)} (válidos: ${TIPOS_HABILIDADE.join(", ")})`);
-        }
-        if (eh_texto(h.nome)) {
-          if (nomes_vistos.has(h.nome)) r.aviso(caminho_h, `habilidade repetida no mesmo nível: "${h.nome}"`);
-          nomes_vistos.add(h.nome);
-        }
-      });
-    }
+    const niveis_validos = validar_niveis_de_habilidades(caminho_classe, niveis, r);
     if (niveis_validos.length > 0) {
       const maior = Math.max(...niveis_validos);
       const faltando = [];
@@ -318,7 +324,32 @@ function validar_progressao(dados, ids_classes, r) {
   }
 }
 
-// catalogo = { classes, pericias, especies, antecedentes, progressao }, cada um { _meta, dados }.
+// Subclasses: { id: { id, nome, classe_id, resumo?, caracteristicas: { nivel: [habilidades] } } }.
+// Não avisa sobre "níveis faltando": subclasses têm características só em alguns níveis.
+function validar_subclasses(dados, ids_classes, r) {
+  const arquivo = "subclasses";
+  percorrer_itens(arquivo, dados, r, (caminho, s) => {
+    checar_campos(caminho, s, ["id", "nome", "classe_id", "caracteristicas"], ["resumo"], r);
+    if ("nome" in s && !eh_texto(s.nome)) r.erro(caminho, '"nome" deve ser um texto não vazio');
+    if ("resumo" in s && !eh_texto(s.resumo)) r.erro(caminho, '"resumo" deve ser um texto não vazio');
+    if ("classe_id" in s) {
+      if (!eh_texto(s.classe_id)) {
+        r.erro(caminho, '"classe_id" deve ser o id de uma classe');
+      } else if (ids_classes && !ids_classes.has(s.classe_id)) {
+        r.erro(caminho, `classe inexistente em classes.json: ${JSON.stringify(s.classe_id)}`);
+      }
+    }
+    if ("caracteristicas" in s) {
+      if (!eh_objeto(s.caracteristicas) || Object.keys(s.caracteristicas).length === 0) {
+        r.erro(caminho, '"caracteristicas" deve ser um objeto { nivel: [habilidades] } com ao menos um nível');
+      } else {
+        validar_niveis_de_habilidades(`${caminho}.caracteristicas`, s.caracteristicas, r);
+      }
+    }
+  });
+}
+
+// catalogo = { classes, pericias, especies, antecedentes, progressao, subclasses }, cada um { _meta, dados }.
 // Retorna { ok, erros, avisos }.
 export function validar_catalogo(catalogo) {
   const r = criar_relatorio();
@@ -332,7 +363,8 @@ export function validar_catalogo(catalogo) {
     ["pericias", "pericias"],
     ["especies", "especies"],
     ["antecedentes", "antecedentes"],
-    ["progressao", "progressao_classes"]
+    ["progressao", "progressao_classes"],
+    ["subclasses", "subclasses"]
   ];
   for (const [chave, nome_arquivo] of partes) {
     const parte = catalogo[chave];
@@ -362,6 +394,8 @@ export function validar_catalogo(catalogo) {
       }
     }
   }
+
+  if ("dados" in (catalogo.subclasses || {})) validar_subclasses(dados("subclasses"), ids("classes"), r);
 
   return { ok: r.erros.length === 0, erros: r.erros, avisos: r.avisos };
 }
