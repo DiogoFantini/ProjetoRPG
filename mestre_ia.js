@@ -17,6 +17,7 @@ export function montar_resumo_ficha(ficha_calculada) {
   return {
     sistema: ficha_calculada.sistema || "dnd_5e_2024",
     nome: ficha_calculada.nome || "Aventureiro",
+    genero: ficha_calculada.genero || "",
     classe: ficha_calculada.classe || "Sem classe",
     especie: ficha_calculada.especie || "",
     subclasse: ficha_calculada.subclasse || "",

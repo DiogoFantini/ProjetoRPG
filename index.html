@@ -7,6 +7,17 @@
   <title>Chatbot RPG — Mestre IA & Ficha (D&D 5e 2024)</title>
   <link rel="stylesheet" href="estilos_rpg.css" />
   <link rel="stylesheet" href="estilos_bandeja.css" />
+  <link rel="stylesheet" href="estilos_introducao.css" />
+  <script>
+    // Decide antes de desenhar a página, para o site não piscar antes da introdução.
+    try {
+      const ficha = JSON.parse(localStorage.getItem("rpg_mestre_ia_ficha_v1") || "{}");
+      if (new URLSearchParams(location.search).has("intro") ||
+          (!ficha.nome && !localStorage.getItem("rpg_intro_concluida"))) {
+        document.documentElement.classList.add("intro_pendente");
+      }
+    } catch {}
+  </script>
 </head>
 
 <body>
@@ -74,6 +85,14 @@
           <div class="campo_grupo">
             <label for="nome_personagem">Nome</label>
             <input id="nome_personagem" type="text" placeholder="Ex.: Lyra" />
+          </div>
+          <div class="campo_grupo">
+            <label for="genero_personagem">Reflexo</label>
+            <select id="genero_personagem" class="seletor_ficha">
+              <option value="">— Selecionar —</option>
+              <option value="mulher">Mulher</option>
+              <option value="homem">Homem</option>
+            </select>
           </div>
 
           <div class="linha_dupla">
@@ -304,6 +323,7 @@
       await carregar_catalogo();
     } catch (erro) {
       console.error(erro);
+      document.documentElement.classList.remove("intro_pendente");
       exibir_falha_catalogo(erro);
       throw erro;
     }
@@ -313,6 +333,11 @@
 
     const campo_nome = document.getElementById("nome_personagem");
     const campo_nivel = document.getElementById("nivel_personagem");
+    const seletor_genero = document.getElementById("genero_personagem");
+    seletor_genero.addEventListener("change", (e) => {
+      ficha_atual.genero = e.target.value;
+      salvar_ficha_local(ficha_atual);
+    });
     const campo_pv_base = document.getElementById("pv_base_exibicao");
     const seletor_classe = document.getElementById("classe_personagem");
     const checkbox_multiclasse = document.getElementById("checkbox_multiclasse");
@@ -696,6 +721,7 @@
       seletor_especie.value = ficha_atual.especie_id || "";
 
       campo_nome.value = ficha_atual.nome;
+      seletor_genero.value = ficha_atual.genero || "";
       if (!nivel_pendente_escolha) {
         campo_nivel.value = ficha_atual.nivel;
       }
@@ -907,6 +933,37 @@
     });
 
     renderizar_ficha();
+
+    if (document.documentElement.classList.contains("intro_pendente")) {
+      try {
+        const { executar_introducao } = await import("./introducao.js");
+        const { respostas, revelar } = await executar_introducao({
+          especies: listar_especies_dnd(),
+          classes: listar_classes_dnd(),
+          antecedentes: listar_antecedentes_dnd()
+        });
+        nivel_pendente_escolha = null;
+        ficha_atual = recalcular_ficha({
+          ...ficha_atual,
+          nome: respostas.nome,
+          genero: respostas.genero,
+          especie_id: respostas.especie.id,
+          especie: respostas.especie.nome,
+          classe_id: respostas.classe.id,
+          antecedente_id: respostas.antecedente.id,
+          antecedente: respostas.antecedente.nome
+        });
+        ficha_atual.pv_atual = ficha_atual.pv_maximo;
+        renderizar_ficha();
+        localStorage.setItem("rpg_intro_concluida", "1");
+        // Remove ?intro para a introdução não repetir ao recarregar.
+        history.replaceState(null, "", location.pathname);
+        await revelar();
+      } catch (erro) {
+        console.error("Falha na introdução:", erro);
+        document.documentElement.classList.remove("intro_pendente");
+      }
+    }
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
